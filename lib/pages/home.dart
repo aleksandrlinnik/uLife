@@ -19,7 +19,7 @@ class HomePage extends StatelessWidget {
         drawer: Drawer(
           child: ListView(
             padding: EdgeInsets.zero,
-            children: const <Widget>[
+            children: <Widget>[
               DrawerHeader(
                 decoration: BoxDecoration(
                   color: Colors.green,
@@ -35,6 +35,10 @@ class HomePage extends StatelessWidget {
               ListTile(
                 leading: Icon(Icons.home),
                 title: Text('Главная'),
+                onTap: () {
+                  print('Тест главная ');
+                  Navigator.pop(context);
+                },
               ),
               ListTile(
                 leading: Icon(Icons.restaurant),
@@ -80,7 +84,7 @@ class HomePage extends StatelessWidget {
           selectedFontSize: 14,
           unselectedFontSize: 14,
           onTap: (value) {
-            // Respond to item press.
+            if(value = '0')
           },
           items: [
             BottomNavigationBarItem(

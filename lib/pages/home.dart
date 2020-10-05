@@ -36,41 +36,73 @@ class HomePage extends StatelessWidget {
                 leading: Icon(Icons.home),
                 title: Text('Главная'),
                 onTap: () {
-                  print('Тест главная ');
+                  print('Главная');
                   Navigator.pop(context);
                 },
               ),
               ListTile(
                 leading: Icon(Icons.restaurant),
                 title: Text('Дневник'),
+                onTap: () {
+                  print('Дневник');
+                  Navigator.pop(context);
+                },
               ),
               ListTile(
                 leading: Icon(Icons.map),
                 title: Text('Мои планы питания'),
+                onTap: () {
+                  print('Мои планы питания');
+                  Navigator.pop(context);
+                },
               ),
               ListTile(
                 leading: Icon(Icons.timeline),
                 title: Text('Отчёты'),
+                onTap: () {
+                  print('Отчёты');
+                  Navigator.pop(context);
+                },
               ),
               ListTile(
                 leading: Icon(Icons.fitness_center),
                 title: Text('Вес'),
+                onTap: () {
+                  print('Вес');
+                  Navigator.pop(context);
+                },
               ),
               ListTile(
                 leading: Icon(Icons.date_range),
                 title: Text('Диетический календарь'),
+                onTap: () {
+                  print('Диетический календарь');
+                  Navigator.pop(context);
+                },
               ),
               ListTile(
                 leading: Icon(Icons.insert_photo),
                 title: Text('Фотоальбом'),
+                onTap: () {
+                  print('Фотоальбом');
+                  Navigator.pop(context);
+                },
               ),
               ListTile(
                 leading: Icon(Icons.settings),
                 title: Text('Настройки'),
+                onTap: () {
+                  print('Настройки');
+                  Navigator.pop(context);
+                },
               ),
               ListTile(
                 leading: Icon(Icons.mail_outline),
                 title: Text('Обратная связь'),
+                onTap: () {
+                  print('Обратная связь');
+                  Navigator.pop(context);
+                },
               ),
             ],
           ),
@@ -84,7 +116,18 @@ class HomePage extends StatelessWidget {
           selectedFontSize: 14,
           unselectedFontSize: 14,
           onTap: (value) {
-            if(value = '0')
+            if (value == 0) {
+              print('Главная');
+            }
+            if (value == 1) {
+              print('Дневник');
+            }
+            if (value == 2) {
+              print('Отчеты');
+            }
+            if (value == 3) {
+              print('Вес');
+            }
           },
           items: [
             BottomNavigationBarItem(

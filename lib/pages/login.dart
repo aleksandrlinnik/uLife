@@ -1,0 +1,165 @@
+import 'package:flutter/material.dart';
+import 'package:u_life/pages/home.dart';
+
+class LoginScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return LoginPage();
+  }
+}
+
+class LoginPage extends StatefulWidget {
+  @override
+  State<StatefulWidget> createState() => new _LoginPageState();
+}
+
+// Используется для управления тем, входит ли пользователь в систему или создает учетную запись
+enum FormType { login, register }
+
+class _LoginPageState extends State<LoginPage> {
+  final TextEditingController _emailFilter = new TextEditingController();
+  final TextEditingController _passwordFilter = new TextEditingController();
+  String _email = "";
+  String _password = "";
+  FormType _form = FormType
+      .login; // наша настройка по умолчанию-войти в систему, и мы должны переключиться на создание учетной записи, когда пользователь решит это сделать
+
+  _LoginPageState() {
+    _emailFilter.addListener(_emailListen);
+    _passwordFilter.addListener(_passwordListen);
+  }
+
+  void _emailListen() {
+    if (_emailFilter.text.isEmpty) {
+      _email = "";
+    } else {
+      _email = _emailFilter.text;
+    }
+  }
+
+  void _passwordListen() {
+    if (_passwordFilter.text.isEmpty) {
+      _password = "";
+    } else {
+      _password = _passwordFilter.text;
+    }
+  }
+
+  // Меняйтесь местами между нашими двумя формами, регистрируясь и входя в систему
+  void _formChange() async {
+    setState(() {
+      if (_form == FormType.register) {
+        _form = FormType.login;
+      } else {
+        _form = FormType.register;
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return new Scaffold(
+      appBar: AppBar(
+        title: new Text("Авторизация uLife"),
+        centerTitle: true,
+      ),
+      body: new Container(
+        padding: EdgeInsets.all(16.0),
+        child: new Column(
+          children: <Widget>[
+            _buildTextFields(),
+            _buildButtons(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTextFields() {
+    return new Container(
+      child: new Column(
+        children: <Widget>[
+          new Container(
+            child: new TextField(
+              controller: _emailFilter,
+              decoration: new InputDecoration(labelText: 'Электронная почта'),
+            ),
+          ),
+          new Container(
+            child: new TextField(
+              controller: _passwordFilter,
+              decoration: new InputDecoration(labelText: 'Пароль'),
+              obscureText: true,
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  Widget _buildButtons() {
+    if (_form == FormType.login) {
+      return new Container(
+        child: new Column(
+          children: <Widget>[
+            new RaisedButton(
+              color: Colors.green,
+              textColor: Colors.white,
+              child: new Text('Войти'),
+              onPressed: _loginPressed,
+            ),
+            new FlatButton(
+              child: new Text(
+                'У Вас нет аккаунта? Нажмите тут, что бы зарегистрироваться',
+                textAlign: TextAlign.center,
+              ),
+              onPressed: _formChange,
+            ),
+            new FlatButton(
+              child: new Text('Забыли пароль?'),
+              onPressed: _passwordReset,
+            )
+          ],
+        ),
+      );
+    } else {
+      return new Container(
+        child: new Column(
+          children: <Widget>[
+            new RaisedButton(
+              color: Colors.green,
+              textColor: Colors.white,
+              child: new Text('Создать аккаунт'),
+              onPressed: _createAccountPressed,
+            ),
+            new FlatButton(
+              child: new Text('У Вас уже есть аккаунт? Нажмите для входа.'),
+              onPressed: _formChange,
+            )
+          ],
+        ),
+      );
+    }
+  }
+
+  // Эти функции могут самостоятельно содержать любой требуемый authlogic пользователя, все они имеют доступ к _email и _password
+
+  void _loginPressed() {
+    print('Пользователь хочет войти в систему с помощью $_email и $_password');
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => HomePage()),
+    );
+  }
+
+  void _createAccountPressed() {
+    print(
+        'Пользователь хочет создать учетную запись с помощью $_email и $_password');
+  }
+
+  void _passwordReset() {
+    print(
+        "Пользователь хочет, чтобы запрос на сброс пароля был отправлен на $_email");
+  }
+}

@@ -2,7 +2,6 @@ import 'package:flutter/rendering.dart' show debugPaintSizeEnabled;
 import 'package:flutter/material.dart';
 import 'package:u_life/pages/loading.dart';
 import 'package:u_life/pages/login.dart';
-import 'package:u_life/pages/home.dart';
 
 void main() {
   debugPaintSizeEnabled = false;

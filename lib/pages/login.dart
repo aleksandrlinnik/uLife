@@ -147,10 +147,15 @@ class _LoginPageState extends State<LoginPage> {
   void _loginPressed() {
     print('Пользователь хочет войти в систему с помощью $_email и $_password');
 
-    Navigator.push(
+    /*Navigator.push(
       context,
       MaterialPageRoute(builder: (context) => HomePage()),
-    );
+    );*/
+
+    Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (context) => HomePage()),
+        ModalRoute.withName("/Home"));
   }
 
   void _createAccountPressed() {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-/*import 'package:u_life/pages/login.dart';
-import 'package:u_life/pages/home.dart';*/
+import 'package:u_life/pages/login.dart';
+import 'package:u_life/pages/home.dart';
 
 class LoadingPage extends StatefulWidget {
   @override

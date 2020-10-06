@@ -1,7 +1,5 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:u_life/token.dart';
 import 'package:u_life/pages/login.dart';
 import 'package:u_life/pages/home.dart';
 
@@ -13,15 +11,13 @@ class LoadingPage extends StatefulWidget {
 class _LoadingPageState extends State<LoadingPage> {
   @override
   Widget build(BuildContext context) {
-    //var dj = createAlbum('quidem molestiae enim');
-    //print(dj);
-    //createAlbum(null);
-    //storeg();
+    var op = new LoginFunc(new OpenPages(context));
+    op.login();
     return Container(
       color: Colors.green,
       child: Center(
-        child: Image.network(
-          'https://static.tildacdn.com/tild3336-6630-4333-a430-333438343232/-PL-.png',
+        child: Image.asset(
+          'assets/images/logo-white.png',
           fit: BoxFit.cover,
           height: 100,
         ),
@@ -30,23 +26,42 @@ class _LoadingPageState extends State<LoadingPage> {
   }
 }
 
-/*storeg() async {
-  final storage = new FlutterSecureStorage();
-  await storage.write(key: '1', value: 'hello');
-  print(await storage.read(key: '1'));
-}*/
+class LoginFunc {
+  OpenPages op;
 
-//var name = Uri.encodeQueryComponent('John');
-/*Future createAlbum(String title) async {
-  var g = await http.post(
-    'https://jsonplaceholder.typicode.com/albums',
-    headers: <String, String>{
-      'Content-Type': 'application/json; charset=UTF-8',
-    },
-    body: jsonEncode(<String, String>{
-      'title': title,
-    }),
-  );
+  LoginFunc(OpenPages o) {
+    op = o;
+  }
 
-  print(g.body);
-}*/
+  login() async {
+    String s = await read_token('token');
+    if (s == "" || s == null || s == 'null') {
+      print(s);
+      op.openLogin();
+    } else {
+      print(s);
+      op.openHome();
+    }
+  }
+}
+
+class OpenPages {
+  BuildContext context;
+  openLogin() {
+    Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (context) => LoginPage()),
+        ModalRoute.withName("/Home"));
+  }
+
+  openHome() {
+    Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (context) => HomePage()),
+        ModalRoute.withName("/Home"));
+  }
+
+  OpenPages(BuildContext context) {
+    this.context = context;
+  }
+}

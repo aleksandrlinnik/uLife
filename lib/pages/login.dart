@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:u_life/pages/home.dart';
 import 'package:u_life/token.dart';
+import 'package:http/http.dart' as http;
+import 'dart:convert';
 
 class LoginScreen extends StatelessWidget {
   @override
@@ -145,31 +147,63 @@ class _LoginPageState extends State<LoginPage> {
 
   // Эти функции могут самостоятельно содержать любой требуемый authlogic пользователя, все они имеют доступ к _email и _password
 
-  void _loginPressed() {
+  Future checkLoginToken(String email, String password) async {
+    email = Uri.encodeQueryComponent(email);
+    password = Uri.encodeQueryComponent(password);
+    var g = await http.post(
+      'https://7186ad68888d.ngrok.io/oauth/login/simple',
+      headers: <String, String>{
+        'Content-Type': 'application/json; charset=UTF-8',
+      },
+      body: jsonEncode(<String, String>{
+        'e_mail': email,
+        'password': password,
+      }),
+    );
+
+    print('Функция checkLoginToken содержит: ' + g.body);
+    return (g.body);
+  }
+
+  void _loginPressed() async {
     print('Пользователь хочет войти в систему с помощью $_email и $_password');
+
+    var token;
+    try {
+      token = await checkLoginToken(_email, _password);
+    } catch (e) {
+      print('error' + e); //{"error":"sql: no rows in result set"}
+      return;
+    }
+
+    if (token == '{"error":"sql: no rows in result set"}') {
+      print('Неверный логин или пароль');
+      write_token('token', "");
+      return;
+    } else {
+      print('Функция кнопки _loginPressed возвращает: ' + token);
+      write_token('token', token);
+      //String fooooo = await read_token('token');
+      //print('Сохранено значение ' + fooooo);
+      Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(builder: (context) => HomePage()),
+          ModalRoute.withName("/Home"));
+    }
 
     /*Navigator.push(
       context,
       MaterialPageRoute(builder: (context) => HomePage()),
     );*/
-
-    Navigator.pushAndRemoveUntil(
-        context,
-        MaterialPageRoute(builder: (context) => HomePage()),
-        ModalRoute.withName("/Home"));
   }
 
   void _createAccountPressed() async {
     print(
         'Пользователь хочет создать учетную запись с помощью $_email и $_password');
-    write_token('token', '265745674575675673452345235235434');
-    String s = await read_token('token');
-    print(s);
   }
 
   void _passwordReset() {
     print(
         "Пользователь хочет, чтобы запрос на сброс пароля был отправлен на $_email");
-    delete_token('token');
   }
 }

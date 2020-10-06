@@ -2,16 +2,9 @@ import 'package:flutter/material.dart';
 
 import 'package:u_life/token.dart';
 
-getname() async {
-  String s = await read_token('token');
-  return s;
-}
-
 class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    print(getname());
-
     return Scaffold(
         appBar: AppBar(
           title: const Center(
@@ -136,6 +129,7 @@ class HomePage extends StatelessWidget {
             }
             if (value == 3) {
               print('Вес');
+              delete_token('token');
             }
           },
           items: [

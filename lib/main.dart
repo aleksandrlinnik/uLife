@@ -1,6 +1,6 @@
 import 'package:flutter/rendering.dart' show debugPaintSizeEnabled;
 import 'package:flutter/material.dart';
-import 'package:u_life/pages/login.dart';
+import 'package:u_life/pages/loading.dart';
 
 void main() {
   debugPaintSizeEnabled = false;
@@ -16,7 +16,7 @@ class MyApp extends StatelessWidget {
         primarySwatch: Colors.green,
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
-      home: LoginPage(),
+      home: LoadingPage(),
     );
   }
 }

@@ -56,6 +56,12 @@
       "languageVersion": "2.9"
     },
     {
+      "name": "flutter_secure_storage",
+      "rootUri": "file:///C:/src/flutter/.pub-cache/hosted/pub.dartlang.org/flutter_secure_storage-3.3.4",
+      "packageUri": "lib/",
+      "languageVersion": "2.7"
+    },
+    {
       "name": "flutter_test",
       "rootUri": "file:///C:/src/flutter/packages/flutter_test",
       "packageUri": "lib/",
@@ -176,7 +182,7 @@
       "languageVersion": "2.7"
     }
   ],
-  "generated": "2020-10-05T17:36:14.076949Z",
+  "generated": "2020-10-06T06:27:56.207595Z",
   "generator": "pub",
   "generatorVersion": "2.9.2"
 }

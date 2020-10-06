@@ -1,0 +1,20 @@
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
+// ignore: non_constant_identifier_names
+void write_token(String key, String value) async {
+  final storage = new FlutterSecureStorage();
+  await storage.write(key: key, value: value);
+}
+
+// ignore: non_constant_identifier_names
+Future<String> read_token(String key) async {
+  final storage = new FlutterSecureStorage();
+  var g = storage.read(key: key);
+  return g;
+}
+
+// ignore: non_constant_identifier_names
+void delete_token(String key) async {
+  final storage = new FlutterSecureStorage();
+  await storage.delete(key: key);
+}

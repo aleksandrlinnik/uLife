@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:u_life/pages/home.dart';
+import 'package:u_life/token.dart';
 
 class LoginScreen extends StatelessWidget {
   @override
@@ -158,13 +159,17 @@ class _LoginPageState extends State<LoginPage> {
         ModalRoute.withName("/Home"));
   }
 
-  void _createAccountPressed() {
+  void _createAccountPressed() async {
     print(
         'Пользователь хочет создать учетную запись с помощью $_email и $_password');
+    write_token('token', '265745674575675673452345235235434');
+    String s = await read_token('token');
+    print(s);
   }
 
   void _passwordReset() {
     print(
         "Пользователь хочет, чтобы запрос на сброс пароля был отправлен на $_email");
+    delete_token('token');
   }
 }

@@ -1,7 +1,7 @@
 import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:u_life/pages/login.dart';
 import 'package:u_life/pages/home.dart';
 
@@ -15,7 +15,8 @@ class _LoadingPageState extends State<LoadingPage> {
   Widget build(BuildContext context) {
     //var dj = createAlbum('quidem molestiae enim');
     //print(dj);
-    createAlbum(null);
+    //createAlbum(null);
+    //storeg();
     return Container(
       color: Colors.green,
       child: Center(
@@ -29,8 +30,14 @@ class _LoadingPageState extends State<LoadingPage> {
   }
 }
 
+/*storeg() async {
+  final storage = new FlutterSecureStorage();
+  await storage.write(key: '1', value: 'hello');
+  print(await storage.read(key: '1'));
+}*/
+
 //var name = Uri.encodeQueryComponent('John');
-Future createAlbum(String title) async {
+/*Future createAlbum(String title) async {
   var g = await http.post(
     'https://jsonplaceholder.typicode.com/albums',
     headers: <String, String>{
@@ -42,4 +49,4 @@ Future createAlbum(String title) async {
   );
 
   print(g.body);
-}
+}*/

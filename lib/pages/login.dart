@@ -147,6 +147,16 @@ class _LoginPageState extends State<LoginPage> {
 
   // Эти функции могут самостоятельно содержать любой требуемый authlogic пользователя, все они имеют доступ к _email и _password
 
+  Widget showCircularProgress() {
+    if (true) {
+      return Center(child: CircularProgressIndicator());
+    }
+    return Container(
+      height: 0.0,
+      width: 0.0,
+    );
+  }
+
   Future checkLoginToken(String email, String password) async {
     email = Uri.encodeQueryComponent(email);
     password = Uri.encodeQueryComponent(password);
@@ -167,7 +177,7 @@ class _LoginPageState extends State<LoginPage> {
 
   void _loginPressed() async {
     print('Пользователь хочет войти в систему с помощью $_email и $_password');
-
+    showCircularProgress();
     var token;
     try {
       token = await checkLoginToken(_email, _password);

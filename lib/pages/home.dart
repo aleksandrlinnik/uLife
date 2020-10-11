@@ -1,19 +1,41 @@
 import 'package:flutter/material.dart';
+import 'package:u_life/pages/login.dart';
+import 'package:u_life/models/home_widget.dart';
+import 'package:u_life/models/diary_widget.dart';
 
 import 'package:u_life/token.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   @override
+  _HomePageState createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  @override
+  var _index = 0;
+  void indexDock(index) {
+    setState(() {
+      _index = index;
+    });
+  }
+
+  openWidget(index) {
+    if (index == 0) return Home_Widget();
+    if (index == 1) return Diary_Widget();
+    /*if (index == 2) return Home_Widget();
+    if (index == 3) return Home_Widget();*/
+  }
+
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(
           title: const Center(
-            child: Text('Текущий вес'),
+            child: Text('uLife'),
           ),
           actions: [
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16),
-              child: Icon(Icons.add),
+              //child: Icon(Icons.add),
             ),
           ],
           backgroundColor: Colors.green,
@@ -27,7 +49,7 @@ class HomePage extends StatelessWidget {
                   color: Colors.green,
                 ),
                 child: Text(
-                  'Твое пиздатое имя',
+                  'uLife',
                   style: TextStyle(
                     color: Colors.white,
                     //fontSize: 24,
@@ -39,6 +61,7 @@ class HomePage extends StatelessWidget {
                 title: Text('Главная'),
                 onTap: () {
                   print('Главная');
+                  indexDock(0);
                   Navigator.pop(context);
                 },
               ),
@@ -47,14 +70,7 @@ class HomePage extends StatelessWidget {
                 title: Text('Дневник'),
                 onTap: () {
                   print('Дневник');
-                  Navigator.pop(context);
-                },
-              ),
-              ListTile(
-                leading: Icon(Icons.map),
-                title: Text('Мои планы питания'),
-                onTap: () {
-                  print('Мои планы питания');
+                  indexDock(1);
                   Navigator.pop(context);
                 },
               ),
@@ -63,6 +79,7 @@ class HomePage extends StatelessWidget {
                 title: Text('Отчёты'),
                 onTap: () {
                   print('Отчёты');
+                  indexDock(2);
                   Navigator.pop(context);
                 },
               ),
@@ -71,6 +88,16 @@ class HomePage extends StatelessWidget {
                 title: Text('Вес'),
                 onTap: () {
                   print('Вес');
+                  indexDock(3);
+                  Navigator.pop(context);
+                },
+              ),
+              ListTile(
+                leading: Icon(Icons.map),
+                title: Text('Мои планы питания'),
+                onTap: () {
+                  print('Мои планы питания');
+                  indexDock(4);
                   Navigator.pop(context);
                 },
               ),
@@ -79,14 +106,7 @@ class HomePage extends StatelessWidget {
                 title: Text('Диетический календарь'),
                 onTap: () {
                   print('Диетический календарь');
-                  Navigator.pop(context);
-                },
-              ),
-              ListTile(
-                leading: Icon(Icons.insert_photo),
-                title: Text('Фотоальбом'),
-                onTap: () {
-                  print('Фотоальбом');
+                  indexDock(5);
                   Navigator.pop(context);
                 },
               ),
@@ -95,6 +115,7 @@ class HomePage extends StatelessWidget {
                 title: Text('Настройки'),
                 onTap: () {
                   print('Настройки');
+                  indexDock(6);
                   Navigator.pop(context);
                 },
               ),
@@ -103,13 +124,27 @@ class HomePage extends StatelessWidget {
                 title: Text('Обратная связь'),
                 onTap: () {
                   print('Обратная связь');
+                  indexDock(7);
                   Navigator.pop(context);
+                },
+              ),
+              ListTile(
+                leading: Icon(Icons.exit_to_app),
+                title: Text('Выйти'),
+                onTap: () {
+                  print('Выйти');
+                  delete_token('token');
+                  Navigator.pop(context);
+                  Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute(builder: (context) => LoginPage()),
+                      ModalRoute.withName("/Home"));
                 },
               ),
             ],
           ),
         ),
-        body: null,
+        body: openWidget(_index),
         bottomNavigationBar: BottomNavigationBar(
           type: BottomNavigationBarType.fixed,
           backgroundColor: Colors.green,
@@ -117,19 +152,23 @@ class HomePage extends StatelessWidget {
           unselectedItemColor: Colors.white.withOpacity(.60),
           selectedFontSize: 14,
           unselectedFontSize: 14,
+          currentIndex: _index,
           onTap: (value) {
             if (value == 0) {
               print('Главная');
+              indexDock(0);
             }
             if (value == 1) {
               print('Дневник');
+              indexDock(1);
             }
             if (value == 2) {
               print('Отчеты');
+              indexDock(2);
             }
             if (value == 3) {
               print('Вес');
-              delete_token('token');
+              indexDock(3);
             }
           },
           items: [

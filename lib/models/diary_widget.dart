@@ -8,6 +8,18 @@ class Diary_Widget extends StatefulWidget {
 class _Diary_WidgetState extends State<Diary_Widget> {
   @override
   Widget build(BuildContext context) {
-    return Container(child: Text('Дневник'));
+    return ListView(
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(vertical: 15.0),
+          color: Colors.green,
+          child: Text(
+            'Сегодня: formatter',
+            style: TextStyle(color: Colors.white),
+            textAlign: TextAlign.center,
+          ),
+        )
+      ],
+    );
   }
 }

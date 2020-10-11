@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:u_life/pages/login.dart';
 import 'package:u_life/models/home_widget.dart';
 import 'package:u_life/models/diary_widget.dart';
+import 'package:u_life/models/reports_widget.dart';
 
 import 'package:u_life/token.dart';
 
@@ -22,8 +23,8 @@ class _HomePageState extends State<HomePage> {
   openWidget(index) {
     if (index == 0) return Home_Widget();
     if (index == 1) return Diary_Widget();
-    /*if (index == 2) return Home_Widget();
-    if (index == 3) return Home_Widget();*/
+    if (index == 2) return Reports_Widget();
+    //if (index == 3) return Home_Widget();
   }
 
   Widget build(BuildContext context) {

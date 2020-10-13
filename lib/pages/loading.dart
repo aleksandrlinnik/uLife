@@ -28,7 +28,6 @@ class _LoadingPageState extends State<LoadingPage> {
 
 class LoginFunc {
   OpenPages op;
-
   LoginFunc(OpenPages o) {
     op = o;
   }

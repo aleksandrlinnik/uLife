@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_auth_buttons/flutter_auth_buttons.dart';
 import 'package:u_life/pages/home.dart';
 import 'package:u_life/token.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
+import 'package:flutter_appauth/flutter_appauth.dart';
 
 class LoginScreen extends StatelessWidget {
   @override
@@ -135,10 +137,21 @@ class _LoginPageState extends State<LoginPage> {
               child: new Text('Создать аккаунт'),
               onPressed: _createAccountPressed,
             ),
+            GoogleSignInButton(
+              onPressed: () {
+                _createAccountGoogle();
+              },
+              darkMode: true, // default: false
+            ),
+            FacebookSignInButton(
+              onPressed: () {
+                _createAccountGoogle();
+              },
+            ),
             new FlatButton(
               child: new Text('У Вас уже есть аккаунт? Нажмите для входа.'),
               onPressed: _formChange,
-            )
+            ),
           ],
         ),
       );
@@ -151,10 +164,6 @@ class _LoginPageState extends State<LoginPage> {
     if (true) {
       return Center(child: CircularProgressIndicator());
     }
-    return Container(
-      height: 0.0,
-      width: 0.0,
-    );
   }
 
   Future checkLoginToken(String email, String password) async {
@@ -172,7 +181,13 @@ class _LoginPageState extends State<LoginPage> {
     );
 
     print('Функция checkLoginToken содержит: ' + g.body);
-    return (g.body);
+
+    Map<String, dynamic> respons = jsonDecode(g.body);
+    if (g.statusCode == 200) {
+      return respons["token"];
+    }
+
+    return respons["error"];
   }
 
   void _loginPressed() async {
@@ -186,7 +201,8 @@ class _LoginPageState extends State<LoginPage> {
       return;
     }
 
-    if (token == '{"error":"sql: no rows in result set"}') {
+    if (token == "sql: no rows in result set") {
+      //еще одно савнение на пароль
       print('Неверный логин или пароль');
       write_token('token', "");
       return;
@@ -210,6 +226,32 @@ class _LoginPageState extends State<LoginPage> {
   void _createAccountPressed() async {
     print(
         'Пользователь хочет создать учетную запись с помощью $_email и $_password');
+  }
+
+  _createAccountGoogle() async {
+    final FlutterAppAuth appAuth = FlutterAppAuth();
+    const AUTH0_DOMAIN = 'YOUR-AUTH0-DOMAIN';
+    const AUTH0_CLIENT_ID = 'YOUR-AUTH0-CLIENT-ID';
+
+    const AUTH0_REDIRECT_URI = 'com.auth0.flutterdemo://login-callback';
+    const AUTH0_ISSUER = 'https://$AUTH0_DOMAIN';
+
+    try {
+      final AuthorizationTokenResponse result =
+          await appAuth.authorizeAndExchangeCode(
+        AuthorizationTokenRequest(AUTH0_CLIENT_ID, AUTH0_REDIRECT_URI,
+            issuer: AUTH0_ISSUER,
+            scopes: [
+              'openid',
+              'profile',
+              'offline_access'
+            ],
+            promptValues: [
+              'login'
+            ] // ignore any existing session; force interactive login prompt
+            ),
+      );
+    } catch (e, s) {}
   }
 
   void _passwordReset() {

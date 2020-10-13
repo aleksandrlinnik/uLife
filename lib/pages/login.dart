@@ -139,13 +139,13 @@ class _LoginPageState extends State<LoginPage> {
             ),
             GoogleSignInButton(
               onPressed: () {
-                _createAccountGoogle();
+                //_createAccountGoogle();
               },
               darkMode: true, // default: false
             ),
             FacebookSignInButton(
               onPressed: () {
-                _createAccountGoogle();
+                //_createAccountGoogle();
               },
             ),
             new FlatButton(
@@ -181,21 +181,33 @@ class _LoginPageState extends State<LoginPage> {
     );
 
     print('Функция checkLoginToken содержит: ' + g.body);
+    Map<String, dynamic> respons;
+    try {
+      respons = jsonDecode(g.body);
+    } catch (e) {
+      print('error body' + e);
+      return;
+    }
 
-    Map<String, dynamic> respons = jsonDecode(g.body);
+    print('Функция checkLoginToken содержит: ' + g.body);
     if (g.statusCode == 200) {
       return respons["token"];
     }
 
-    return respons["error"];
+    if (g.statusCode > 299 && g.statusCode < 600) {
+      return respons["error"];
+    }
+
+    return "cannot connect to server";
   }
 
   void _loginPressed() async {
     print('Пользователь хочет войти в систему с помощью $_email и $_password');
     showCircularProgress();
-    var token;
+    String token;
     try {
       token = await checkLoginToken(_email, _password);
+      print('Ошибок нет: ' + token);
     } catch (e) {
       print('error' + e); //{"error":"sql: no rows in result set"}
       return;
@@ -228,7 +240,7 @@ class _LoginPageState extends State<LoginPage> {
         'Пользователь хочет создать учетную запись с помощью $_email и $_password');
   }
 
-  _createAccountGoogle() async {
+  /*_createAccountGoogle() async {
     final FlutterAppAuth appAuth = FlutterAppAuth();
     const AUTH0_DOMAIN = 'YOUR-AUTH0-DOMAIN';
     const AUTH0_CLIENT_ID = 'YOUR-AUTH0-CLIENT-ID';
@@ -252,7 +264,7 @@ class _LoginPageState extends State<LoginPage> {
             ),
       );
     } catch (e, s) {}
-  }
+  }*/
 
   void _passwordReset() {
     print(

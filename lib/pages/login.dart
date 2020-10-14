@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:oauth2_client/oauth2_helper.dart';
 import 'package:oauth2_client/google_oauth2_client.dart';
+import 'package:flutter_facebook_login/flutter_facebook_login.dart';
 
 class LoginScreen extends StatelessWidget {
   @override
@@ -146,7 +147,7 @@ class _LoginPageState extends State<LoginPage> {
             ),
             FacebookSignInButton(
               onPressed: () {
-                //_createAccountGoogle();
+                _loginFacebook();
               },
             ),
             new FlatButton(
@@ -202,6 +203,34 @@ class _LoginPageState extends State<LoginPage> {
     return "cannot connect to server";
   }
 
+  static final FacebookLogin facebookSignIn = new FacebookLogin();
+
+  Future<Null> _loginFacebook() async {
+    final FacebookLoginResult result = await facebookSignIn.logIn(['email']);
+
+    switch (result.status) {
+      case FacebookLoginStatus.loggedIn:
+        final FacebookAccessToken accessToken = result.accessToken;
+        print('''
+         Logged in!
+         
+         Token: ${accessToken.token}
+         User id: ${accessToken.userId}
+         Expires: ${accessToken.expires}
+         Permissions: ${accessToken.permissions}
+         Declined permissions: ${accessToken.declinedPermissions}
+         ''');
+        break;
+      case FacebookLoginStatus.cancelledByUser:
+        print('Login cancelled by the user.');
+        break;
+      case FacebookLoginStatus.error:
+        print('Something went wrong with the login process.\n'
+            'Here\'s the error Facebook gave us: ${result.errorMessage}');
+        break;
+    }
+  }
+
   void _loginPressed() async {
     print('Пользователь хочет войти в систему с помощью $_email и $_password');
     showCircularProgress();
@@ -241,28 +270,28 @@ class _LoginPageState extends State<LoginPage> {
         'Пользователь хочет создать учетную запись с помощью $_email и $_password');
   }
 
-  Oauth2ClientExample() {
-    Oauth2ClientExample();
-
-    Future<void> fetchFiles() async {
-      var hlp = OAuth2Helper(GoogleOAuth2Client(
-          redirectUri: 'com.teranet.app:/oauth2redirect',
-          customUriScheme: 'com.teranet.app'));
-
-      hlp.setAuthorizationParams(
-          grantType: OAuth2Helper.AUTHORIZATION_CODE,
-          clientId: 'XXX-XXX-XXX',
-          clientSecret: 'XXX-XXX-XXX',
-          scopes: ['https://www.googleapis.com/auth/drive.readonly']);
-
-      var resp = await hlp.get('https://www.googleapis.com/drive/v3/files');
-
-      print(resp.body);
-    }
-  }
-
   void _passwordReset() {
     print(
         "Пользователь хочет, чтобы запрос на сброс пароля был отправлен на $_email");
+  }
+}
+
+class Oauth2ClientExample {
+  Oauth2ClientExample();
+
+  Future<void> fetchFiles() async {
+    var hlp = OAuth2Helper(GoogleOAuth2Client(
+        redirectUri: 'com.teranet.app:/oauth2redirect',
+        customUriScheme: 'com.teranet.app'));
+
+    hlp.setAuthorizationParams(
+        grantType: OAuth2Helper.AUTHORIZATION_CODE,
+        clientId: 'XXX-XXX-XXX',
+        clientSecret: 'XXX-XXX-XXX',
+        scopes: ['https://www.googleapis.com/auth/drive.readonly']);
+
+    var resp = await hlp.get('https://www.googleapis.com/drive/v3/files');
+
+    print(resp.body);
   }
 }

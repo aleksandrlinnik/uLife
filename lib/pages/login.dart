@@ -4,7 +4,8 @@ import 'package:u_life/pages/home.dart';
 import 'package:u_life/token.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
-import 'package:flutter_appauth/flutter_appauth.dart';
+import 'package:oauth2_client/oauth2_helper.dart';
+import 'package:oauth2_client/google_oauth2_client.dart';
 
 class LoginScreen extends StatelessWidget {
   @override
@@ -139,7 +140,7 @@ class _LoginPageState extends State<LoginPage> {
             ),
             GoogleSignInButton(
               onPressed: () {
-                //_createAccountGoogle();
+                Oauth2ClientExample();
               },
               darkMode: true, // default: false
             ),
@@ -240,31 +241,25 @@ class _LoginPageState extends State<LoginPage> {
         'Пользователь хочет создать учетную запись с помощью $_email и $_password');
   }
 
-  /*_createAccountGoogle() async {
-    final FlutterAppAuth appAuth = FlutterAppAuth();
-    const AUTH0_DOMAIN = 'YOUR-AUTH0-DOMAIN';
-    const AUTH0_CLIENT_ID = 'YOUR-AUTH0-CLIENT-ID';
+  Oauth2ClientExample() {
+    Oauth2ClientExample();
 
-    const AUTH0_REDIRECT_URI = 'com.auth0.flutterdemo://login-callback';
-    const AUTH0_ISSUER = 'https://$AUTH0_DOMAIN';
+    Future<void> fetchFiles() async {
+      var hlp = OAuth2Helper(GoogleOAuth2Client(
+          redirectUri: 'com.teranet.app:/oauth2redirect',
+          customUriScheme: 'com.teranet.app'));
 
-    try {
-      final AuthorizationTokenResponse result =
-          await appAuth.authorizeAndExchangeCode(
-        AuthorizationTokenRequest(AUTH0_CLIENT_ID, AUTH0_REDIRECT_URI,
-            issuer: AUTH0_ISSUER,
-            scopes: [
-              'openid',
-              'profile',
-              'offline_access'
-            ],
-            promptValues: [
-              'login'
-            ] // ignore any existing session; force interactive login prompt
-            ),
-      );
-    } catch (e, s) {}
-  }*/
+      hlp.setAuthorizationParams(
+          grantType: OAuth2Helper.AUTHORIZATION_CODE,
+          clientId: 'XXX-XXX-XXX',
+          clientSecret: 'XXX-XXX-XXX',
+          scopes: ['https://www.googleapis.com/auth/drive.readonly']);
+
+      var resp = await hlp.get('https://www.googleapis.com/drive/v3/files');
+
+      print(resp.body);
+    }
+  }
 
   void _passwordReset() {
     print(

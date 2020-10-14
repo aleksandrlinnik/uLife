@@ -94,41 +94,6 @@
 67-->C:\Users\a.linnik\Documents\GitHub\uLife\android\app\src\main\AndroidManifest.xml:44:13-44
 68            android:value="2" />
 68-->C:\Users\a.linnik\Documents\GitHub\uLife\android\app\src\main\AndroidManifest.xml:45:13-30
-69
-70        <activity
-70-->[net.openid:appauth:0.7.1] C:\Users\a.linnik\.gradle\caches\transforms-2\files-2.1\440234695fede7e31657ae9d4e5b6a0a\jetified-appauth-0.7.1\AndroidManifest.xml:27:9-31:75
-71            android:name="net.openid.appauth.AuthorizationManagementActivity"
-71-->[net.openid:appauth:0.7.1] C:\Users\a.linnik\.gradle\caches\transforms-2\files-2.1\440234695fede7e31657ae9d4e5b6a0a\jetified-appauth-0.7.1\AndroidManifest.xml:28:13-78
-72            android:exported="false"
-72-->[net.openid:appauth:0.7.1] C:\Users\a.linnik\.gradle\caches\transforms-2\files-2.1\440234695fede7e31657ae9d4e5b6a0a\jetified-appauth-0.7.1\AndroidManifest.xml:29:13-37
-73            android:launchMode="singleTask"
-73-->[net.openid:appauth:0.7.1] C:\Users\a.linnik\.gradle\caches\transforms-2\files-2.1\440234695fede7e31657ae9d4e5b6a0a\jetified-appauth-0.7.1\AndroidManifest.xml:30:13-44
-74            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-74-->[net.openid:appauth:0.7.1] C:\Users\a.linnik\.gradle\caches\transforms-2\files-2.1\440234695fede7e31657ae9d4e5b6a0a\jetified-appauth-0.7.1\AndroidManifest.xml:31:13-72
-75        <activity
-75-->[net.openid:appauth:0.7.1] C:\Users\a.linnik\.gradle\caches\transforms-2\files-2.1\440234695fede7e31657ae9d4e5b6a0a\jetified-appauth-0.7.1\AndroidManifest.xml:32:9-43:20
-76            android:name="net.openid.appauth.RedirectUriReceiverActivity"
-76-->[net.openid:appauth:0.7.1] C:\Users\a.linnik\.gradle\caches\transforms-2\files-2.1\440234695fede7e31657ae9d4e5b6a0a\jetified-appauth-0.7.1\AndroidManifest.xml:33:13-74
-77            android:exported="true" >
-77-->[net.openid:appauth:0.7.1] C:\Users\a.linnik\.gradle\caches\transforms-2\files-2.1\440234695fede7e31657ae9d4e5b6a0a\jetified-appauth-0.7.1\AndroidManifest.xml:34:13-36
-78            <intent-filter>
-78-->[net.openid:appauth:0.7.1] C:\Users\a.linnik\.gradle\caches\transforms-2\files-2.1\440234695fede7e31657ae9d4e5b6a0a\jetified-appauth-0.7.1\AndroidManifest.xml:35:13-42:29
-79                <action android:name="android.intent.action.VIEW" />
-79-->[net.openid:appauth:0.7.1] C:\Users\a.linnik\.gradle\caches\transforms-2\files-2.1\440234695fede7e31657ae9d4e5b6a0a\jetified-appauth-0.7.1\AndroidManifest.xml:36:17-69
-79-->[net.openid:appauth:0.7.1] C:\Users\a.linnik\.gradle\caches\transforms-2\files-2.1\440234695fede7e31657ae9d4e5b6a0a\jetified-appauth-0.7.1\AndroidManifest.xml:36:25-66
-80
-81                <category android:name="android.intent.category.DEFAULT" />
-81-->[net.openid:appauth:0.7.1] C:\Users\a.linnik\.gradle\caches\transforms-2\files-2.1\440234695fede7e31657ae9d4e5b6a0a\jetified-appauth-0.7.1\AndroidManifest.xml:38:17-76
-81-->[net.openid:appauth:0.7.1] C:\Users\a.linnik\.gradle\caches\transforms-2\files-2.1\440234695fede7e31657ae9d4e5b6a0a\jetified-appauth-0.7.1\AndroidManifest.xml:38:27-73
-82                <category android:name="android.intent.category.BROWSABLE" />
-82-->[net.openid:appauth:0.7.1] C:\Users\a.linnik\.gradle\caches\transforms-2\files-2.1\440234695fede7e31657ae9d4e5b6a0a\jetified-appauth-0.7.1\AndroidManifest.xml:39:17-78
-82-->[net.openid:appauth:0.7.1] C:\Users\a.linnik\.gradle\caches\transforms-2\files-2.1\440234695fede7e31657ae9d4e5b6a0a\jetified-appauth-0.7.1\AndroidManifest.xml:39:27-75
-83
-84                <data android:scheme="com.auth0.flutterdemo" />
-84-->[net.openid:appauth:0.7.1] C:\Users\a.linnik\.gradle\caches\transforms-2\files-2.1\440234695fede7e31657ae9d4e5b6a0a\jetified-appauth-0.7.1\AndroidManifest.xml:41:17-67
-84-->[net.openid:appauth:0.7.1] C:\Users\a.linnik\.gradle\caches\transforms-2\files-2.1\440234695fede7e31657ae9d4e5b6a0a\jetified-appauth-0.7.1\AndroidManifest.xml:41:23-64
-85            </intent-filter>
-86        </activity>
-87    </application>
-88
-89</manifest>
+69    </application>
+70
+71</manifest>

@@ -8,7 +8,7 @@ void main() {
 }
 
 class MyApp extends StatelessWidget {
-  static final URL = "194.5.3.1:9342";
+  static final URL = "http://194-67-109-92.cloudvps.regruhosting.ru:29013";
   @override
   Widget build(BuildContext context) {
     return MaterialApp(

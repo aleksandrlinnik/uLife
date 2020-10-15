@@ -116,6 +116,19 @@ class _LoginPageState extends State<LoginPage> {
               child: new Text('Войти'),
               onPressed: _loginPressed,
             ),
+            GoogleSignInButton(
+              text: 'Войти с помощью Google',
+              onPressed: () {
+                Oauth2ClientExample();
+              },
+              darkMode: true, // default: false
+            ),
+            FacebookSignInButton(
+              text: 'Войти с помощью Facebook',
+              onPressed: () {
+                //_createAccountGoogle();
+              },
+            ),
             new FlatButton(
               child: new Text(
                 'У Вас нет аккаунта? Нажмите тут, что бы зарегистрироваться',
@@ -141,12 +154,14 @@ class _LoginPageState extends State<LoginPage> {
               onPressed: _createAccountPressed,
             ),
             GoogleSignInButton(
+              text: 'Регистрация с помощью Google',
               onPressed: () {
                 Oauth2ClientExample();
               },
               darkMode: true, // default: false
             ),
             FacebookSignInButton(
+              text: 'Регистрация с помощью Facebook',
               onPressed: () {
                 //_createAccountGoogle();
               },
@@ -170,11 +185,10 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Future checkLoginToken(String email, String password) async {
-    email = Uri.encodeQueryComponent(email);
-    password = Uri.encodeQueryComponent(password);
-    var u = MyApp.URL;
+    /*email = Uri.encodeQueryComponent(email);
+    password = Uri.encodeQueryComponent(password);*/
     var g = await http.post(
-      'https://7186ad68888d.ngrok.io/oauth/login/simple',
+      MyApp.URL + '/oauth/login/simple',
       headers: <String, String>{
         'Content-Type': 'application/json; charset=UTF-8',
       },
@@ -184,22 +198,26 @@ class _LoginPageState extends State<LoginPage> {
       }),
     );
 
-    print('Функция checkLoginToken содержит: ' + g.body);
     Map<String, dynamic> respons;
     try {
       respons = jsonDecode(g.body);
     } catch (e) {
-      print('error body' + e);
+      print('error body' + e.toString());
       return;
     }
 
     print('Функция checkLoginToken содержит: ' + g.body);
-    if (g.statusCode == 200) {
-      return respons["token"];
-    }
+    try {
+      if (g.statusCode == 200) {
+        return respons["token"];
+      }
 
-    if (g.statusCode > 299 && g.statusCode < 600) {
-      return respons["error"];
+      if (g.statusCode > 299 && g.statusCode < 600) {
+        return respons["error"];
+      }
+    } catch (e) {
+      print('error' + e.toString()); //{"error":"sql: no rows in result set"}
+      return;
     }
 
     return "cannot connect to server";
@@ -211,13 +229,15 @@ class _LoginPageState extends State<LoginPage> {
     String token;
     try {
       token = await checkLoginToken(_email, _password);
-      print('Ошибок нет: ' + token);
+      print('Ответ сервера: ' + token);
     } catch (e) {
-      print('error' + e); //{"error":"sql: no rows in result set"}
+      print('Ошибка: ' + e.toString()); //{"error":"sql: no rows in result set"}
       return;
     }
 
-    if (token == "sql: no rows in result set") {
+    if (token == "sql: no rows in result set" ||
+        token ==
+            "crypto/bcrypt: hashedPassword is not the hash of the given password") {
       //еще одно савнение на пароль
       print('Неверный логин или пароль');
       write_token('token', "");
@@ -256,7 +276,7 @@ class _LoginPageState extends State<LoginPage> {
           grantType: OAuth2Helper.AUTHORIZATION_CODE,
           clientId: 'XXX-XXX-XXX',
           clientSecret: 'XXX-XXX-XXX',
-          scopes: ['https://www.googleapis.com/auth/drive.readonly']);
+          scopes: [MyApp.URL + '/oauth/login/oauth2']);
 
       var resp = await hlp.get('https://www.googleapis.com/drive/v3/files');
 

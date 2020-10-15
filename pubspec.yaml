@@ -33,7 +33,6 @@ dependencies:
   flutter_secure_storage: ^3.3.4
   flutter_auth_buttons: ^0.10.0
   oauth2_client: ^1.6.0
-  flutter_facebook_login: ^3.0.0
 
 dev_dependencies:
   flutter_test:

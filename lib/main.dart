@@ -8,6 +8,7 @@ void main() {
 }
 
 class MyApp extends StatelessWidget {
+  static final URL = "194.5.3.1:9342";
   @override
   Widget build(BuildContext context) {
     return MaterialApp(

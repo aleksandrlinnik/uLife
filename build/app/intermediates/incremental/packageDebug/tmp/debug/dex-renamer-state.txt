@@ -1,4 +1,4 @@
-#Wed Oct 14 12:04:38 AST 2020
-base.0=C\:\\Users\\a.linnik\\Documents\\GitHub\\uLife\\build\\app\\intermediates\\dex\\debug\\mergeDexDebug\\out\\classes.dex
+#Thu Oct 15 11:45:30 AST 2020
+base.0=C\:\\Users\\an.pugach\\Desktop\\flutter\\uLife\\build\\app\\intermediates\\dex\\debug\\mergeDexDebug\\out\\classes.dex
 path.0=classes.dex
 renamed.0=classes.dex

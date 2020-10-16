@@ -252,11 +252,6 @@ class _LoginPageState extends State<LoginPage> {
           MaterialPageRoute(builder: (context) => HomePage()),
           ModalRoute.withName("/Home"));
     }
-
-    /*Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => HomePage()),
-    );*/
   }
 
   void _createAccountPressed() async {

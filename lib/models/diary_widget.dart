@@ -1,7 +1,7 @@
 import 'dart:ffi';
-
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:u_life/models/search_widget.dart';
 
 Map<String, String> months = {
   '01': 'января',
@@ -17,6 +17,25 @@ Map<String, String> months = {
   '11': 'ноября',
   '12': 'декабря'
 };
+
+/*Future getupdate_info() async {
+  /*email = Uri.encodeQueryComponent(email);
+    password = Uri.encodeQueryComponent(password);*/
+  var g = await http
+      .get(MyApp.URL + '/' + Uri(queryParameters: <String, String>{
+        'token': email,
+        'q': "гречка",
+      }).toString(), headers: <String, String>{
+    'Content-Type': 'application/json; charset=UTF-8',
+  });
+}*/
+
+openSearch(BuildContext context) {
+  Navigator.push(
+    context,
+    MaterialPageRoute(builder: (context) => Search()),
+  );
+}
 
 class Diary_Widget extends StatefulWidget {
   @override
@@ -43,13 +62,16 @@ class _Diary_WidgetState extends State<Diary_Widget> {
           ),
         ),
         Container(
+          margin: const EdgeInsets.all(15.0),
           child: Row(
             children: [
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Оставшиеся калории'),
-                  Text('Употреблено калории'),
+                  Text('Оставшиеся калории',
+                      style: TextStyle(fontWeight: FontWeight.bold)),
+                  Text('Употреблено калории',
+                      style: TextStyle(fontWeight: FontWeight.bold)),
                 ],
               ),
               Column(
@@ -62,23 +84,28 @@ class _Diary_WidgetState extends State<Diary_Widget> {
             ],
           ),
         ),
-        TimeToEat(wb_sunny, 'Завтрак');
+        TimeToEat(Icons.wb_sunny, 'Завтрак')
       ],
     );
   }
 }
 
 class TimeToEat extends StatefulWidget {
-   @override
-  _TimeToEatState createState() => _TimeToEatState();
+  IconData icon;
+  String title;
+  TimeToEat(IconData icon, String title) {
+    this.icon = icon;
+    this.title = title;
+  }
+  @override
+  _TimeToEatState createState() => _TimeToEatState(this.icon, this.title);
 }
-
 
 class _TimeToEatState extends State<TimeToEat> {
   IconData icon;
   String title;
 
-  TimeToEat(IconData icon, String title){
+  _TimeToEatState(IconData icon, String title) {
     this.icon = icon;
     this.title = title;
   }
@@ -86,23 +113,58 @@ class _TimeToEatState extends State<TimeToEat> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      child: Column(
-        children: [
-          Container(
-            color: Colors.black26,
-            child:
-              Row(
-                children: [
-                  Icon(icon),
-                  Text(title.toString()),
-                  Text('10 калорий')
-                ],
-              )
-          ),
-          Meal(1.5, '1', 'Название', 1)
-        ],
-      )
-    );
+        color: Colors.grey[100],
+        child: Column(
+          children: [
+            Container(
+                color: Colors.grey[200],
+                padding: const EdgeInsets.all(15.0),
+                child: Row(
+                  children: [
+                    Container(
+                      margin: const EdgeInsets.only(right: 15.0),
+                      child: Icon(
+                        icon,
+                        color: Colors.green,
+                      ),
+                    ),
+                    Text(
+                      title.toString(),
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    Text(' (10 калорий)')
+                  ],
+                )),
+            Meal(null, '1', 'Название', 1),
+            Meal(null, '1', 'Название', 1),
+            Meal(null, '1', 'Название', 1),
+            Meal(null, '1', 'Название', 1),
+            Meal(null, '1', 'Название', 1),
+            Meal(null, '1', 'Название', 1),
+            Meal(null, '1', 'Название', 1),
+            Meal(null, '1', 'Название', 1),
+            Meal(null, '1', 'Название', 1),
+            Meal(null, '1', 'Название', 1),
+            Meal(null, '1', 'Название', 1),
+            Meal(null, '1', 'Название', 1),
+            Meal(null, '1', 'Название', 1),
+            Meal(null, '1', 'Название', 1),
+            Meal(null, '1', 'Название', 1),
+            Meal(null, '1', 'Название', 1),
+            Meal(null, '1', 'Название', 1),
+            Meal(null, '1', 'Название', 1),
+            Container(
+                margin: const EdgeInsets.symmetric(vertical: 10.0),
+                child: RaisedButton(
+                  color: Colors.green,
+                  textColor: Colors.white,
+                  child: Text('Добавить продукт'),
+                  disabledColor: Colors.green,
+                  disabledTextColor: Colors.white,
+                  onPressed: openSearch(context),
+                ))
+          ],
+        ));
   }
 }
 
@@ -122,6 +184,7 @@ class Meal extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      margin: const EdgeInsets.all(5.0),
       child: Row(
         children: [
           Text(kall.toString()),

@@ -90,6 +90,7 @@ class _LoginPageState extends State<LoginPage> {
           new Container(
             child: new TextField(
               controller: _emailFilter,
+              keyboardType: TextInputType.emailAddress,
               decoration: new InputDecoration(labelText: 'Электронная почта'),
             ),
           ),

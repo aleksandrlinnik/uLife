@@ -18,25 +18,6 @@ Map<String, String> months = {
   '12': 'декабря'
 };
 
-/*Future getupdate_info() async {
-  /*email = Uri.encodeQueryComponent(email);
-    password = Uri.encodeQueryComponent(password);*/
-  var g = await http
-      .get(MyApp.URL + '/' + Uri(queryParameters: <String, String>{
-        'token': email,
-        'q': "гречка",
-      }).toString(), headers: <String, String>{
-    'Content-Type': 'application/json; charset=UTF-8',
-  });
-}*/
-
-openSearch(BuildContext context) {
-  Navigator.push(
-    context,
-    MaterialPageRoute(builder: (context) => Search()),
-  );
-}
-
 class Diary_Widget extends StatefulWidget {
   @override
   _Diary_WidgetState createState() => _Diary_WidgetState();
@@ -154,15 +135,18 @@ class _TimeToEatState extends State<TimeToEat> {
             Meal(null, '1', 'Название', 1),
             Meal(null, '1', 'Название', 1),
             Container(
-                margin: const EdgeInsets.symmetric(vertical: 10.0),
-                child: RaisedButton(
+              margin: const EdgeInsets.symmetric(vertical: 10.0),
+              child: RaisedButton(
                   color: Colors.green,
                   textColor: Colors.white,
                   child: Text('Добавить продукт'),
                   disabledColor: Colors.green,
                   disabledTextColor: Colors.white,
-                  onPressed: openSearch(context),
-                ))
+                  onPressed: () {
+                    Navigator.push(context,
+                        MaterialPageRoute(builder: (context) => Search()));
+                  }),
+            ),
           ],
         ));
   }

@@ -32,7 +32,7 @@ class SearchList extends StatefulWidget {
 }
 
 class _SearchState extends State<SearchList> {
-  static List<Item> product_list;
+  static List<Item> product_list = List<Item>();
 
   final TextEditingController _search = new TextEditingController();
 
@@ -43,17 +43,28 @@ class _SearchState extends State<SearchList> {
       onChanged: getsearch_info,
       decoration: new InputDecoration(labelText: 'Введите название продукта'),
     );
+    //product_list = new List<Item>();
+    //getsearch_info("гречка");
     return Container(
         padding: const EdgeInsets.all(15.0),
         child: ListView(children: [
           textField,
           Container(
             child: ListView.builder(
-              padding: const EdgeInsets.all(8),
-              itemCount: product_list.length,
-              itemBuilder: (BuildContext context, int index) {
-                return product("fdf");
-                /*return Container(
+                shrinkWrap: true,
+                padding: const EdgeInsets.all(8),
+                itemCount: product_list?.length ?? 0,
+                itemBuilder: (BuildContext context, int index) {
+                  return Container(
+                    height: 50,
+                    margin: EdgeInsets.all(2),
+                    child: Center(
+                        child: Text(
+                      '${product_list[index].id} (${product_list[index].title})',
+                      style: TextStyle(fontSize: 18),
+                    )),
+                  );
+                  /*return Container(
                   height: 50,
                   margin: EdgeInsets.all(2),
                   color: msgCount[index]>=10? Colors.blue[400]:
@@ -64,42 +75,41 @@ class _SearchState extends State<SearchList> {
                     )
                   ),
                 );*/
-              }
-            ),
+                }),
           )
-        ]
-      )
-    );
+        ]));
   }
 
   void getsearch_info(String value) async {
-      String token = await read_token('token');
-      if (_search.text.isEmpty) {
-        search = "";
-      } else {
-        search = _search.text;
-      }
-      print('search: ' + search);
-      var g = await http.get(
-          MyApp.URL +
-              '/items/search' +
-              Uri(queryParameters: <String, String>{
-                'token': token,
-                'q': search,
-              }).toString(),
-          headers: <String, String>{
-            'Content-Type': 'application/json; charset=UTF-8',
-          });
+    String token = await read_token('token');
+    if (_search.text.isEmpty) {
+      search = "";
+    } else {
+      search = _search.text;
+    }
+    print('search: ' + search);
+    var g = await http.get(
+        MyApp.URL +
+            '/items/search' +
+            Uri(queryParameters: <String, String>{
+              'token': token,
+              'q': value,
+            }).toString(),
+        headers: <String, String>{
+          'Content-Type': 'application/json; charset=UTF-8',
+        });
 
-      print('g.body: ' + g.body);
-      var f = itemFromJSON(g.body);
-      /*for (var i = 0; i < f.length; i++) {
+    print('g.body: ' + g.body);
+    var f = itemFromJSON(g.body);
+    /*for (var i = 0; i < f.length; i++) {
         _SearchState.product_list
             //print(f[i].title);
             product(f[i].title);
       //product(null);
     }*/
-    _SearchState.product_list = f;
+    setState(() {
+      _SearchState.product_list = f;
+    });
   }
 
   Widget product(String name) {

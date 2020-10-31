@@ -42,7 +42,152 @@ class _Diary_WidgetState extends State<Diary_Widget> {
               borderRadius: BorderRadius.circular(10),
               color: Color.fromRGBO(37, 37, 37, 1),
             ),
-            child: null),
+            child: Column(
+              children: [
+                Container(
+                  width: 200,
+                  height: 200,
+                  margin: const EdgeInsets.fromLTRB(0, 0, 0, 30),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10000),
+                    color: Color.fromRGBO(37, 37, 37, 1),
+                    border: Border.all(color: Colors.green, width: 7.0),
+                  ),
+                  child: Center(
+                    child: Text(
+                      '1500\nКАЛОРИЙ ОСТАЛОСЬ',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 21,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+                Column(
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          flex: 2,
+                          child: Text(
+                            'БЕЛКИ',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          flex: 2,
+                          child: Text(
+                            'ЖИРЫ',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          flex: 2,
+                          child: Text(
+                            'УГЛЕВОДЫ',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                          flex: 2,
+                          child: Text(
+                            '-',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: Colors.green,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          flex: 2,
+                          child: Text(
+                            '-',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: Colors.green,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          flex: 2,
+                          child: Text(
+                            '-',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: Colors.green,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                          flex: 2,
+                          child: Text(
+                            '20 гр.',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          flex: 2,
+                          child: Text(
+                            '10 гр.',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          flex: 2,
+                          child: Text(
+                            '50 гр.',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                            ),
+                          ),
+                        ),
+                      ],
+                    )
+                  ],
+                ),
+              ],
+            )),
         //еда по часам
         Container(
             margin: EdgeInsets.all(10.0),
@@ -51,7 +196,196 @@ class _Diary_WidgetState extends State<Diary_Widget> {
               borderRadius: BorderRadius.circular(10),
               color: Color.fromRGBO(37, 37, 37, 1),
             ),
-            child: null),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
+                      child: Icon(
+                        Icons.fastfood,
+                        color: Colors.green,
+                      ),
+                    ),
+                    Text(
+                      'Еда',
+                      style: TextStyle(fontSize: 21, color: Colors.white),
+                    )
+                  ],
+                ),
+                //начало раздела
+                Container(
+                  padding: const EdgeInsets.symmetric(vertical: 10.0),
+                  decoration: BoxDecoration(
+                    border: Border(
+                        bottom: BorderSide(color: Colors.white60, width: 1.0)),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        flex: 1,
+                        child: Text(
+                          'Кол-во',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(fontSize: 12, color: Colors.white60),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 1,
+                        child: Text(
+                          'Белки',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(fontSize: 12, color: Colors.white60),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 1,
+                        child: Text(
+                          'Жиры',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(fontSize: 12, color: Colors.white60),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 1,
+                        child: Text(
+                          'Углеводы',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(fontSize: 12, color: Colors.white60),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 1,
+                        child: Text(
+                          'ККалл',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(fontSize: 12, color: Colors.white60),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Container(
+                  margin: const EdgeInsets.fromLTRB(0, 20, 0, 0),
+                  decoration: BoxDecoration(
+                    border: Border(
+                        bottom: BorderSide(color: Colors.white, width: 2.0)),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        flex: 4,
+                        child: Text(
+                          'Завтрак',
+                          style: TextStyle(
+                              fontSize: 16,
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 2,
+                        child: RaisedButton(
+                            color: Color.fromRGBO(59, 213, 91, 1),
+                            textColor: Colors.white,
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: 15.0),
+                            child: Text(
+                              'Добавить',
+                              style: TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(18.0)),
+                            onPressed: () {}),
+                      )
+                    ],
+                  ),
+                ),
+                //за день
+                food(),
+                food(),
+                Container(
+                  margin: const EdgeInsets.fromLTRB(0, 20, 0, 0),
+                  decoration: BoxDecoration(
+                    border: Border(
+                        bottom: BorderSide(color: Colors.white, width: 2.0)),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        flex: 4,
+                        child: Text(
+                          'Обед',
+                          style: TextStyle(
+                              fontSize: 16,
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 2,
+                        child: RaisedButton(
+                            color: Color.fromRGBO(59, 213, 91, 1),
+                            textColor: Colors.white,
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: 15.0),
+                            child: Text(
+                              'Добавить',
+                              style: TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(18.0)),
+                            onPressed: () {}),
+                      )
+                    ],
+                  ),
+                ),
+                //за день
+                food(),
+                food(),
+                food(),
+                food(),
+                Container(
+                  margin: const EdgeInsets.fromLTRB(0, 20, 0, 0),
+                  decoration: BoxDecoration(
+                    border: Border(
+                        bottom: BorderSide(color: Colors.white, width: 2.0)),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        flex: 4,
+                        child: Text(
+                          'Ужиин',
+                          style: TextStyle(
+                              fontSize: 16,
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 2,
+                        child: RaisedButton(
+                            color: Color.fromRGBO(59, 213, 91, 1),
+                            textColor: Colors.white,
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: 15.0),
+                            child: Text(
+                              'Добавить',
+                              style: TextStyle(fontWeight: FontWeight.bold),
+                            ),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(18.0)),
+                            onPressed: () {}),
+                      )
+                    ],
+                  ),
+                ),
+                //за день
+                food(),
+                food(),
+              ],
+            )),
         //Вода
         Container(
             margin: EdgeInsets.all(10.0),
@@ -60,7 +394,25 @@ class _Diary_WidgetState extends State<Diary_Widget> {
               borderRadius: BorderRadius.circular(10),
               color: Color.fromRGBO(37, 37, 37, 1),
             ),
-            child: null),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
+                      child: Icon(
+                        Icons.free_breakfast,
+                        color: Colors.green,
+                      ),
+                    ),
+                    Text(
+                      'Вода',
+                      style: TextStyle(fontSize: 21, color: Colors.white),
+                    )
+                  ],
+                )
+              ],
+            )),
         //Сон
         Container(
             margin: EdgeInsets.all(10.0),
@@ -69,8 +421,98 @@ class _Diary_WidgetState extends State<Diary_Widget> {
               borderRadius: BorderRadius.circular(10),
               color: Color.fromRGBO(37, 37, 37, 1),
             ),
-            child: null),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
+                      child: Icon(
+                        Icons.airline_seat_individual_suite,
+                        color: Colors.green,
+                      ),
+                    ),
+                    Text(
+                      'Сон',
+                      style: TextStyle(fontSize: 21, color: Colors.white),
+                    )
+                  ],
+                )
+              ],
+            )),
       ],
+    );
+  }
+
+  food() {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(0, 0, 0, 10),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: Colors.white, width: 1.0)),
+      ),
+      child: Column(
+        children: [
+          Container(
+              width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
+              decoration: BoxDecoration(
+                border: Border(
+                    bottom: BorderSide(color: Colors.white38, width: 1.0)),
+              ),
+              child: Text(
+                'Гречка',
+                style: TextStyle(color: Colors.white),
+                textAlign: TextAlign.left,
+              )),
+          Container(
+            padding: const EdgeInsets.fromLTRB(0, 10, 0, 0),
+            child: Row(
+              children: [
+                Expanded(
+                  flex: 1,
+                  child: Text(
+                    '100 гр.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 12, color: Colors.white60),
+                  ),
+                ),
+                Expanded(
+                  flex: 1,
+                  child: Text(
+                    '2.7',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 12, color: Colors.white60),
+                  ),
+                ),
+                Expanded(
+                  flex: 1,
+                  child: Text(
+                    '0.1',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 12, color: Colors.white60),
+                  ),
+                ),
+                Expanded(
+                  flex: 1,
+                  child: Text(
+                    '2.1',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 12, color: Colors.white60),
+                  ),
+                ),
+                Expanded(
+                  flex: 1,
+                  child: Text(
+                    '36',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 12, color: Colors.white60),
+                  ),
+                ),
+              ],
+            ),
+          )
+        ],
+      ),
     );
   }
 }

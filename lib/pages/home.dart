@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:u_life/pages/login.dart';
 import 'package:u_life/models/news_widget.dart';
 import 'package:u_life/models/diary_widget.dart';
-import 'package:u_life/models/reports_widget.dart';
-
 import 'package:u_life/token.dart';
 
 class HomePage extends StatefulWidget {

@@ -33,6 +33,7 @@ dependencies:
   flutter_secure_storage: ^3.3.4
   flutter_auth_buttons: ^0.10.0
   oauth2_client: ^1.6.0
+  charts_flutter: ^0.9.0
   intl:
 
 dev_dependencies:

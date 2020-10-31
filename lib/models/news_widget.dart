@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-class Home_Widget extends StatefulWidget {
+class News_Widget extends StatefulWidget {
   @override
-  _Home_WidgetState createState() => _Home_WidgetState();
+  _News_WidgetState createState() => _News_WidgetState();
 }
 
-class _Home_WidgetState extends State<Home_Widget> {
+class _News_WidgetState extends State<News_Widget> {
   @override
   Widget build(BuildContext context) {
     return ListView(
@@ -28,9 +28,12 @@ class _Home_WidgetState extends State<Home_Widget> {
 
 Widget news() {
   return Container(
-    decoration: BoxDecoration(color: Colors.grey[100]),
-    padding: const EdgeInsets.all(15.0),
-    margin: const EdgeInsets.symmetric(vertical: 5.0),
+    margin: EdgeInsets.all(10.0),
+    padding: EdgeInsets.all(20.0),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(10),
+      color: Color.fromRGBO(37, 37, 37, 1),
+    ),
     child: Column(
       children: [
         Row(
@@ -52,11 +55,15 @@ Widget news() {
                 Text(
                   'Автор поста',
                   textAlign: TextAlign.left,
+                  style: TextStyle(color: Colors.white),
                 ),
                 Text(
                   '5 часов назад',
                   textAlign: TextAlign.left,
-                  style: TextStyle(color: Colors.black54, fontSize: 10),
+                  style: TextStyle(
+                    color: Colors.white60,
+                    fontSize: 10,
+                  ),
                 ),
               ],
             )
@@ -65,7 +72,9 @@ Widget news() {
         Container(
           margin: const EdgeInsets.symmetric(vertical: 15),
           child: Text(
-              "With new version of flutter and material theme u need to use the Padding widgett too in order to have an image that doesn't fill its container. For example if you want to insert a rounded image in the AppBar u must use padding or your image will always be as high as the AppBar. Hope this will help someone"),
+            "With new version of flutter and material theme u need to use the Padding widgett too in order to have an image that doesn't fill its container. For example if you want to insert a rounded image in the AppBar u must use padding or your image will always be as high as the AppBar. Hope this will help someone",
+            style: TextStyle(color: Colors.white),
+          ),
         ),
         Container(
           child: Image.network(

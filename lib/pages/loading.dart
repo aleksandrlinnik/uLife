@@ -11,56 +11,40 @@ class LoadingPage extends StatefulWidget {
 class _LoadingPageState extends State<LoadingPage> {
   @override
   Widget build(BuildContext context) {
-    var op = new LoginFunc(new OpenPages(context));
-    op.login();
+    login();
     return Container(
-      color: Colors.green,
+      color: Colors.black,
       child: Center(
-        child: Image.asset(
+        /*child: Image.asset(
           'assets/images/logo-white.png',
           fit: BoxFit.cover,
           height: 100,
+        ),*/
+        child: Text(
+          'uLife',
+          style: TextStyle(
+              color: Colors.white,
+              decoration: TextDecoration.none,
+              fontFamily: 'Open Sans'),
         ),
       ),
     );
-  }
-}
-
-class LoginFunc {
-  OpenPages op;
-  LoginFunc(OpenPages o) {
-    op = o;
   }
 
   login() async {
     String s = await read_token('token');
     if (s == "" || s == null || s == 'null') {
       print(s);
-      op.openLogin();
+      Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(builder: (context) => LoginPage()),
+          ModalRoute.withName("/Home"));
     } else {
       print(s);
-      op.openHome();
+      Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(builder: (context) => HomePage()),
+          ModalRoute.withName("/Home"));
     }
-  }
-}
-
-class OpenPages {
-  BuildContext context;
-  openLogin() {
-    Navigator.pushAndRemoveUntil(
-        context,
-        MaterialPageRoute(builder: (context) => LoginPage()),
-        ModalRoute.withName("/Home"));
-  }
-
-  openHome() {
-    Navigator.pushAndRemoveUntil(
-        context,
-        MaterialPageRoute(builder: (context) => HomePage()),
-        ModalRoute.withName("/Home"));
-  }
-
-  OpenPages(BuildContext context) {
-    this.context = context;
   }
 }

@@ -19,9 +19,10 @@ class _HomePageState extends State<HomePage> {
 
   openWidget(index) {
     if (index == 0) return Diary_Widget();
-    if (index == 1) return News_Widget();
+    //if (index == 1) return News_Widget();
     //if (index == 2) return Reports_Widget();
-    //if (index == 3) return Home_Widget();
+    if (index == 3) return News_Widget();
+    //if (index == 4) return Home_Widget();
   }
 
   Widget build(BuildContext context) {
@@ -48,16 +49,20 @@ class _HomePageState extends State<HomePage> {
               indexDock(0);
             }
             if (value == 1) {
-              print('Лента');
+              print('Сервисы');
               indexDock(1);
             }
             if (value == 2) {
-              print('Отчеты');
+              print('Чат');
               indexDock(2);
             }
             if (value == 3) {
-              print('Вес');
+              print('Лента');
               indexDock(3);
+            }
+            if (value == 4) {
+              print('Профиль');
+              indexDock(4);
             }
           },
           items: [
@@ -66,12 +71,16 @@ class _HomePageState extends State<HomePage> {
               icon: Icon(Icons.restaurant),
             ),
             BottomNavigationBarItem(
-              title: Text('Лента'),
-              icon: Icon(Icons.library_books),
+              title: Text('Сервисы'),
+              icon: Icon(Icons.apps),
             ),
             BottomNavigationBarItem(
               title: Text('Чат'),
               icon: Icon(Icons.chat),
+            ),
+            BottomNavigationBarItem(
+              title: Text('Лента'),
+              icon: Icon(Icons.library_books),
             ),
             BottomNavigationBarItem(
               title: Text('Профиль'),

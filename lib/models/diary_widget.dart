@@ -47,7 +47,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
             color: Color.fromRGBO(37, 37, 37, 1),
           ),
           child: Text(
-            '$formattedDateD $formattedDateM $formattedDateY',
+            '$formattedDateD $formattedDateM $formattedDateY г.',
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
             textAlign: TextAlign.center,
           ),
@@ -342,7 +342,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                               Expanded(
                                 flex: 1,
                                 child: Text(
-                                  '100 гр.',
+                                  '8 ед.',
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontSize: 12,
@@ -469,7 +469,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                               Expanded(
                                 flex: 1,
                                 child: Text(
-                                  '100 гр.',
+                                  '6 ед.',
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontSize: 12,
@@ -594,7 +594,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                               Expanded(
                                 flex: 1,
                                 child: Text(
-                                  '100 гр.',
+                                  '4 ед.',
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontSize: 12,

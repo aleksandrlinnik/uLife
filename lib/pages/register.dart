@@ -20,13 +20,11 @@ class RegPage extends StatefulWidget {
 class _RegPageState extends State<RegPage> {
   final TextEditingController _emailFilter = new TextEditingController();
   final TextEditingController _passwordFilter = new TextEditingController();
-  final TextEditingController l_nameFilter = new TextEditingController();
-  final TextEditingController f_nameFilter = new TextEditingController();
+  final TextEditingController user_nameFilter = new TextEditingController();
 
   String _email = "";
   String _password = "";
-  String l_name = "";
-  String f_name = "";
+  String user_name = "";
 
   void _emailListen() {
     if (_emailFilter.text.isEmpty) {
@@ -44,19 +42,11 @@ class _RegPageState extends State<RegPage> {
     }
   }
 
-  void l_nameListen() {
-    if (l_nameFilter.text.isEmpty) {
-      l_name = "";
+  void user_nameListen() {
+    if (user_nameFilter.text.isEmpty) {
+      user_name = "";
     } else {
-      l_name = l_nameFilter.text;
-    }
-  }
-
-  void f_nameListen() {
-    if (f_nameFilter.text.isEmpty) {
-      f_name = "";
-    } else {
-      f_name = f_nameFilter.text;
+      user_name = user_nameFilter.text;
     }
   }
 
@@ -101,23 +91,13 @@ class _RegPageState extends State<RegPage> {
             obscureText: true,
           ),
           TextField(
-            controller: l_nameFilter,
+            controller: user_nameFilter,
             keyboardType: TextInputType.emailAddress,
             decoration: InputDecoration(
                 labelText: 'Имя пользователя',
                 labelStyle: TextStyle(color: Colors.white),
                 fillColor: Colors.white),
             style: TextStyle(color: Colors.white),
-          ),
-          TextField(
-            controller: f_nameFilter,
-            keyboardType: TextInputType.emailAddress,
-            decoration: InputDecoration(
-                labelText: 'Фамилия пользователя',
-                labelStyle: TextStyle(color: Colors.white),
-                fillColor: Colors.white),
-            style: TextStyle(color: Colors.white),
-            obscureText: true,
           ),
           Container(
             margin: const EdgeInsets.symmetric(vertical: 10.0),
@@ -169,14 +149,14 @@ class _RegPageState extends State<RegPage> {
   registerFunc() async {
     _emailListen();
     _passwordListen();
-    l_nameListen();
-    f_nameListen();
+    user_nameListen();
     if (_email == "" || _password == "") {
-      print('Нет логина или пароля');
+      _showErrorDialog('Возникла ошибка',
+          'Вы ввели некорректные данные. Проверьте правильность и повторите еще раз.');
       return;
     }
     print(
-        'Пользователь хочет зарегистрироваться в системе с помощью $_email и $_password, $l_name и $f_name');
+        'Пользователь хочет зарегистрироваться в системе с помощью $_email и $_password, $user_name');
     var login = await http.post(
       MyApp.URL + '/oauth/registration/simple',
       headers: <String, String>{
@@ -185,8 +165,7 @@ class _RegPageState extends State<RegPage> {
       body: jsonEncode(<String, String>{
         'e_mail': _email,
         'password': _password,
-        'l_name': l_name,
-        'f_name': f_name,
+        'Name': user_name
       }),
     );
     Map<String, dynamic> respons;
@@ -211,6 +190,12 @@ class _RegPageState extends State<RegPage> {
         register == "почта является обязательным полем" ||
         register == "пароль является обязательным полем") {
       print('Error ' + register);
+      if (register ==
+          'pq: duplicate key value violates unique constraint \"users_e_mail_key\"') {
+        _showErrorDialog('Возникла ошибка',
+            'Пользователь с такими данными уже зарегистрирован.');
+        return;
+      }
     } else {
       if (register == "User Created") {
         print('Аккаунт создан');
@@ -220,7 +205,40 @@ class _RegPageState extends State<RegPage> {
             ModalRoute.withName("/Home"));
       } else {
         print('Error: ' + register);
+        _showErrorDialog('Возникла ошибка',
+            'Возникла ошибка сервера. Попробуйте повторить запрос позже.');
+        return;
       }
     }
+  }
+
+  Future<void> _showErrorDialog(String title, String text) async {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false, // user must tap button!
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: Color.fromRGBO(37, 37, 37, 1),
+          title: Text(
+            title,
+            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          ),
+          content: SingleChildScrollView(
+            child: ListBody(
+              children: <Widget>[
+                Text(text, style: TextStyle(color: Colors.white)),
+              ],
+            ),
+          ),
+          /*actions: <Widget>[
+            FlatButton(
+              textColor: Color(0xFF6200EE),
+              onPressed: () {},
+              child: Text('Закрыть'),
+            ),
+          ],*/
+        );
+      },
+    );
   }
 }

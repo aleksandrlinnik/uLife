@@ -142,6 +142,11 @@ class _LoginPageState extends State<LoginPage> {
   loginFunc() async {
     _emailListen();
     _passwordListen();
+    if (_email == '' || _password == '') {
+      _showErrorDialog('Возникла ошибка',
+          'Вы ввели некорректные данные. Проверьте правильность и повторите еще раз.');
+      return;
+    }
     print('Пользователь хочет войти в систему с помощью $_email и $_password');
     var login = await http.post(
       MyApp.URL + '/oauth/login/simple',
@@ -176,6 +181,7 @@ class _LoginPageState extends State<LoginPage> {
             "crypto/bcrypt: hashedPassword is not the hash of the given password") {
       //еще одно савнение на пароль
       print('Неверный логин или пароль');
+      _showErrorDialog('Возникла ошибка', 'Вы ввели неверный логин или пароль');
       write_token('token', "");
     } else {
       print('Функция кнопки _loginPressed возвращает: ' + token);
@@ -185,5 +191,35 @@ class _LoginPageState extends State<LoginPage> {
           MaterialPageRoute(builder: (context) => HomePage()),
           ModalRoute.withName("/Home"));
     }
+  }
+
+  Future<void> _showErrorDialog(String title, String text) async {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false, // user must tap button!
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: Color.fromRGBO(37, 37, 37, 1),
+          title: Text(
+            title,
+            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          ),
+          content: SingleChildScrollView(
+            child: ListBody(
+              children: <Widget>[
+                Text(text, style: TextStyle(color: Colors.white)),
+              ],
+            ),
+          ),
+          /*actions: <Widget>[
+            FlatButton(
+              textColor: Color(0xFF6200EE),
+              onPressed: () {},
+              child: Text('Закрыть'),
+            ),
+          ],*/
+        );
+      },
+    );
   }
 }

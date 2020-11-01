@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:u_life/token.dart';
-import 'package:u_life/pages/login.dart';
+import 'package:u_life/pages/start_app.dart';
 import 'package:u_life/pages/home.dart';
 
 class LoadingPage extends StatefulWidget {
@@ -37,7 +37,7 @@ class _LoadingPageState extends State<LoadingPage> {
       print(s);
       Navigator.pushAndRemoveUntil(
           context,
-          MaterialPageRoute(builder: (context) => LoginPage()),
+          MaterialPageRoute(builder: (context) => StartAppPage()),
           ModalRoute.withName("/Home"));
     } else {
       print(s);

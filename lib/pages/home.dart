@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:u_life/models/news_widget.dart';
+
 import 'package:u_life/models/diary_widget.dart';
-import 'package:u_life/token.dart';
+import 'package:u_life/models/news_widget.dart';
+import 'package:u_life/models/profile_widget.dart';
 
 class HomePage extends StatefulWidget {
   @override
@@ -22,7 +23,7 @@ class _HomePageState extends State<HomePage> {
     //if (index == 1) return News_Widget();
     //if (index == 2) return Reports_Widget();
     if (index == 3) return News_Widget();
-    //if (index == 4) return Home_Widget();
+    if (index == 4) return Profile_Widget();
   }
 
   Widget build(BuildContext context) {
@@ -38,8 +39,8 @@ class _HomePageState extends State<HomePage> {
         bottomNavigationBar: BottomNavigationBar(
           type: BottomNavigationBarType.fixed,
           backgroundColor: Colors.black,
-          selectedItemColor: Colors.white,
-          unselectedItemColor: Colors.white.withOpacity(.50),
+          selectedItemColor: Colors.green,
+          unselectedItemColor: Colors.white,
           selectedFontSize: 14,
           unselectedFontSize: 14,
           currentIndex: _index,

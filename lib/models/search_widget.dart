@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:u_life/token.dart';
-import 'package:u_life/models/search_item.dart';
+import 'package:u_life/models/search_products.dart';
 
 import '../main.dart';
 
@@ -9,18 +9,20 @@ class Search extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
-          title: const Center(
-            child: Text('Добавить продукт'),
-          ),
-          actions: [
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-            ),
-          ],
-          backgroundColor: Colors.green,
+      appBar: AppBar(
+        backgroundColor: Colors.black,
+        title: const Center(
+          child: Text('Добавить продукт'),
         ),
-        body: SearchList());
+        actions: [
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+          ),
+        ],
+      ),
+      body: SearchList(),
+      backgroundColor: Colors.black,
+    );
   }
 }
 
@@ -32,52 +34,80 @@ class SearchList extends StatefulWidget {
 }
 
 class _SearchState extends State<SearchList> {
-  static List<Item> product_list = List<Item>();
+  static List<Product> product_list = List<Product>();
 
   final TextEditingController _search = new TextEditingController();
 
+  Widget foo() {
+    if (product_list.length == 0) {
+      return Container();
+    } else {
+      return Container(
+        margin: EdgeInsets.all(10.0),
+        padding: EdgeInsets.all(20.0),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          color: Color.fromRGBO(37, 37, 37, 1),
+        ),
+        child: ListView.builder(
+            shrinkWrap: true,
+            itemCount: product_list?.length ?? 0,
+            physics: NeverScrollableScrollPhysics(),
+            itemBuilder: (BuildContext context, int index) {
+              return Container(
+                padding: const EdgeInsets.symmetric(vertical: 2.0),
+                decoration: BoxDecoration(
+                  border: Border(
+                      bottom: BorderSide(color: Colors.white38, width: 1.0)),
+                ),
+                child: FlatButton(
+                  child: Container(
+                    width: double.infinity,
+                    child: Text(
+                      '${product_list[index].title}',
+                      style: TextStyle(fontSize: 14, color: Colors.white),
+                      textAlign: TextAlign.left,
+                    ),
+                  ),
+                  onPressed: () {
+                    _showErrorDialog('ОЙ...',
+                        'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+                  },
+                ),
+              );
+            }),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    var textField = TextField(
-      controller: _search,
-      onChanged: getsearch_info,
-      decoration: new InputDecoration(labelText: 'Введите название продукта'),
+    return ListView(
+      children: [
+        /*начало поля для ввода*/
+        Container(
+          margin: EdgeInsets.all(10.0),
+          padding: EdgeInsets.fromLTRB(20, 10, 20, 20),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: Color.fromRGBO(37, 37, 37, 1),
+          ),
+          child: TextField(
+            controller: _search,
+            onChanged: getsearch_info,
+            decoration: InputDecoration(
+                labelText: 'Введите название продукта',
+                labelStyle: TextStyle(color: Colors.white),
+                fillColor: Colors.white),
+            style: TextStyle(color: Colors.white),
+          ),
+        ),
+        /*конец поля для ввода*/
+        /*начало списка*/
+        foo()
+        /*конец списка*/
+      ],
     );
-    //product_list = new List<Item>();
-    //getsearch_info("гречка");
-    return Container(
-        padding: const EdgeInsets.all(15.0),
-        child: ListView(children: [
-          textField,
-          Container(
-            child: ListView.builder(
-                shrinkWrap: true,
-                padding: const EdgeInsets.all(8),
-                itemCount: product_list?.length ?? 0,
-                itemBuilder: (BuildContext context, int index) {
-                  return Container(
-                    height: 50,
-                    margin: EdgeInsets.all(2),
-                    child: Center(
-                        child: Text(
-                      '${product_list[index].id} (${product_list[index].title})',
-                      style: TextStyle(fontSize: 18),
-                    )),
-                  );
-                  /*return Container(
-                  height: 50,
-                  margin: EdgeInsets.all(2),
-                  color: msgCount[index]>=10? Colors.blue[400]:
-                    msgCount[index]>3? Colors.blue[100]: Colors.grey,
-                  child: Center(
-                    child: Text('${names[index]} (${msgCount[index]})',
-                      style: TextStyle(fontSize: 18),
-                    )
-                  ),
-                );*/
-                }),
-          )
-        ]));
   }
 
   void getsearch_info(String value) async {
@@ -87,10 +117,9 @@ class _SearchState extends State<SearchList> {
     } else {
       search = _search.text;
     }
-    print('search: ' + search);
     var g = await http.get(
         MyApp.URL +
-            '/items/search' +
+            '/products/search' +
             Uri(queryParameters: <String, String>{
               'token': token,
               'q': value,
@@ -99,28 +128,40 @@ class _SearchState extends State<SearchList> {
           'Content-Type': 'application/json; charset=UTF-8',
         });
 
-    print('g.body: ' + g.body);
-    var f = itemFromJSON(g.body);
-    /*for (var i = 0; i < f.length; i++) {
-        _SearchState.product_list
-            //print(f[i].title);
-            product(f[i].title);
-      //product(null);
-    }*/
+    var f = productFromJson(g.body);
+
     setState(() {
       _SearchState.product_list = f;
     });
   }
 
-  Widget product(String name) {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 15.0),
-      decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(color: Colors.green, width: 1.0),
-        ),
-      ),
-      child: Text(name),
+  Future<void> _showErrorDialog(String title, String text) async {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false, // user must tap button!
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: Color.fromRGBO(37, 37, 37, 1),
+          title: Text(
+            title,
+            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          ),
+          content: SingleChildScrollView(
+            child: ListBody(
+              children: <Widget>[
+                Text(text, style: TextStyle(color: Colors.white)),
+              ],
+            ),
+          ),
+          /*actions: <Widget>[
+            FlatButton(
+              textColor: Color(0xFF6200EE),
+              onPressed: () {},
+              child: Text('Закрыть'),
+            ),
+          ],*/
+        );
+      },
     );
   }
 }

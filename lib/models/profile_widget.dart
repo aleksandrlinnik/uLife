@@ -23,12 +23,6 @@ class _Profile_WidgetState extends State<Profile_Widget> {
             child: Column(
               children: [
                 Container(
-                  padding: const EdgeInsets.fromLTRB(0, 0, 0, 10),
-                  margin: const EdgeInsets.fromLTRB(0, 0, 0, 10),
-                  decoration: BoxDecoration(
-                    border: Border(
-                        bottom: BorderSide(color: Colors.white38, width: 1.0)),
-                  ),
                   child: Row(
                     children: [
                       Container(
@@ -62,72 +56,6 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                       )
                     ],
                   ),
-                ),
-                Row(
-                  children: [
-                    Expanded(
-                        flex: 1,
-                        child: Icon(
-                          Icons.style,
-                          color: Colors.white,
-                        )),
-                    Expanded(
-                      flex: 1,
-                      child: Icon(
-                        Icons.assessment,
-                        color: Colors.white,
-                      ),
-                    ),
-                    Expanded(
-                        flex: 1,
-                        child: Icon(
-                          Icons.casino,
-                          color: Colors.white,
-                        )),
-                    Expanded(
-                      flex: 1,
-                      child: Icon(
-                        Icons.beenhere,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ],
-                ),
-                Row(
-                  children: [
-                    Expanded(
-                      flex: 1,
-                      child: Text(
-                        'Анализы',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: Colors.white),
-                      ),
-                    ),
-                    Expanded(
-                      flex: 1,
-                      child: Text(
-                        'Отчёты',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: Colors.white),
-                      ),
-                    ),
-                    Expanded(
-                      flex: 1,
-                      child: Text(
-                        'Вес',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: Colors.white),
-                      ),
-                    ),
-                    Expanded(
-                      flex: 1,
-                      child: Text(
-                        'Тарифы',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: Colors.white),
-                      ),
-                    ),
-                  ],
                 ),
               ],
             )),

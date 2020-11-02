@@ -715,7 +715,10 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                               Icons.remove,
                               color: Colors.white,
                             ),
-                            onPressed: () {},
+                            onPressed: () {
+                              _showErrorDialog('ОЙ...',
+                                  'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+                            },
                           ),
                         ),
                       ),
@@ -732,7 +735,10 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                               Icons.add,
                               color: Colors.white,
                             ),
-                            onPressed: () {},
+                            onPressed: () {
+                              _showErrorDialog('ОЙ...',
+                                  'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+                            },
                           ),
                         ),
                       ),
@@ -794,7 +800,10 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                               textAlign: TextAlign.center,
                               style: TextStyle(color: Colors.white),
                             ),
-                            onPressed: () {},
+                            onPressed: () {
+                              _showErrorDialog('ОЙ...',
+                                  'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+                            },
                           ),
                         ),
                       ),
@@ -876,6 +885,36 @@ class _Diary_WidgetState extends State<Diary_Widget> {
           )
         ],
       ),
+    );
+  }
+
+  Future<void> _showErrorDialog(String title, String text) async {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false, // user must tap button!
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: Color.fromRGBO(37, 37, 37, 1),
+          title: Text(
+            title,
+            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          ),
+          content: SingleChildScrollView(
+            child: ListBody(
+              children: <Widget>[
+                Text(text, style: TextStyle(color: Colors.white)),
+              ],
+            ),
+          ),
+          /*actions: <Widget>[
+            FlatButton(
+              textColor: Color(0xFF6200EE),
+              onPressed: () {},
+              child: Text('Закрыть'),
+            ),
+          ],*/
+        );
+      },
     );
   }
 }

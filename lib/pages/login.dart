@@ -98,7 +98,10 @@ class _LoginPageState extends State<LoginPage> {
             text: 'Войти с помощью Google',
             darkMode: true, // default: false
             textStyle: TextStyle(fontSize: 16, color: Colors.white),
-            onPressed: (null),
+            onPressed: () {
+              _showErrorDialog('ОЙ...',
+                  'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+            },
           ),
           Container(
             margin: const EdgeInsets.symmetric(vertical: 10.0),
@@ -118,7 +121,10 @@ class _LoginPageState extends State<LoginPage> {
               'Забыли пароль?',
               style: TextStyle(color: Colors.white),
             ),
-            onPressed: (null),
+            onPressed: () {
+              _showErrorDialog('ОЙ...',
+                  'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+            },
           ),
           FlatButton(
             child: new Text(

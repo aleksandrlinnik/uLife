@@ -46,6 +46,7 @@ class _StartAppPageState extends State<StartAppPage> {
                   padding: const EdgeInsets.symmetric(vertical: 10.0),
                   decoration: BoxDecoration(
                     border: Border(
+                        top: BorderSide(color: Colors.white38, width: 1.0),
                         bottom: BorderSide(color: Colors.white38, width: 1.0)),
                   ),
                   child: Row(
@@ -60,11 +61,11 @@ class _StartAppPageState extends State<StartAppPage> {
                       Text(
                         'Пищевой дневник',
                         style: TextStyle(
-                          fontSize: 14,
-                          color: Colors.white,
-                          decoration: TextDecoration.none,
-                          fontWeight: FontWeight.normal,
-                        ),
+                            fontSize: 14,
+                            color: Colors.white,
+                            decoration: TextDecoration.none,
+                            fontWeight: FontWeight.normal,
+                            fontFamily: 'Open Sans'),
                       )
                     ],
                   ),
@@ -87,11 +88,11 @@ class _StartAppPageState extends State<StartAppPage> {
                       Text(
                         'Общение со специалистами',
                         style: TextStyle(
-                          fontSize: 14,
-                          color: Colors.white,
-                          decoration: TextDecoration.none,
-                          fontWeight: FontWeight.normal,
-                        ),
+                            fontSize: 14,
+                            color: Colors.white,
+                            decoration: TextDecoration.none,
+                            fontWeight: FontWeight.normal,
+                            fontFamily: 'Open Sans'),
                       )
                     ],
                   ),
@@ -114,11 +115,11 @@ class _StartAppPageState extends State<StartAppPage> {
                       Text(
                         'Слежение за весом',
                         style: TextStyle(
-                          fontSize: 14,
-                          color: Colors.white,
-                          decoration: TextDecoration.none,
-                          fontWeight: FontWeight.normal,
-                        ),
+                            fontSize: 14,
+                            color: Colors.white,
+                            decoration: TextDecoration.none,
+                            fontWeight: FontWeight.normal,
+                            fontFamily: 'Open Sans'),
                       )
                     ],
                   ),
@@ -139,13 +140,13 @@ class _StartAppPageState extends State<StartAppPage> {
                         ),
                       ),
                       Text(
-                        'Отчетность и цели',
+                        'Отчётность и цели',
                         style: TextStyle(
-                          fontSize: 14,
-                          color: Colors.white,
-                          decoration: TextDecoration.none,
-                          fontWeight: FontWeight.normal,
-                        ),
+                            fontSize: 14,
+                            color: Colors.white,
+                            decoration: TextDecoration.none,
+                            fontWeight: FontWeight.normal,
+                            fontFamily: 'Open Sans'),
                       )
                     ],
                   ),

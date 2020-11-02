@@ -117,14 +117,20 @@ class _RegPageState extends State<RegPage> {
             text: 'Регистрация с помощью Google',
             darkMode: true, // default: false
             textStyle: TextStyle(fontSize: 16, color: Colors.white),
-            onPressed: (null),
+            onPressed: () {
+              _showErrorDialog('ОЙ...',
+                  'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+            },
           ),
           Container(
             margin: const EdgeInsets.symmetric(vertical: 10.0),
             child: FacebookSignInButton(
               text: 'Регистрация с помощью Facebook',
               textStyle: TextStyle(fontSize: 16, color: Colors.white),
-              onPressed: (null),
+              onPressed: () {
+                _showErrorDialog('ОЙ...',
+                    'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+              },
             ),
           ),
           FlatButton(

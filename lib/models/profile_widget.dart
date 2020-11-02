@@ -14,12 +14,14 @@ class _Profile_WidgetState extends State<Profile_Widget> {
     return ListView(
       children: [
         Container(
-            margin: EdgeInsets.all(10.0),
-            padding: EdgeInsets.all(20.0),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              color: Color.fromRGBO(37, 37, 37, 1),
-            ),
+          margin: EdgeInsets.all(10.0),
+          padding: EdgeInsets.all(20.0),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: Color.fromRGBO(37, 37, 37, 1),
+          ),
+          child: FlatButton(
+            padding: const EdgeInsets.all(0),
             child: Column(
               children: [
                 Container(
@@ -45,7 +47,7 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                             style: TextStyle(color: Colors.white, fontSize: 21),
                           ),
                           Text(
-                            'Стандартная версия',
+                            'Пользователь/Тренер',
                             textAlign: TextAlign.left,
                             style: TextStyle(
                               color: Colors.white60,
@@ -58,7 +60,42 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                   ),
                 ),
               ],
-            )),
+            ),
+            onPressed: () {
+              _showErrorDialog('ОЙ...',
+                  'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+            },
+          ),
+        ),
+        Container(
+          margin: EdgeInsets.all(10.0),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: Color.fromRGBO(37, 37, 37, 1),
+          ),
+          child: FlatButton(
+            child: Row(
+              children: [
+                Container(
+                    margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
+                    child: Icon(
+                      Icons.assistant,
+                      color: Colors.white,
+                    )),
+                Container(
+                    child: Text(
+                  'Подписка',
+                  textAlign: TextAlign.left,
+                  style: TextStyle(color: Colors.white),
+                )),
+              ],
+            ),
+            onPressed: () {
+              _showErrorDialog('ОЙ...',
+                  'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+            },
+          ),
+        ),
         /*Container(
           margin: EdgeInsets.all(10.0),
           padding: EdgeInsets.all(20.0),
@@ -117,6 +154,36 @@ class _Profile_WidgetState extends State<Profile_Widget> {
           child: null,
         ),*/
       ],
+    );
+  }
+
+  Future<void> _showErrorDialog(String title, String text) async {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false, // user must tap button!
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: Color.fromRGBO(37, 37, 37, 1),
+          title: Text(
+            title,
+            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          ),
+          content: SingleChildScrollView(
+            child: ListBody(
+              children: <Widget>[
+                Text(text, style: TextStyle(color: Colors.white)),
+              ],
+            ),
+          ),
+          /*actions: <Widget>[
+            FlatButton(
+              textColor: Color(0xFF6200EE),
+              onPressed: () {},
+              child: Text('Закрыть'),
+            ),
+          ],*/
+        );
+      },
     );
   }
 }

@@ -32,11 +32,11 @@ class _StartAppPageState extends State<StartAppPage> {
             'uLife – это уникальное приложение, чтобы просто найти информацию о питательной ценности пищевых продуктов, которые Вы едите, а также легко отслеживать ваши блюда, медицинские показатели и вес.\n\nОсновными функциями приложения являются: ',
             textAlign: TextAlign.left,
             style: TextStyle(
-              color: Colors.white,
-              decoration: TextDecoration.none,
-              fontFamily: 'Open Sans',
-              fontSize: 14,
-            ),
+                color: Colors.white,
+                decoration: TextDecoration.none,
+                fontFamily: 'Open Sans',
+                fontSize: 14,
+                fontWeight: FontWeight.normal),
           ),
           Container(
             margin: const EdgeInsets.symmetric(vertical: 15),

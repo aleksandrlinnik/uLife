@@ -175,13 +175,15 @@ class _Profile_WidgetState extends State<Profile_Widget> {
               ],
             ),
           ),
-          /*actions: <Widget>[
+          actions: <Widget>[
             FlatButton(
-              textColor: Color(0xFF6200EE),
-              onPressed: () {},
+              textColor: Colors.green,
+              onPressed: () {
+                Navigator.of(context, rootNavigator: true).pop('dialog');
+              },
               child: Text('Закрыть'),
             ),
-          ],*/
+          ],
         );
       },
     );

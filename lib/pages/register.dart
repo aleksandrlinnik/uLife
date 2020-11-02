@@ -156,11 +156,12 @@ class _RegPageState extends State<RegPage> {
     _emailListen();
     _passwordListen();
     user_nameListen();
-    if (_email == "" || _password == "") {
+    if (_email == "" || _password == "" || user_name == "") {
       _showErrorDialog('Возникла ошибка',
-          'Вы ввели некорректные данные. Проверьте правильность и повторите еще раз.');
+          'Вы заполнили не все требуемые поля. Проверьте правильность и повторите еще раз.');
       return;
     }
+    _showLoading(1);
     print(
         'Пользователь хочет зарегистрироваться в системе с помощью $_email и $_password, $user_name');
     var login = await http.post(
@@ -198,6 +199,7 @@ class _RegPageState extends State<RegPage> {
       print('Error ' + register);
       if (register ==
           'pq: duplicate key value violates unique constraint \"users_e_mail_key\"') {
+        _showLoading(0);
         _showErrorDialog('Возникла ошибка',
             'Пользователь с такими данными уже зарегистрирован.');
         return;
@@ -211,6 +213,7 @@ class _RegPageState extends State<RegPage> {
             ModalRoute.withName("/Home"));
       } else {
         print('Error: ' + register);
+        _showLoading(0);
         _showErrorDialog('Возникла ошибка',
             'Возникла ошибка сервера. Попробуйте повторить запрос позже.');
         return;
@@ -236,15 +239,33 @@ class _RegPageState extends State<RegPage> {
               ],
             ),
           ),
-          /*actions: <Widget>[
+          actions: <Widget>[
             FlatButton(
-              textColor: Color(0xFF6200EE),
-              onPressed: () {},
+              textColor: Colors.green,
+              onPressed: () {
+                Navigator.of(context, rootNavigator: true).pop('dialog');
+              },
               child: Text('Закрыть'),
             ),
-          ],*/
+          ],
         );
       },
     );
+  }
+
+  Future<void> _showLoading(int i) async {
+    if (i == 1) {
+      return showDialog<void>(
+        context: context,
+        barrierDismissible: false, // user must tap button!
+        builder: (BuildContext context) {
+          return Center(
+              child: Container(
+                  width: 100, height: 100, child: CircularProgressIndicator()));
+        },
+      );
+    } else {
+      return Navigator.of(context, rootNavigator: true).pop('dialog');
+    }
   }
 }

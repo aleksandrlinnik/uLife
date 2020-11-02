@@ -39,7 +39,7 @@ class _SearchState extends State<SearchList> {
   final TextEditingController _search = new TextEditingController();
 
   Widget foo() {
-    if (product_list.length == 0) {
+    if (product_list.length == 0 || search == '') {
       return Container();
     } else {
       return Container(
@@ -70,8 +70,8 @@ class _SearchState extends State<SearchList> {
                     ),
                   ),
                   onPressed: () {
-                    _showErrorDialog('ОЙ...',
-                        'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+                    _showErrorDialog('${product_list[index].title}',
+                        '${product_list[index].uuid}');
                   },
                 ),
               );
@@ -153,13 +153,15 @@ class _SearchState extends State<SearchList> {
               ],
             ),
           ),
-          /*actions: <Widget>[
+          actions: <Widget>[
             FlatButton(
-              textColor: Color(0xFF6200EE),
-              onPressed: () {},
+              textColor: Colors.green,
+              onPressed: () {
+                Navigator.of(context, rootNavigator: true).pop('dialog');
+              },
               child: Text('Закрыть'),
             ),
-          ],*/
+          ],
         );
       },
     );

@@ -39,6 +39,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
   Widget build(BuildContext context) {
     return ListView(
       children: [
+        /*Начало даты*/
         Container(
           margin: EdgeInsets.all(10.0),
           padding: EdgeInsets.all(20.0),
@@ -51,7 +52,9 @@ class _Diary_WidgetState extends State<Diary_Widget> {
             style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
             textAlign: TextAlign.center,
           ),
-        ), //Каллории общие
+        ),
+        /*Конец даты*/
+        /*Начало графика*/
         Container(
             margin: EdgeInsets.all(10.0),
             padding: EdgeInsets.all(20.0),
@@ -205,7 +208,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                 ),
               ],
             )),
-        //еда по часам
+        /*Конец грфика*/
+        /*Начало ЕДА*/
         Container(
             margin: EdgeInsets.all(10.0),
             padding: EdgeInsets.all(20.0),
@@ -233,7 +237,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                     )
                   ],
                 ),
-                //начало раздела
+                //начало описание таблицы
                 Container(
                   padding: const EdgeInsets.symmetric(vertical: 10.0),
                   decoration: BoxDecoration(
@@ -285,7 +289,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                     ],
                   ),
                 ),
-                //Часы приема
+                //Конец описания таблицы
+                //Начало завтрака
                 Container(
                     margin: const EdgeInsets.fromLTRB(0, 20, 0, 0),
                     decoration: BoxDecoration(
@@ -404,7 +409,6 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                         ),
                       ],
                     )),
-                //за день
                 food(),
                 food(),
                 food(),
@@ -413,6 +417,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                 food(),
                 food(),
                 food(),
+                //Конец завтрака
+                //Начало обеда
                 Container(
                     margin: const EdgeInsets.fromLTRB(0, 20, 0, 0),
                     decoration: BoxDecoration(
@@ -538,6 +544,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                 food(),
                 food(),
                 food(),
+                //Конец обеда
+                //Начало ужина
                 Container(
                     margin: const EdgeInsets.fromLTRB(0, 20, 0, 0),
                     decoration: BoxDecoration(
@@ -661,9 +669,11 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                 food(),
                 food(),
                 food(),
+                //Конец ужина
               ],
             )),
-        //Вода
+        /*Конец ЕДА*/
+        /*Начало ВОДА*/
         Container(
             margin: EdgeInsets.all(10.0),
             padding: EdgeInsets.all(20.0),
@@ -747,7 +757,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                 ),
               ],
             )),
-        //Сон
+        /*Конец ВОДА*/
+        /*Начало СОН*/
         Container(
             margin: EdgeInsets.all(10.0),
             padding: EdgeInsets.all(20.0),
@@ -812,6 +823,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                 ),
               ],
             )),
+        /*Конец СОН*/
       ],
     );
   }
@@ -906,13 +918,15 @@ class _Diary_WidgetState extends State<Diary_Widget> {
               ],
             ),
           ),
-          /*actions: <Widget>[
+          actions: <Widget>[
             FlatButton(
-              textColor: Color(0xFF6200EE),
-              onPressed: () {},
+              textColor: Colors.green,
+              onPressed: () {
+                Navigator.of(context, rootNavigator: true).pop('dialog');
+              },
               child: Text('Закрыть'),
             ),
-          ],*/
+          ],
         );
       },
     );

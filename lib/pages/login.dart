@@ -109,10 +109,8 @@ class _LoginPageState extends State<LoginPage> {
               text: 'Войти с помощью Facebook',
               textStyle: TextStyle(fontSize: 16, color: Colors.white),
               onPressed: () {
-                Navigator.pushAndRemoveUntil(
-                    context,
-                    MaterialPageRoute(builder: (context) => HomePage()),
-                    ModalRoute.withName("/Home"));
+                _showErrorDialog('ОЙ...',
+                    'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
               },
             ),
           ),
@@ -154,6 +152,7 @@ class _LoginPageState extends State<LoginPage> {
       return;
     }
     print('Пользователь хочет войти в систему с помощью $_email и $_password');
+    _showLoading(1);
     var login = await http.post(
       MyApp.URL + '/oauth/login/simple',
       headers: <String, String>{
@@ -187,6 +186,7 @@ class _LoginPageState extends State<LoginPage> {
             "crypto/bcrypt: hashedPassword is not the hash of the given password") {
       //еще одно савнение на пароль
       print('Неверный логин или пароль');
+      _showLoading(0);
       _showErrorDialog('Возникла ошибка', 'Вы ввели неверный логин или пароль');
       write_token('token', "");
     } else {
@@ -217,15 +217,33 @@ class _LoginPageState extends State<LoginPage> {
               ],
             ),
           ),
-          /*actions: <Widget>[
+          actions: <Widget>[
             FlatButton(
-              textColor: Color(0xFF6200EE),
-              onPressed: () {},
+              textColor: Colors.green,
+              onPressed: () {
+                Navigator.of(context, rootNavigator: true).pop('dialog');
+              },
               child: Text('Закрыть'),
             ),
-          ],*/
+          ],
         );
       },
     );
+  }
+
+  Future<void> _showLoading(int i) async {
+    if (i == 1) {
+      return showDialog<void>(
+        context: context,
+        barrierDismissible: false, // user must tap button!
+        builder: (BuildContext context) {
+          return Center(
+              child: Container(
+                  width: 100, height: 100, child: CircularProgressIndicator()));
+        },
+      );
+    } else {
+      return Navigator.of(context, rootNavigator: true).pop('dialog');
+    }
   }
 }

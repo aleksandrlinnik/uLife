@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:u_life/token.dart';
 import 'package:u_life/models/search_products.dart';
+import 'package:u_life/models/product_widget.dart';
 
 import '../main.dart';
 
@@ -40,7 +41,32 @@ class _SearchState extends State<SearchList> {
 
   Widget foo() {
     if (product_list.length == 0 || search == '') {
-      return Container();
+      return Container(
+        child: Column(
+          children: [
+            Container(
+              margin: const EdgeInsets.symmetric(vertical: 30.0),
+              padding: const EdgeInsets.symmetric(horizontal: 20.0),
+              child: Icon(
+                Icons.search,
+                color: Colors.green,
+                size: 120,
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 20.0),
+              child: Text(
+                'Начните вводить название продукта для того, чтобы увидеть полный список.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 21,
+                ),
+              ),
+            )
+          ],
+        ),
+      );
     } else {
       return Container(
         margin: EdgeInsets.all(10.0),
@@ -70,8 +96,10 @@ class _SearchState extends State<SearchList> {
                     ),
                   ),
                   onPressed: () {
-                    _showErrorDialog('${product_list[index].title}',
-                        '${product_list[index].uuid}');
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => Product_Page()));
                   },
                 ),
               );
@@ -129,41 +157,8 @@ class _SearchState extends State<SearchList> {
         });
 
     var f = productFromJson(g.body);
-
     setState(() {
       _SearchState.product_list = f;
     });
-  }
-
-  Future<void> _showErrorDialog(String title, String text) async {
-    return showDialog<void>(
-      context: context,
-      barrierDismissible: false, // user must tap button!
-      builder: (BuildContext context) {
-        return AlertDialog(
-          backgroundColor: Color.fromRGBO(37, 37, 37, 1),
-          title: Text(
-            title,
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-          ),
-          content: SingleChildScrollView(
-            child: ListBody(
-              children: <Widget>[
-                Text(text, style: TextStyle(color: Colors.white)),
-              ],
-            ),
-          ),
-          actions: <Widget>[
-            FlatButton(
-              textColor: Colors.green,
-              onPressed: () {
-                Navigator.of(context, rootNavigator: true).pop('dialog');
-              },
-              child: Text('Закрыть'),
-            ),
-          ],
-        );
-      },
-    );
   }
 }

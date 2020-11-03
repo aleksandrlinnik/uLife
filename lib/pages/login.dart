@@ -94,7 +94,7 @@ class _LoginPageState extends State<LoginPage> {
                     borderRadius: BorderRadius.circular(18.0)),
                 onPressed: loginFunc),
           ),
-          GoogleSignInButton(
+          /*GoogleSignInButton(
             text: 'Войти с помощью Google',
             darkMode: true, // default: false
             textStyle: TextStyle(fontSize: 16, color: Colors.white),
@@ -102,8 +102,8 @@ class _LoginPageState extends State<LoginPage> {
               _showErrorDialog('ОЙ...',
                   'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
             },
-          ),
-          Container(
+          ),*/
+          /*Container(
             margin: const EdgeInsets.symmetric(vertical: 10.0),
             child: FacebookSignInButton(
               text: 'Войти с помощью Facebook',
@@ -113,7 +113,7 @@ class _LoginPageState extends State<LoginPage> {
                     'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
               },
             ),
-          ),
+          ),*/
           FlatButton(
             child: new Text(
               'Забыли пароль?',

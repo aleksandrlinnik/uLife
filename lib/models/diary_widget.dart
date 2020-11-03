@@ -35,6 +35,12 @@ class _Diary_WidgetState extends State<Diary_Widget> {
     this.formattedDateY = DateFormat('yyyy').format(now);
   }
 
+  var size;
+  var breakfast = "max";
+  var lunch = "max";
+  var supper = "max";
+  var water = 0;
+
   @override
   Widget build(BuildContext context) {
     return ListView(
@@ -303,12 +309,28 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           children: [
                             Expanded(
                               flex: 4,
-                              child: Text(
-                                'Завтрак',
-                                style: TextStyle(
-                                    fontSize: 16,
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold),
+                              child: FlatButton(
+                                padding: const EdgeInsets.all(0),
+                                child: Container(
+                                  width: double.infinity,
+                                  child: Text(
+                                    'Завтрак',
+                                    textAlign: TextAlign.left,
+                                    style: TextStyle(
+                                        fontSize: 16,
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold),
+                                  ),
+                                ),
+                                onPressed: () {
+                                  setState(() {
+                                    if (breakfast == "max") {
+                                      breakfast = "min";
+                                    } else {
+                                      breakfast = "max";
+                                    }
+                                  });
+                                },
                               ),
                             ),
                             Expanded(
@@ -409,14 +431,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                         ),
                       ],
                     )),
-                food(),
-                food(),
-                food(),
-                food(),
-                food(),
-                food(),
-                food(),
-                food(),
+                food(breakfast),
+                food(breakfast),
+                food(breakfast),
+                food(breakfast),
+                food(breakfast),
+                food(breakfast),
+                food(breakfast),
+                food(breakfast),
                 //Конец завтрака
                 //Начало обеда
                 Container(
@@ -431,12 +453,28 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           children: [
                             Expanded(
                               flex: 4,
-                              child: Text(
-                                'Обед',
-                                style: TextStyle(
-                                    fontSize: 16,
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold),
+                              child: FlatButton(
+                                padding: const EdgeInsets.all(0),
+                                child: Container(
+                                  width: double.infinity,
+                                  child: Text(
+                                    'Обед',
+                                    textAlign: TextAlign.left,
+                                    style: TextStyle(
+                                        fontSize: 16,
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold),
+                                  ),
+                                ),
+                                onPressed: () {
+                                  setState(() {
+                                    if (lunch == "max") {
+                                      lunch = "min";
+                                    } else {
+                                      lunch = "max";
+                                    }
+                                  });
+                                },
                               ),
                             ),
                             Expanded(
@@ -538,12 +576,12 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                       ],
                     )),
                 //за день
-                food(),
-                food(),
-                food(),
-                food(),
-                food(),
-                food(),
+                food(lunch),
+                food(lunch),
+                food(lunch),
+                food(lunch),
+                food(lunch),
+                food(lunch),
                 //Конец обеда
                 //Начало ужина
                 Container(
@@ -558,12 +596,28 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           children: [
                             Expanded(
                               flex: 4,
-                              child: Text(
-                                'Ужин',
-                                style: TextStyle(
-                                    fontSize: 16,
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold),
+                              child: FlatButton(
+                                padding: const EdgeInsets.all(0),
+                                child: Container(
+                                  width: double.infinity,
+                                  child: Text(
+                                    'Ужин',
+                                    textAlign: TextAlign.left,
+                                    style: TextStyle(
+                                        fontSize: 16,
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold),
+                                  ),
+                                ),
+                                onPressed: () {
+                                  setState(() {
+                                    if (supper == "max") {
+                                      supper = "min";
+                                    } else {
+                                      supper = "max";
+                                    }
+                                  });
+                                },
                               ),
                             ),
                             Expanded(
@@ -665,10 +719,10 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                       ],
                     )),
                 //за день
-                food(),
-                food(),
-                food(),
-                food(),
+                food(supper),
+                food(supper),
+                food(supper),
+                food(supper),
                 //Конец ужина
               ],
             )),
@@ -708,7 +762,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                       Expanded(
                         flex: 3,
                         child: Text(
-                          '1 стак.',
+                          '$water стак.',
                           style: TextStyle(fontSize: 18, color: Colors.white),
                         ),
                       ),
@@ -726,8 +780,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                               color: Colors.white,
                             ),
                             onPressed: () {
-                              _showErrorDialog('ОЙ...',
-                                  'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+                              setState(() {
+                                if (water <= 0) {
+                                  _showErrorDialog('Внимание',
+                                      'Минимальное допустимое значение 0 стаканов за день.');
+                                } else {
+                                  water--;
+                                }
+                              });
                             },
                           ),
                         ),
@@ -746,8 +806,9 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                               color: Colors.white,
                             ),
                             onPressed: () {
-                              _showErrorDialog('ОЙ...',
-                                  'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+                              setState(() {
+                                water++;
+                              });
                             },
                           ),
                         ),
@@ -828,76 +889,108 @@ class _Diary_WidgetState extends State<Diary_Widget> {
     );
   }
 
-  food() {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(0, 0, 0, 10),
-      decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: Colors.white, width: 1.0)),
-      ),
-      child: Column(
-        children: [
-          Container(
-              width: double.infinity,
-              padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
-              decoration: BoxDecoration(
-                border: Border(
-                    bottom: BorderSide(color: Colors.white38, width: 1.0)),
+  food(String size) {
+    if (size == "max" || size == null) {
+      return Container(
+        padding: const EdgeInsets.fromLTRB(0, 0, 0, 10),
+        decoration: BoxDecoration(
+          border: Border(bottom: BorderSide(color: Colors.white, width: 1.0)),
+        ),
+        child: Column(
+          children: [
+            Container(
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
+                decoration: BoxDecoration(
+                  border: Border(
+                      bottom: BorderSide(color: Colors.white38, width: 1.0)),
+                ),
+                child: Text(
+                  'Гречка',
+                  style: TextStyle(color: Colors.white),
+                  textAlign: TextAlign.left,
+                )),
+            Container(
+              padding: const EdgeInsets.fromLTRB(0, 10, 0, 0),
+              child: Row(
+                children: [
+                  Expanded(
+                    flex: 1,
+                    child: Text(
+                      '100 гр.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 12, color: Colors.white60),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 1,
+                    child: Text(
+                      '2.7',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 12, color: Colors.white60),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 1,
+                    child: Text(
+                      '0.1',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 12, color: Colors.white60),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 1,
+                    child: Text(
+                      '2.1',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 12, color: Colors.white60),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 1,
+                    child: Text(
+                      '36',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 12, color: Colors.white60),
+                    ),
+                  ),
+                ],
               ),
-              child: Text(
-                'Гречка',
-                style: TextStyle(color: Colors.white),
-                textAlign: TextAlign.left,
-              )),
-          Container(
-            padding: const EdgeInsets.fromLTRB(0, 10, 0, 0),
+            )
+          ],
+        ),
+      );
+    } else {
+      return Container(
+        //padding: const EdgeInsets.fromLTRB(0, 0, 0, 10),
+        decoration: BoxDecoration(
+          border: Border(bottom: BorderSide(color: Colors.white, width: 1.0)),
+        ),
+        child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
             child: Row(
               children: [
                 Expanded(
-                  flex: 1,
+                  flex: 3,
                   child: Text(
-                    '100 гр.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 12, color: Colors.white60),
+                    'Гречка',
+                    style: TextStyle(color: Colors.white),
+                    textAlign: TextAlign.left,
                   ),
                 ),
                 Expanded(
                   flex: 1,
                   child: Text(
-                    '2.7',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 12, color: Colors.white60),
-                  ),
-                ),
-                Expanded(
-                  flex: 1,
-                  child: Text(
-                    '0.1',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 12, color: Colors.white60),
-                  ),
-                ),
-                Expanded(
-                  flex: 1,
-                  child: Text(
-                    '2.1',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 12, color: Colors.white60),
-                  ),
-                ),
-                Expanded(
-                  flex: 1,
-                  child: Text(
-                    '36',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 12, color: Colors.white60),
+                    '56 Ккал',
+                    style: TextStyle(color: Colors.white),
+                    textAlign: TextAlign.right,
                   ),
                 ),
               ],
-            ),
-          )
-        ],
-      ),
-    );
+            )),
+      );
+    }
   }
 
   Future<void> _showErrorDialog(String title, String text) async {

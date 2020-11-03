@@ -113,7 +113,7 @@ class _RegPageState extends State<RegPage> {
                     borderRadius: BorderRadius.circular(18.0)),
                 onPressed: registerFunc),
           ),
-          GoogleSignInButton(
+          /*GoogleSignInButton(
             text: 'Регистрация с помощью Google',
             darkMode: true, // default: false
             textStyle: TextStyle(fontSize: 16, color: Colors.white),
@@ -121,8 +121,8 @@ class _RegPageState extends State<RegPage> {
               _showErrorDialog('ОЙ...',
                   'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
             },
-          ),
-          Container(
+          ),*/
+          /*Container(
             margin: const EdgeInsets.symmetric(vertical: 10.0),
             child: FacebookSignInButton(
               text: 'Регистрация с помощью Facebook',
@@ -132,7 +132,7 @@ class _RegPageState extends State<RegPage> {
                     'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
               },
             ),
-          ),
+          ),*/
           FlatButton(
             child: new Text(
               'У Вас уже есть аккаунт? Нажмите для входа.',

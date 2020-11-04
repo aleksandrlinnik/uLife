@@ -25,10 +25,11 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        primarySwatch: MyApp.Color_accent,
-        visualDensity: VisualDensity.adaptivePlatformDensity,
-        fontFamily: 'Open Sans',
-      ),
+          primarySwatch: MyApp.Color_accent,
+          visualDensity: VisualDensity.adaptivePlatformDensity,
+          fontFamily: 'Open Sans',
+          brightness: Brightness.dark,
+          unselectedWidgetColor: Color_accent),
       home: LoadingPage(),
     );
   }
@@ -39,14 +40,43 @@ class MyApp extends StatelessWidget {
       theme = await read_token('theme');
     }
 
-    if (theme == null || theme == '1') {
+    if (theme == null || theme == '0') {
+      var sys_theme = WidgetsBinding.instance.window.platformBrightness;
+      if (sys_theme.toString() == 'Brightness.light') {
+        Color_accent = Colors.green;
+        Color_background = Color.fromRGBO(230, 230, 230, 1);
+        Color_block = Colors.white;
+        Color_text = Colors.black;
+        Color_text60 = Colors.black54;
+        Color_text_button = Colors.white;
+      } else {
+        if (sys_theme.toString() == 'Brightness.dark') {
+          Color_accent = Colors.green;
+          Color_background = Colors.black;
+          Color_block = Color.fromRGBO(37, 37, 37, 1);
+          Color_text = Colors.white;
+          Color_text60 = Colors.white60;
+          Color_text_button = Colors.white;
+        } else {
+          //не получилось определить
+          Color_accent = Colors.green;
+          Color_background = Color.fromRGBO(230, 230, 230, 1);
+          Color_block = Colors.white;
+          Color_text = Colors.black;
+          Color_text60 = Colors.black54;
+          Color_text_button = Colors.white;
+        }
+      }
+    }
+    if (theme == '1') {
       Color_accent = Colors.green;
       Color_background = Color.fromRGBO(230, 230, 230, 1);
       Color_block = Colors.white;
       Color_text = Colors.black;
       Color_text60 = Colors.black54;
       Color_text_button = Colors.white;
-    } else {
+    }
+    if (theme == '2') {
       Color_accent = Colors.green;
       Color_background = Colors.black;
       Color_block = Color.fromRGBO(37, 37, 37, 1);

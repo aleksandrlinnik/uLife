@@ -12,6 +12,8 @@ class Profile_Widget extends StatefulWidget {
 }
 
 class _Profile_WidgetState extends State<Profile_Widget> {
+  var _character = MyApp.theme;
+
   @override
   Widget build(BuildContext context) {
     return ListView(
@@ -117,27 +119,18 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                     )),
                 Container(
                     child: Text(
-                  'Сменить тему',
+                  'Цветовая схема',
                   textAlign: TextAlign.left,
                   style: TextStyle(color: MyApp.Color_text),
                 )),
               ],
             ),
             onPressed: () {
-              if (MyApp.theme == '1' || MyApp.theme == null) {
-                MyApp.theme = '2';
-                write_token('theme', '2');
-              } else {
-                MyApp.theme = '1';
-                write_token('theme', '1');
-              }
-              setState(() {
-                MyApp.loading_theme('update');
-              });
-              print('Update theme: ' + MyApp.theme);
+              _showTheme();
             },
           ),
         ),
+
         /*Container(
           margin: EdgeInsets.all(10.0),
           padding: EdgeInsets.all(20.0),
@@ -227,6 +220,97 @@ class _Profile_WidgetState extends State<Profile_Widget> {
               child: Text('Закрыть'),
             ),
           ],
+        );
+      },
+    );
+  }
+
+  Future<void> _showTheme() async {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false, // user must tap button!
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: MyApp.Color_background,
+          title: Text(
+            'Выберите цветовую схему приложения',
+            style: TextStyle(color: MyApp.Color_text),
+          ),
+          contentPadding: EdgeInsets.zero,
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ListTile(
+                title: Text(
+                  'Системная тема',
+                  style: TextStyle(color: MyApp.Color_text),
+                ),
+                leading: Radio(
+                  activeColor: MyApp.Color_accent,
+                  value: '0',
+                  groupValue: _character,
+                  onChanged: (value) {
+                    _character = value;
+                    MyApp.theme = '0';
+                    write_token('theme', '0');
+                    setState(() {
+                      MyApp.loading_theme('update');
+                    });
+                    Navigator.pushAndRemoveUntil(
+                        context,
+                        MaterialPageRoute(builder: (context) => HomePage()),
+                        ModalRoute.withName("/Home"));
+                  },
+                ),
+              ),
+              ListTile(
+                title: Text(
+                  'Светлая тема',
+                  style: TextStyle(color: MyApp.Color_text),
+                ),
+                leading: Radio(
+                  activeColor: MyApp.Color_accent,
+                  value: '1',
+                  groupValue: _character,
+                  onChanged: (value) {
+                    _character = value;
+                    MyApp.theme = '1';
+                    write_token('theme', '1');
+                    setState(() {
+                      MyApp.loading_theme('update');
+                    });
+                    Navigator.pushAndRemoveUntil(
+                        context,
+                        MaterialPageRoute(builder: (context) => HomePage()),
+                        ModalRoute.withName("/Home"));
+                  },
+                ),
+              ),
+              ListTile(
+                title: Text(
+                  'Тёмная тема',
+                  style: TextStyle(color: MyApp.Color_text),
+                ),
+                leading: Radio(
+                  activeColor: MyApp.Color_accent,
+                  value: '2',
+                  groupValue: _character,
+                  onChanged: (value) {
+                    _character = value;
+                    MyApp.theme = '2';
+                    write_token('theme', '2');
+                    setState(() {
+                      MyApp.loading_theme('update');
+                    });
+                    Navigator.pushAndRemoveUntil(
+                        context,
+                        MaterialPageRoute(builder: (context) => HomePage()),
+                        ModalRoute.withName("/Home"));
+                  },
+                ),
+              ),
+            ],
+          ),
         );
       },
     );

@@ -54,21 +54,27 @@ class _RegPageState extends State<RegPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.black,
-        title: new Text("uLife"),
+        backgroundColor: MyApp.Color_background,
+        title: new Text(
+          "uLife",
+          style: TextStyle(color: MyApp.Color_text),
+        ),
         centerTitle: true,
+        shadowColor: MyApp.Color_background,
+        bottomOpacity: 0.0,
+        elevation: 0.0,
       ),
       body: Container(
         margin: EdgeInsets.all(10.0),
         padding: EdgeInsets.all(20.0),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
-          color: Color.fromRGBO(37, 37, 37, 1),
+          color: MyApp.Color_block,
         ),
         child: new ListView(children: <Widget>[
           Text(
             'Регистрация',
-            style: TextStyle(color: Colors.white, fontSize: 21),
+            style: TextStyle(color: MyApp.Color_text, fontSize: 21),
             textAlign: TextAlign.center,
           ),
           TextField(
@@ -76,18 +82,18 @@ class _RegPageState extends State<RegPage> {
             keyboardType: TextInputType.emailAddress,
             decoration: InputDecoration(
                 labelText: 'Электронная почта',
-                labelStyle: TextStyle(color: Colors.white),
-                fillColor: Colors.white),
-            style: TextStyle(color: Colors.white),
+                labelStyle: TextStyle(color: MyApp.Color_text),
+                fillColor: MyApp.Color_text),
+            style: TextStyle(color: MyApp.Color_text),
           ),
           TextField(
             controller: _passwordFilter,
             keyboardType: TextInputType.emailAddress,
             decoration: InputDecoration(
                 labelText: 'Пароль',
-                labelStyle: TextStyle(color: Colors.white),
-                fillColor: Colors.white),
-            style: TextStyle(color: Colors.white),
+                labelStyle: TextStyle(color: MyApp.Color_text),
+                fillColor: MyApp.Color_text),
+            style: TextStyle(color: MyApp.Color_text),
             obscureText: true,
           ),
           TextField(
@@ -95,15 +101,15 @@ class _RegPageState extends State<RegPage> {
             keyboardType: TextInputType.emailAddress,
             decoration: InputDecoration(
                 labelText: 'Имя пользователя',
-                labelStyle: TextStyle(color: Colors.white),
-                fillColor: Colors.white),
-            style: TextStyle(color: Colors.white),
+                labelStyle: TextStyle(color: MyApp.Color_text),
+                fillColor: MyApp.Color_text),
+            style: TextStyle(color: MyApp.Color_text),
           ),
           Container(
             margin: const EdgeInsets.symmetric(vertical: 10.0),
             child: RaisedButton(
-                color: Color.fromRGBO(59, 213, 91, 1),
-                textColor: Colors.white,
+                color: MyApp.Color_accent,
+                textColor: MyApp.Color_text_button,
                 padding: const EdgeInsets.symmetric(horizontal: 15.0),
                 child: new Text(
                   'Создать аккаунт',
@@ -137,7 +143,7 @@ class _RegPageState extends State<RegPage> {
             child: new Text(
               'У Вас уже есть аккаунт? Нажмите для входа.',
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.white),
+              style: TextStyle(color: MyApp.Color_text),
             ),
             onPressed: () {
               Navigator.pushAndRemoveUntil(
@@ -148,7 +154,7 @@ class _RegPageState extends State<RegPage> {
           ),
         ]),
       ),
-      backgroundColor: Colors.black,
+      backgroundColor: MyApp.Color_background,
     );
   }
 

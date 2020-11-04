@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:u_life/models/search_widget.dart';
 
+import '../main.dart';
+
 Map<String, String> months = {
   '01': 'января',
   '02': 'февраля',
@@ -51,11 +53,12 @@ class _Diary_WidgetState extends State<Diary_Widget> {
           padding: EdgeInsets.all(20.0),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
-            color: Color.fromRGBO(37, 37, 37, 1),
+            color: MyApp.Color_block,
           ),
           child: Text(
             '$formattedDateD $formattedDateM $formattedDateY г.',
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+            style:
+                TextStyle(color: MyApp.Color_text, fontWeight: FontWeight.bold),
             textAlign: TextAlign.center,
           ),
         ),
@@ -66,7 +69,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
             padding: EdgeInsets.all(20.0),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
-              color: Color.fromRGBO(37, 37, 37, 1),
+              color: MyApp.Color_block,
             ),
             child: Column(
               children: [
@@ -76,15 +79,15 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                   margin: const EdgeInsets.fromLTRB(0, 0, 0, 30),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10000),
-                    color: Color.fromRGBO(37, 37, 37, 1),
-                    border: Border.all(color: Colors.green, width: 7.0),
+                    color: MyApp.Color_block,
+                    border: Border.all(color: MyApp.Color_accent, width: 7.0),
                   ),
                   child: Center(
                     child: Text(
                       '1500\nКАЛОРИЙ ОСТАЛОСЬ',
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        color: Colors.white,
+                        color: MyApp.Color_text,
                         fontSize: 21,
                         fontWeight: FontWeight.bold,
                       ),
@@ -101,7 +104,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             'БЕЛКИ',
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              color: Colors.white,
+                              color: MyApp.Color_text,
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
                             ),
@@ -113,7 +116,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             'ЖИРЫ',
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              color: Colors.white,
+                              color: MyApp.Color_text,
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
                             ),
@@ -125,7 +128,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             'УГЛЕВОДЫ',
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              color: Colors.white,
+                              color: MyApp.Color_text,
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
                             ),
@@ -141,7 +144,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             '-',
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              color: Colors.green,
+                              color: MyApp.Color_accent,
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
                             ),
@@ -153,7 +156,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             '-',
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              color: Colors.green,
+                              color: MyApp.Color_accent,
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
                             ),
@@ -165,7 +168,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             '-',
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              color: Colors.green,
+                              color: MyApp.Color_accent,
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
                             ),
@@ -181,7 +184,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             '20 гр.',
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              color: Colors.white,
+                              color: MyApp.Color_text,
                               fontSize: 16,
                             ),
                           ),
@@ -192,7 +195,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             '10 гр.',
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              color: Colors.white,
+                              color: MyApp.Color_text,
                               fontSize: 16,
                             ),
                           ),
@@ -203,7 +206,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             '50 гр.',
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              color: Colors.white,
+                              color: MyApp.Color_text,
                               fontSize: 16,
                             ),
                           ),
@@ -221,7 +224,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
             padding: EdgeInsets.all(20.0),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
-              color: Color.fromRGBO(37, 37, 37, 1),
+              color: MyApp.Color_block,
             ),
             child: Column(
               children: [
@@ -231,14 +234,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                       margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
                       child: Icon(
                         Icons.fastfood,
-                        color: Colors.green,
+                        color: MyApp.Color_accent,
                       ),
                     ),
                     Text(
                       'Еда',
                       style: TextStyle(
                           fontSize: 21,
-                          color: Colors.white,
+                          color: MyApp.Color_text,
                           fontWeight: FontWeight.bold),
                     )
                   ],
@@ -248,7 +251,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                   padding: const EdgeInsets.symmetric(vertical: 10.0),
                   decoration: BoxDecoration(
                     border: Border(
-                        bottom: BorderSide(color: Colors.white60, width: 1.0)),
+                        bottom:
+                            BorderSide(color: MyApp.Color_text60, width: 1.0)),
                   ),
                   child: Row(
                     children: [
@@ -257,7 +261,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                         child: Text(
                           'Кол-во',
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 12, color: Colors.white60),
+                          style: TextStyle(
+                              fontSize: 12, color: MyApp.Color_text60),
                         ),
                       ),
                       Expanded(
@@ -265,7 +270,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                         child: Text(
                           'Белки',
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 12, color: Colors.white60),
+                          style: TextStyle(
+                              fontSize: 12, color: MyApp.Color_text60),
                         ),
                       ),
                       Expanded(
@@ -273,7 +279,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                         child: Text(
                           'Жиры',
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 12, color: Colors.white60),
+                          style: TextStyle(
+                              fontSize: 12, color: MyApp.Color_text60),
                         ),
                       ),
                       Expanded(
@@ -281,7 +288,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                         child: Text(
                           'Углеводы',
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 12, color: Colors.white60),
+                          style: TextStyle(
+                              fontSize: 12, color: MyApp.Color_text60),
                         ),
                       ),
                       Expanded(
@@ -289,7 +297,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                         child: Text(
                           'ККалл',
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 12, color: Colors.white60),
+                          style: TextStyle(
+                              fontSize: 12, color: MyApp.Color_text60),
                         ),
                       ),
                     ],
@@ -301,7 +310,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                     margin: const EdgeInsets.fromLTRB(0, 20, 0, 0),
                     decoration: BoxDecoration(
                       border: Border(
-                          bottom: BorderSide(color: Colors.white, width: 2.0)),
+                          bottom:
+                              BorderSide(color: MyApp.Color_text, width: 2.0)),
                     ),
                     child: Column(
                       children: [
@@ -318,7 +328,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                     textAlign: TextAlign.left,
                                     style: TextStyle(
                                         fontSize: 16,
-                                        color: Colors.white,
+                                        color: MyApp.Color_text,
                                         fontWeight: FontWeight.bold),
                                   ),
                                 ),
@@ -336,8 +346,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 2,
                               child: RaisedButton(
-                                  color: Color.fromRGBO(59, 213, 91, 1),
-                                  textColor: Colors.white,
+                                  color: MyApp.Color_accent,
+                                  textColor: MyApp.Color_text_button,
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 15.0),
                                   child: Text(
@@ -362,7 +372,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           decoration: BoxDecoration(
                             border: Border(
                                 top: BorderSide(
-                                    color: Colors.white, width: 1.0)),
+                                    color: MyApp.Color_text, width: 1.0)),
                           ),
                           child: Row(
                             children: [
@@ -373,7 +383,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Colors.white,
+                                    color: MyApp.Color_text,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -385,7 +395,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Colors.white,
+                                    color: MyApp.Color_text,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -397,7 +407,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Colors.white,
+                                    color: MyApp.Color_text,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -409,7 +419,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Colors.white,
+                                    color: MyApp.Color_text,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -421,7 +431,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Colors.white,
+                                    color: MyApp.Color_text,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -445,7 +455,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                     margin: const EdgeInsets.fromLTRB(0, 20, 0, 0),
                     decoration: BoxDecoration(
                       border: Border(
-                          bottom: BorderSide(color: Colors.white, width: 2.0)),
+                          bottom:
+                              BorderSide(color: MyApp.Color_text, width: 2.0)),
                     ),
                     child: Column(
                       children: [
@@ -462,7 +473,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                     textAlign: TextAlign.left,
                                     style: TextStyle(
                                         fontSize: 16,
-                                        color: Colors.white,
+                                        color: MyApp.Color_text,
                                         fontWeight: FontWeight.bold),
                                   ),
                                 ),
@@ -480,8 +491,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 2,
                               child: RaisedButton(
-                                  color: Color.fromRGBO(59, 213, 91, 1),
-                                  textColor: Colors.white,
+                                  color: MyApp.Color_accent,
+                                  textColor: MyApp.Color_text_button,
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 15.0),
                                   child: Text(
@@ -506,7 +517,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           decoration: BoxDecoration(
                             border: Border(
                                 top: BorderSide(
-                                    color: Colors.white, width: 1.0)),
+                                    color: MyApp.Color_text, width: 1.0)),
                           ),
                           child: Row(
                             children: [
@@ -517,7 +528,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Colors.white,
+                                    color: MyApp.Color_text,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -529,7 +540,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Colors.white,
+                                    color: MyApp.Color_text,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -541,7 +552,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Colors.white,
+                                    color: MyApp.Color_text,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -553,7 +564,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Colors.white,
+                                    color: MyApp.Color_text,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -565,7 +576,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Colors.white,
+                                    color: MyApp.Color_text,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -588,7 +599,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                     margin: const EdgeInsets.fromLTRB(0, 20, 0, 0),
                     decoration: BoxDecoration(
                       border: Border(
-                          bottom: BorderSide(color: Colors.white, width: 2.0)),
+                          bottom:
+                              BorderSide(color: MyApp.Color_text, width: 2.0)),
                     ),
                     child: Column(
                       children: [
@@ -605,7 +617,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                     textAlign: TextAlign.left,
                                     style: TextStyle(
                                         fontSize: 16,
-                                        color: Colors.white,
+                                        color: MyApp.Color_text,
                                         fontWeight: FontWeight.bold),
                                   ),
                                 ),
@@ -623,8 +635,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 2,
                               child: RaisedButton(
-                                  color: Color.fromRGBO(59, 213, 91, 1),
-                                  textColor: Colors.white,
+                                  color: MyApp.Color_accent,
+                                  textColor: MyApp.Color_text_button,
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 15.0),
                                   child: Text(
@@ -649,7 +661,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           decoration: BoxDecoration(
                             border: Border(
                                 top: BorderSide(
-                                    color: Colors.white, width: 1.0)),
+                                    color: MyApp.Color_text, width: 1.0)),
                           ),
                           child: Row(
                             children: [
@@ -660,7 +672,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Colors.white,
+                                    color: MyApp.Color_text,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -672,7 +684,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Colors.white,
+                                    color: MyApp.Color_text,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -684,7 +696,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Colors.white,
+                                    color: MyApp.Color_text,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -696,7 +708,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Colors.white,
+                                    color: MyApp.Color_text,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -708,7 +720,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Colors.white,
+                                    color: MyApp.Color_text,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -733,7 +745,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
             padding: EdgeInsets.all(20.0),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
-              color: Color.fromRGBO(37, 37, 37, 1),
+              color: MyApp.Color_block,
             ),
             child: Column(
               children: [
@@ -743,14 +755,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                       margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
                       child: Icon(
                         Icons.free_breakfast,
-                        color: Colors.green,
+                        color: MyApp.Color_accent,
                       ),
                     ),
                     Text(
                       'Вода',
                       style: TextStyle(
                           fontSize: 21,
-                          color: Colors.white,
+                          color: MyApp.Color_text,
                           fontWeight: FontWeight.bold),
                     )
                   ],
@@ -763,7 +775,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                         flex: 3,
                         child: Text(
                           '$water стак.',
-                          style: TextStyle(fontSize: 18, color: Colors.white),
+                          style:
+                              TextStyle(fontSize: 18, color: MyApp.Color_text),
                         ),
                       ),
                       Expanded(
@@ -772,12 +785,12 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           margin: const EdgeInsets.symmetric(horizontal: 5),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(100),
-                            color: Colors.green,
+                            color: MyApp.Color_accent,
                           ),
                           child: FlatButton(
                             child: Icon(
                               Icons.remove,
-                              color: Colors.white,
+                              color: MyApp.Color_text_button,
                             ),
                             onPressed: () {
                               setState(() {
@@ -798,12 +811,12 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           margin: const EdgeInsets.symmetric(horizontal: 5),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(100),
-                            color: Colors.green,
+                            color: MyApp.Color_accent,
                           ),
                           child: FlatButton(
                             child: Icon(
                               Icons.add,
-                              color: Colors.white,
+                              color: MyApp.Color_text_button,
                             ),
                             onPressed: () {
                               setState(() {
@@ -825,7 +838,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
             padding: EdgeInsets.all(20.0),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
-              color: Color.fromRGBO(37, 37, 37, 1),
+              color: MyApp.Color_block,
             ),
             child: Column(
               children: [
@@ -835,14 +848,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                       margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
                       child: Icon(
                         Icons.airline_seat_individual_suite,
-                        color: Colors.green,
+                        color: MyApp.Color_accent,
                       ),
                     ),
                     Text(
                       'Сон',
                       style: TextStyle(
                           fontSize: 21,
-                          color: Colors.white,
+                          color: MyApp.Color_text,
                           fontWeight: FontWeight.bold),
                     )
                   ],
@@ -855,7 +868,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                         flex: 2,
                         child: Text(
                           'Как спалось?',
-                          style: TextStyle(fontSize: 18, color: Colors.white),
+                          style:
+                              TextStyle(fontSize: 18, color: MyApp.Color_text),
                         ),
                       ),
                       Expanded(
@@ -864,13 +878,13 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           //margin: const EdgeInsets.symmetric(horizontal: 5),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(100),
-                            color: Colors.green,
+                            color: MyApp.Color_accent,
                           ),
                           child: FlatButton(
                             child: Text(
                               'Записать',
                               textAlign: TextAlign.center,
-                              style: TextStyle(color: Colors.white),
+                              style: TextStyle(color: MyApp.Color_text_button),
                             ),
                             onPressed: () {
                               _showErrorDialog('ОЙ...',
@@ -894,7 +908,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
       return Container(
         padding: const EdgeInsets.fromLTRB(0, 0, 0, 10),
         decoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: Colors.white, width: 1.0)),
+          border:
+              Border(bottom: BorderSide(color: MyApp.Color_text, width: 1.0)),
         ),
         child: Column(
           children: [
@@ -903,11 +918,12 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                 padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
                 decoration: BoxDecoration(
                   border: Border(
-                      bottom: BorderSide(color: Colors.white38, width: 1.0)),
+                      bottom:
+                          BorderSide(color: MyApp.Color_text60, width: 1.0)),
                 ),
                 child: Text(
                   'Гречка',
-                  style: TextStyle(color: Colors.white),
+                  style: TextStyle(color: MyApp.Color_text),
                   textAlign: TextAlign.left,
                 )),
             Container(
@@ -919,7 +935,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                     child: Text(
                       '100 гр.',
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 12, color: Colors.white60),
+                      style: TextStyle(fontSize: 12, color: MyApp.Color_text60),
                     ),
                   ),
                   Expanded(
@@ -927,7 +943,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                     child: Text(
                       '2.7',
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 12, color: Colors.white60),
+                      style: TextStyle(fontSize: 12, color: MyApp.Color_text60),
                     ),
                   ),
                   Expanded(
@@ -935,7 +951,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                     child: Text(
                       '0.1',
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 12, color: Colors.white60),
+                      style: TextStyle(fontSize: 12, color: MyApp.Color_text60),
                     ),
                   ),
                   Expanded(
@@ -943,7 +959,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                     child: Text(
                       '2.1',
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 12, color: Colors.white60),
+                      style: TextStyle(fontSize: 12, color: MyApp.Color_text60),
                     ),
                   ),
                   Expanded(
@@ -951,7 +967,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                     child: Text(
                       '36',
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 12, color: Colors.white60),
+                      style: TextStyle(fontSize: 12, color: MyApp.Color_text60),
                     ),
                   ),
                 ],
@@ -964,7 +980,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
       return Container(
         //padding: const EdgeInsets.fromLTRB(0, 0, 0, 10),
         decoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: Colors.white, width: 1.0)),
+          border:
+              Border(bottom: BorderSide(color: MyApp.Color_text, width: 1.0)),
         ),
         child: Container(
             width: double.infinity,
@@ -975,7 +992,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                   flex: 3,
                   child: Text(
                     'Гречка',
-                    style: TextStyle(color: Colors.white),
+                    style: TextStyle(color: MyApp.Color_text),
                     textAlign: TextAlign.left,
                   ),
                 ),
@@ -983,7 +1000,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                   flex: 1,
                   child: Text(
                     '56 Ккал',
-                    style: TextStyle(color: Colors.white),
+                    style: TextStyle(color: MyApp.Color_text),
                     textAlign: TextAlign.right,
                   ),
                 ),
@@ -999,21 +1016,22 @@ class _Diary_WidgetState extends State<Diary_Widget> {
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
-          backgroundColor: Color.fromRGBO(37, 37, 37, 1),
+          backgroundColor: MyApp.Color_block,
           title: Text(
             title,
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+            style:
+                TextStyle(color: MyApp.Color_text, fontWeight: FontWeight.bold),
           ),
           content: SingleChildScrollView(
             child: ListBody(
               children: <Widget>[
-                Text(text, style: TextStyle(color: Colors.white)),
+                Text(text, style: TextStyle(color: MyApp.Color_text)),
               ],
             ),
           ),
           actions: <Widget>[
             FlatButton(
-              textColor: Colors.green,
+              textColor: MyApp.Color_accent,
               onPressed: () {
                 Navigator.of(context, rootNavigator: true).pop('dialog');
               },

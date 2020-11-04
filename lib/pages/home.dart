@@ -6,6 +6,8 @@ import 'package:u_life/models/chatList_widget.dart';
 import 'package:u_life/models/profile_widget.dart';
 import 'package:u_life/models/noPage_widget.dart';
 
+import '../main.dart';
+
 class HomePage extends StatefulWidget {
   @override
   _HomePageState createState() => _HomePageState();
@@ -31,18 +33,27 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(
-          backgroundColor: Colors.black,
-          title: const Center(
-            child: Text('uLife'),
+          backgroundColor: MyApp.Color_background,
+          title: Container(
+            width: double.infinity,
+            child: Text(
+              "uLife",
+              textAlign: TextAlign.center,
+              style: TextStyle(color: MyApp.Color_text),
+            ),
           ),
+          shadowColor: MyApp.Color_background,
+          bottomOpacity: 0.0,
+          elevation: 0.0,
         ),
         body: openWidget(_index),
-        backgroundColor: Colors.black,
+        backgroundColor: MyApp.Color_background,
         bottomNavigationBar: BottomNavigationBar(
+          elevation: 0.0,
           type: BottomNavigationBarType.fixed,
-          backgroundColor: Colors.black,
-          selectedItemColor: Colors.green,
-          unselectedItemColor: Colors.white,
+          backgroundColor: MyApp.Color_background,
+          selectedItemColor: MyApp.Color_accent,
+          unselectedItemColor: MyApp.Color_text,
           selectedFontSize: 14,
           unselectedFontSize: 14,
           currentIndex: _index,

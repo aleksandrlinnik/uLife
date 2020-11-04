@@ -11,18 +11,24 @@ class Search extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.black,
-        title: const Center(
-          child: Text('Добавить продукт'),
+        iconTheme: IconThemeData(
+          color: MyApp.Color_text,
+        ),
+        backgroundColor: MyApp.Color_background,
+        title: Text(
+          'Добавить продукт',
+          style: TextStyle(color: MyApp.Color_text),
         ),
         actions: [
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
           ),
         ],
+        bottomOpacity: 0.0,
+        elevation: 0.0,
       ),
       body: SearchList(),
-      backgroundColor: Colors.black,
+      backgroundColor: MyApp.Color_background,
     );
   }
 }
@@ -49,7 +55,7 @@ class _SearchState extends State<SearchList> {
               padding: const EdgeInsets.symmetric(horizontal: 20.0),
               child: Icon(
                 Icons.search,
-                color: Colors.green,
+                color: MyApp.Color_accent,
                 size: 120,
               ),
             ),
@@ -59,7 +65,7 @@ class _SearchState extends State<SearchList> {
                 'Начните вводить название продукта для того, чтобы увидеть полный список.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: Colors.white,
+                  color: MyApp.Color_text,
                   fontSize: 21,
                 ),
               ),
@@ -73,7 +79,7 @@ class _SearchState extends State<SearchList> {
         padding: EdgeInsets.all(20.0),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
-          color: Color.fromRGBO(37, 37, 37, 1),
+          color: MyApp.Color_block,
         ),
         child: ListView.builder(
             shrinkWrap: true,
@@ -84,14 +90,15 @@ class _SearchState extends State<SearchList> {
                 padding: const EdgeInsets.symmetric(vertical: 2.0),
                 decoration: BoxDecoration(
                   border: Border(
-                      bottom: BorderSide(color: Colors.white38, width: 1.0)),
+                      bottom:
+                          BorderSide(color: MyApp.Color_text60, width: 1.0)),
                 ),
                 child: FlatButton(
                   child: Container(
                     width: double.infinity,
                     child: Text(
                       '${product_list[index].title}',
-                      style: TextStyle(fontSize: 14, color: Colors.white),
+                      style: TextStyle(fontSize: 14, color: MyApp.Color_text),
                       textAlign: TextAlign.left,
                     ),
                   ),
@@ -118,16 +125,16 @@ class _SearchState extends State<SearchList> {
           padding: EdgeInsets.fromLTRB(20, 10, 20, 20),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
-            color: Color.fromRGBO(37, 37, 37, 1),
+            color: MyApp.Color_block,
           ),
           child: TextField(
             controller: _search,
             onChanged: getsearch_info,
             decoration: InputDecoration(
                 labelText: 'Введите название продукта',
-                labelStyle: TextStyle(color: Colors.white),
-                fillColor: Colors.white),
-            style: TextStyle(color: Colors.white),
+                labelStyle: TextStyle(color: MyApp.Color_text),
+                fillColor: MyApp.Color_text),
+            style: TextStyle(color: MyApp.Color_text),
           ),
         ),
         /*конец поля для ввода*/

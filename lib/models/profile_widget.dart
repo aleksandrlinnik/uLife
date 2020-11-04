@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 
 import 'package:u_life/token.dart';
 import 'package:u_life/pages/login.dart';
+import 'package:u_life/pages/home.dart';
+
+import '../main.dart';
 
 class Profile_Widget extends StatefulWidget {
   @override
@@ -18,7 +21,7 @@ class _Profile_WidgetState extends State<Profile_Widget> {
           padding: EdgeInsets.all(20.0),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
-            color: Color.fromRGBO(37, 37, 37, 1),
+            color: MyApp.Color_block,
           ),
           child: FlatButton(
             padding: const EdgeInsets.all(0),
@@ -44,13 +47,14 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                           Text(
                             'Имя пользователя',
                             textAlign: TextAlign.left,
-                            style: TextStyle(color: Colors.white, fontSize: 21),
+                            style: TextStyle(
+                                color: MyApp.Color_text, fontSize: 21),
                           ),
                           Text(
                             'Пользователь/Тренер',
                             textAlign: TextAlign.left,
                             style: TextStyle(
-                              color: Colors.white60,
+                              color: MyApp.Color_text,
                               fontSize: 14,
                             ),
                           ),
@@ -71,7 +75,7 @@ class _Profile_WidgetState extends State<Profile_Widget> {
           margin: EdgeInsets.all(10.0),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
-            color: Color.fromRGBO(37, 37, 37, 1),
+            color: MyApp.Color_block,
           ),
           child: FlatButton(
             child: Row(
@@ -80,13 +84,13 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                     margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
                     child: Icon(
                       Icons.assistant,
-                      color: Colors.white,
+                      color: MyApp.Color_accent,
                     )),
                 Container(
                     child: Text(
                   'Подписка',
                   textAlign: TextAlign.left,
-                  style: TextStyle(color: Colors.white),
+                  style: TextStyle(color: MyApp.Color_text),
                 )),
               ],
             ),
@@ -96,20 +100,58 @@ class _Profile_WidgetState extends State<Profile_Widget> {
             },
           ),
         ),
+        Container(
+          margin: EdgeInsets.all(10.0),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: MyApp.Color_block,
+          ),
+          child: FlatButton(
+            child: Row(
+              children: [
+                Container(
+                    margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
+                    child: Icon(
+                      Icons.wb_sunny,
+                      color: MyApp.Color_accent,
+                    )),
+                Container(
+                    child: Text(
+                  'Сменить тему',
+                  textAlign: TextAlign.left,
+                  style: TextStyle(color: MyApp.Color_text),
+                )),
+              ],
+            ),
+            onPressed: () {
+              if (MyApp.theme == '1' || MyApp.theme == null) {
+                MyApp.theme = '2';
+                write_token('theme', '2');
+              } else {
+                MyApp.theme = '1';
+                write_token('theme', '1');
+              }
+              setState(() {
+                MyApp.loading_theme('update');
+              });
+              print('Update theme: ' + MyApp.theme);
+            },
+          ),
+        ),
         /*Container(
           margin: EdgeInsets.all(10.0),
           padding: EdgeInsets.all(20.0),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
-            color: Color.fromRGBO(37, 37, 37, 1),
+            color: MyApp.Color_block,
           ),
           child: null,
         ),*/
         Container(
           margin: const EdgeInsets.all(10.0),
           child: RaisedButton(
-              color: Color.fromRGBO(59, 213, 91, 1),
-              textColor: Colors.white,
+              color: MyApp.Color_accent,
+              textColor: MyApp.Color_text_button,
               padding: const EdgeInsets.symmetric(horizontal: 15.0),
               child: new Text(
                 'Выйти',
@@ -131,7 +173,7 @@ class _Profile_WidgetState extends State<Profile_Widget> {
           padding: EdgeInsets.all(20.0),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
-            color: Color.fromRGBO(37, 37, 37, 1),
+            color: MyApp.Color_block,
           ),
           child: null,
         ),
@@ -140,7 +182,7 @@ class _Profile_WidgetState extends State<Profile_Widget> {
           padding: EdgeInsets.all(20.0),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
-            color: Color.fromRGBO(37, 37, 37, 1),
+            color: MyApp.Color_block,
           ),
           child: null,
         ),
@@ -149,7 +191,7 @@ class _Profile_WidgetState extends State<Profile_Widget> {
           padding: EdgeInsets.all(20.0),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
-            color: Color.fromRGBO(37, 37, 37, 1),
+            color: MyApp.Color_block,
           ),
           child: null,
         ),*/
@@ -163,21 +205,22 @@ class _Profile_WidgetState extends State<Profile_Widget> {
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
-          backgroundColor: Color.fromRGBO(37, 37, 37, 1),
+          backgroundColor: MyApp.Color_background,
           title: Text(
             title,
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+            style:
+                TextStyle(color: MyApp.Color_text, fontWeight: FontWeight.bold),
           ),
           content: SingleChildScrollView(
             child: ListBody(
               children: <Widget>[
-                Text(text, style: TextStyle(color: Colors.white)),
+                Text(text, style: TextStyle(color: MyApp.Color_text)),
               ],
             ),
           ),
           actions: <Widget>[
             FlatButton(
-              textColor: Colors.green,
+              textColor: MyApp.Color_accent,
               onPressed: () {
                 Navigator.of(context, rootNavigator: true).pop('dialog');
               },

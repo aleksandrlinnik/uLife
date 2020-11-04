@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../main.dart';
+
 class ChatMess_Page extends StatefulWidget {
   @override
   _ChatMess_PageState createState() => _ChatMess_PageState();
@@ -10,18 +12,26 @@ class _ChatMess_PageState extends State<ChatMess_Page> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.black,
-        title: const Center(
-          child: Text('Имя собеседника'),
+        iconTheme: IconThemeData(
+          color: MyApp.Color_text,
+        ),
+        backgroundColor: MyApp.Color_background,
+        title: Text(
+          'Имя собеседника',
+          style: TextStyle(
+            color: MyApp.Color_text,
+          ),
         ),
         actions: [
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
           ),
         ],
+        bottomOpacity: 0.0,
+        elevation: 0.0,
       ),
       body: Messages(),
-      backgroundColor: Colors.black,
+      backgroundColor: MyApp.Color_background,
     );
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/rendering.dart' show debugPaintSizeEnabled;
 import 'package:flutter/material.dart';
 import 'package:u_life/pages/loading.dart';
+import 'package:u_life/token.dart';
 
 void main() {
   debugPaintSizeEnabled = false;
@@ -9,15 +10,49 @@ void main() {
 
 class MyApp extends StatelessWidget {
   static final URL = "http://194-67-109-92.cloudvps.regruhosting.ru:29013";
+
+  static String theme;
+  static var Color_accent;
+  static var Color_background;
+  static var Color_block;
+  static var Color_text;
+  static var Color_text60;
+  static var Color_text_button;
+
   @override
   Widget build(BuildContext context) {
+    loading_theme(null);
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-          primarySwatch: Colors.green,
-          visualDensity: VisualDensity.adaptivePlatformDensity,
-          fontFamily: 'Open Sans'),
+        primarySwatch: MyApp.Color_accent,
+        visualDensity: VisualDensity.adaptivePlatformDensity,
+        fontFamily: 'Open Sans',
+      ),
       home: LoadingPage(),
     );
+  }
+
+  static loading_theme(String update) async {
+    if (update == 'update') {
+    } else {
+      theme = await read_token('theme');
+    }
+
+    if (theme == null || theme == '1') {
+      Color_accent = Colors.green;
+      Color_background = Color.fromRGBO(230, 230, 230, 1);
+      Color_block = Colors.white;
+      Color_text = Colors.black;
+      Color_text60 = Colors.black54;
+      Color_text_button = Colors.white;
+    } else {
+      Color_accent = Colors.green;
+      Color_background = Colors.black;
+      Color_block = Color.fromRGBO(37, 37, 37, 1);
+      Color_text = Colors.white;
+      Color_text60 = Colors.white60;
+      Color_text_button = Colors.white;
+    }
   }
 }

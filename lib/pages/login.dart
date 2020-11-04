@@ -44,21 +44,27 @@ class _LoginPageState extends State<LoginPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.black,
-        title: new Text("uLife"),
+        backgroundColor: MyApp.Color_background,
+        title: new Text(
+          "uLife",
+          style: TextStyle(color: MyApp.Color_text),
+        ),
         centerTitle: true,
+        shadowColor: MyApp.Color_background,
+        bottomOpacity: 0.0,
+        elevation: 0.0,
       ),
       body: Container(
         margin: EdgeInsets.all(10.0),
         padding: EdgeInsets.all(20.0),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
-          color: Color.fromRGBO(37, 37, 37, 1),
+          color: MyApp.Color_block,
         ),
         child: new ListView(children: <Widget>[
           Text(
             'Авторизация',
-            style: TextStyle(color: Colors.white, fontSize: 21),
+            style: TextStyle(color: MyApp.Color_text, fontSize: 21),
             textAlign: TextAlign.center,
           ),
           TextField(
@@ -66,25 +72,25 @@ class _LoginPageState extends State<LoginPage> {
             keyboardType: TextInputType.emailAddress,
             decoration: InputDecoration(
                 labelText: 'Электронная почта',
-                labelStyle: TextStyle(color: Colors.white),
-                fillColor: Colors.white),
-            style: TextStyle(color: Colors.white),
+                labelStyle: TextStyle(color: MyApp.Color_text),
+                fillColor: MyApp.Color_text),
+            style: TextStyle(color: MyApp.Color_text),
           ),
           TextField(
             controller: _passwordFilter,
             keyboardType: TextInputType.emailAddress,
             decoration: InputDecoration(
                 labelText: 'Пароль',
-                labelStyle: TextStyle(color: Colors.white),
-                fillColor: Colors.white),
-            style: TextStyle(color: Colors.white),
+                labelStyle: TextStyle(color: MyApp.Color_text),
+                fillColor: MyApp.Color_text),
+            style: TextStyle(color: MyApp.Color_text),
             obscureText: true,
           ),
           Container(
             margin: const EdgeInsets.symmetric(vertical: 10.0),
             child: RaisedButton(
-                color: Color.fromRGBO(59, 213, 91, 1),
-                textColor: Colors.white,
+                color: MyApp.Color_accent,
+                textColor: MyApp.Color_text_button,
                 padding: const EdgeInsets.symmetric(horizontal: 15.0),
                 child: new Text(
                   'Войти',
@@ -117,7 +123,7 @@ class _LoginPageState extends State<LoginPage> {
           FlatButton(
             child: new Text(
               'Забыли пароль?',
-              style: TextStyle(color: Colors.white),
+              style: TextStyle(color: MyApp.Color_text),
             ),
             onPressed: () {
               _showErrorDialog('ОЙ...',
@@ -128,7 +134,7 @@ class _LoginPageState extends State<LoginPage> {
             child: new Text(
               'У Вас нет аккаунта? Нажмите тут, что бы зарегистрироваться',
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.white),
+              style: TextStyle(color: MyApp.Color_text),
             ),
             onPressed: () {
               Navigator.pushAndRemoveUntil(
@@ -139,7 +145,7 @@ class _LoginPageState extends State<LoginPage> {
           ),
         ]),
       ),
-      backgroundColor: Colors.black,
+      backgroundColor: MyApp.Color_background,
     );
   }
 
@@ -205,21 +211,22 @@ class _LoginPageState extends State<LoginPage> {
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
-          backgroundColor: Color.fromRGBO(37, 37, 37, 1),
+          backgroundColor: MyApp.Color_background,
           title: Text(
             title,
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+            style:
+                TextStyle(color: MyApp.Color_text, fontWeight: FontWeight.bold),
           ),
           content: SingleChildScrollView(
             child: ListBody(
               children: <Widget>[
-                Text(text, style: TextStyle(color: Colors.white)),
+                Text(text, style: TextStyle(color: MyApp.Color_text)),
               ],
             ),
           ),
           actions: <Widget>[
             FlatButton(
-              textColor: Colors.green,
+              textColor: MyApp.Color_accent,
               onPressed: () {
                 Navigator.of(context, rootNavigator: true).pop('dialog');
               },

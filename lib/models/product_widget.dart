@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../main.dart';
+
 class Product_Page extends StatefulWidget {
   @override
   _Product_PageState createState() => _Product_PageState();
@@ -11,15 +13,21 @@ class _Product_PageState extends State<Product_Page> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.black,
-        title: const Center(
-          child: Text('Задать размер порции'),
+        iconTheme: IconThemeData(
+          color: MyApp.Color_text,
+        ),
+        backgroundColor: MyApp.Color_background,
+        title: Text(
+          'Задать размер порции',
+          style: TextStyle(color: MyApp.Color_text),
         ),
         actions: [
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
           ),
         ],
+        bottomOpacity: 0.0,
+        elevation: 0.0,
       ),
       body: ListView(
         children: [
@@ -28,7 +36,7 @@ class _Product_PageState extends State<Product_Page> {
             padding: EdgeInsets.all(20.0),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
-              color: Color.fromRGBO(37, 37, 37, 1),
+              color: MyApp.Color_block,
             ),
             child: Row(
               children: [
@@ -36,7 +44,7 @@ class _Product_PageState extends State<Product_Page> {
                   flex: 10,
                   child: Text(
                     'Название продукта',
-                    style: TextStyle(color: Colors.white, fontSize: 18),
+                    style: TextStyle(color: MyApp.Color_text, fontSize: 18),
                   ),
                 ),
                 Expanded(
@@ -45,7 +53,7 @@ class _Product_PageState extends State<Product_Page> {
                     padding: const EdgeInsets.all(0),
                     child: Icon(
                       Icons.star_border,
-                      color: Colors.white,
+                      color: MyApp.Color_text,
                     ),
                     onPressed: () {
                       _showErrorDialog('ОЙ...',
@@ -61,7 +69,7 @@ class _Product_PageState extends State<Product_Page> {
               padding: EdgeInsets.all(20.0),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10),
-                color: Color.fromRGBO(37, 37, 37, 1),
+                color: MyApp.Color_block,
               ),
               child: Column(
                 children: [
@@ -70,17 +78,17 @@ class _Product_PageState extends State<Product_Page> {
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
                         labelText: 'Размер порции',
-                        labelStyle: TextStyle(color: Colors.white),
-                        fillColor: Colors.white),
-                    style: TextStyle(color: Colors.white),
+                        labelStyle: TextStyle(color: MyApp.Color_text),
+                        fillColor: MyApp.Color_text),
+                    style: TextStyle(color: MyApp.Color_text),
                   ),
                   Theme(
                     data: Theme.of(context).copyWith(
-                      canvasColor: Color.fromRGBO(37, 37, 37, 1),
+                      canvasColor: MyApp.Color_block,
                     ),
                     child: DropdownButton(
                       style: TextStyle(
-                        color: Colors.white,
+                        color: MyApp.Color_text,
                         fontFamily: 'Open Sans',
                       ),
                       items: [
@@ -148,8 +156,8 @@ class _Product_PageState extends State<Product_Page> {
           Container(
               margin: const EdgeInsets.all(10.0),
               child: RaisedButton(
-                  color: Color.fromRGBO(59, 213, 91, 1),
-                  textColor: Colors.white,
+                  color: MyApp.Color_accent,
+                  textColor: MyApp.Color_text_button,
                   padding: const EdgeInsets.symmetric(horizontal: 15.0),
                   child: new Text(
                     'Сохранить',
@@ -166,7 +174,7 @@ class _Product_PageState extends State<Product_Page> {
             padding: EdgeInsets.all(20.0),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
-              color: Color.fromRGBO(37, 37, 37, 1),
+              color: MyApp.Color_block,
             ),
             child: Column(
               children: [
@@ -179,13 +187,13 @@ class _Product_PageState extends State<Product_Page> {
                           Text(
                             'Калории',
                             textAlign: TextAlign.center,
-                            style: TextStyle(color: Colors.white),
+                            style: TextStyle(color: MyApp.Color_text),
                           ),
                           Text(
                             '68',
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                                color: Colors.green,
+                                color: MyApp.Color_accent,
                                 fontWeight: FontWeight.bold,
                                 fontSize: 18),
                           ),
@@ -199,13 +207,13 @@ class _Product_PageState extends State<Product_Page> {
                           Text(
                             'Жиры',
                             textAlign: TextAlign.center,
-                            style: TextStyle(color: Colors.white),
+                            style: TextStyle(color: MyApp.Color_text),
                           ),
                           Text(
                             '4,65',
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                                color: Colors.green,
+                                color: MyApp.Color_accent,
                                 fontWeight: FontWeight.bold,
                                 fontSize: 18),
                           ),
@@ -226,13 +234,13 @@ class _Product_PageState extends State<Product_Page> {
                           Text(
                             'Углеводы',
                             textAlign: TextAlign.center,
-                            style: TextStyle(color: Colors.white),
+                            style: TextStyle(color: MyApp.Color_text),
                           ),
                           Text(
                             '0,49',
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                                color: Colors.green,
+                                color: MyApp.Color_accent,
                                 fontWeight: FontWeight.bold,
                                 fontSize: 18),
                           ),
@@ -246,13 +254,13 @@ class _Product_PageState extends State<Product_Page> {
                           Text(
                             'Белок',
                             textAlign: TextAlign.center,
-                            style: TextStyle(color: Colors.white),
+                            style: TextStyle(color: MyApp.Color_text),
                           ),
                           Text(
                             '5,51',
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                                color: Colors.green,
+                                color: MyApp.Color_accent,
                                 fontWeight: FontWeight.bold,
                                 fontSize: 18),
                           ),
@@ -269,7 +277,7 @@ class _Product_PageState extends State<Product_Page> {
             padding: EdgeInsets.all(20.0),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
-              color: Color.fromRGBO(37, 37, 37, 1),
+              color: MyApp.Color_block,
             ),
             child: Column(
               children: [
@@ -278,7 +286,7 @@ class _Product_PageState extends State<Product_Page> {
                   child: Text(
                     'Питательные ценности',
                     textAlign: TextAlign.left,
-                    style: TextStyle(color: Colors.white, fontSize: 18),
+                    style: TextStyle(color: MyApp.Color_text, fontSize: 18),
                   ),
                 ),
                 Row(
@@ -288,7 +296,8 @@ class _Product_PageState extends State<Product_Page> {
                       child: Text(
                         'Размер порции',
                         style: TextStyle(
-                            color: Colors.white, fontWeight: FontWeight.bold),
+                            color: MyApp.Color_text,
+                            fontWeight: FontWeight.bold),
                       ),
                     ),
                     Expanded(
@@ -296,7 +305,7 @@ class _Product_PageState extends State<Product_Page> {
                       child: Text(
                         '100 грамм',
                         textAlign: TextAlign.right,
-                        style: TextStyle(color: Colors.white),
+                        style: TextStyle(color: MyApp.Color_text),
                       ),
                     )
                   ],
@@ -311,7 +320,8 @@ class _Product_PageState extends State<Product_Page> {
                       child: Text(
                         'Энергитическая ценность',
                         style: TextStyle(
-                            color: Colors.white, fontWeight: FontWeight.bold),
+                            color: MyApp.Color_text,
+                            fontWeight: FontWeight.bold),
                       ),
                     ),
                     Expanded(
@@ -319,7 +329,7 @@ class _Product_PageState extends State<Product_Page> {
                       child: Text(
                         '68 ККал',
                         textAlign: TextAlign.right,
-                        style: TextStyle(color: Colors.white),
+                        style: TextStyle(color: MyApp.Color_text),
                       ),
                     )
                   ],
@@ -334,7 +344,8 @@ class _Product_PageState extends State<Product_Page> {
                       child: Text(
                         'Жиры',
                         style: TextStyle(
-                            color: Colors.white, fontWeight: FontWeight.bold),
+                            color: MyApp.Color_text,
+                            fontWeight: FontWeight.bold),
                       ),
                     ),
                     Expanded(
@@ -342,7 +353,7 @@ class _Product_PageState extends State<Product_Page> {
                       child: Text(
                         '4,65 гр.',
                         textAlign: TextAlign.right,
-                        style: TextStyle(color: Colors.white),
+                        style: TextStyle(color: MyApp.Color_text),
                       ),
                     )
                   ],
@@ -354,7 +365,8 @@ class _Product_PageState extends State<Product_Page> {
                       child: Text(
                         'Насыщенные жиры',
                         style: TextStyle(
-                            color: Colors.white, fontStyle: FontStyle.italic),
+                            color: MyApp.Color_text,
+                            fontStyle: FontStyle.italic),
                       ),
                     ),
                     Expanded(
@@ -362,7 +374,7 @@ class _Product_PageState extends State<Product_Page> {
                       child: Text(
                         '1,432 гр.',
                         textAlign: TextAlign.right,
-                        style: TextStyle(color: Colors.white),
+                        style: TextStyle(color: MyApp.Color_text),
                       ),
                     )
                   ],
@@ -374,7 +386,8 @@ class _Product_PageState extends State<Product_Page> {
                       child: Text(
                         'Мононенасыщенные',
                         style: TextStyle(
-                            color: Colors.white, fontStyle: FontStyle.italic),
+                            color: MyApp.Color_text,
+                            fontStyle: FontStyle.italic),
                       ),
                     ),
                     Expanded(
@@ -382,7 +395,7 @@ class _Product_PageState extends State<Product_Page> {
                       child: Text(
                         '1,787 гр.',
                         textAlign: TextAlign.right,
-                        style: TextStyle(color: Colors.white),
+                        style: TextStyle(color: MyApp.Color_text),
                       ),
                     )
                   ],
@@ -394,7 +407,8 @@ class _Product_PageState extends State<Product_Page> {
                       child: Text(
                         'Полиненасыщенные',
                         style: TextStyle(
-                            color: Colors.white, fontStyle: FontStyle.italic),
+                            color: MyApp.Color_text,
+                            fontStyle: FontStyle.italic),
                       ),
                     ),
                     Expanded(
@@ -402,7 +416,7 @@ class _Product_PageState extends State<Product_Page> {
                       child: Text(
                         '0,620 гр.',
                         textAlign: TextAlign.right,
-                        style: TextStyle(color: Colors.white),
+                        style: TextStyle(color: MyApp.Color_text),
                       ),
                     )
                   ],
@@ -417,7 +431,8 @@ class _Product_PageState extends State<Product_Page> {
                       child: Text(
                         'Углеводы',
                         style: TextStyle(
-                            color: Colors.white, fontWeight: FontWeight.bold),
+                            color: MyApp.Color_text,
+                            fontWeight: FontWeight.bold),
                       ),
                     ),
                     Expanded(
@@ -425,7 +440,7 @@ class _Product_PageState extends State<Product_Page> {
                       child: Text(
                         '0,49 гр.',
                         textAlign: TextAlign.right,
-                        style: TextStyle(color: Colors.white),
+                        style: TextStyle(color: MyApp.Color_text),
                       ),
                     )
                   ],
@@ -440,7 +455,8 @@ class _Product_PageState extends State<Product_Page> {
                       child: Text(
                         'Клетчатка',
                         style: TextStyle(
-                            color: Colors.white, fontWeight: FontWeight.bold),
+                            color: MyApp.Color_text,
+                            fontWeight: FontWeight.bold),
                       ),
                     ),
                     Expanded(
@@ -448,7 +464,7 @@ class _Product_PageState extends State<Product_Page> {
                       child: Text(
                         '0 гр.',
                         textAlign: TextAlign.right,
-                        style: TextStyle(color: Colors.white),
+                        style: TextStyle(color: MyApp.Color_text),
                       ),
                     )
                   ],
@@ -463,7 +479,8 @@ class _Product_PageState extends State<Product_Page> {
                       child: Text(
                         'Белок',
                         style: TextStyle(
-                            color: Colors.white, fontWeight: FontWeight.bold),
+                            color: MyApp.Color_text,
+                            fontWeight: FontWeight.bold),
                       ),
                     ),
                     Expanded(
@@ -471,7 +488,7 @@ class _Product_PageState extends State<Product_Page> {
                       child: Text(
                         '5,51 гр.',
                         textAlign: TextAlign.right,
-                        style: TextStyle(color: Colors.white),
+                        style: TextStyle(color: MyApp.Color_text),
                       ),
                     )
                   ],
@@ -481,7 +498,7 @@ class _Product_PageState extends State<Product_Page> {
           ),
         ],
       ),
-      backgroundColor: Colors.black,
+      backgroundColor: MyApp.Color_background,
     );
   }
 
@@ -491,21 +508,22 @@ class _Product_PageState extends State<Product_Page> {
       barrierDismissible: false, // user must tap button!
       builder: (BuildContext context) {
         return AlertDialog(
-          backgroundColor: Color.fromRGBO(37, 37, 37, 1),
+          backgroundColor: MyApp.Color_background,
           title: Text(
             title,
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+            style:
+                TextStyle(color: MyApp.Color_text, fontWeight: FontWeight.bold),
           ),
           content: SingleChildScrollView(
             child: ListBody(
               children: <Widget>[
-                Text(text, style: TextStyle(color: Colors.white)),
+                Text(text, style: TextStyle(color: MyApp.Color_text)),
               ],
             ),
           ),
           actions: <Widget>[
             FlatButton(
-              textColor: Colors.green,
+              textColor: MyApp.Color_accent,
               onPressed: () {
                 Navigator.of(context, rootNavigator: true).pop('dialog');
               },

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'package:u_life/pages/login.dart';
 
+import '../main.dart';
+
 class StartAppPage extends StatefulWidget {
   @override
   _StartAppPageState createState() => _StartAppPageState();
@@ -11,8 +13,8 @@ class _StartAppPageState extends State<StartAppPage> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 30.0),
-      color: Colors.black,
+      padding: const EdgeInsets.symmetric(horizontal: 30.0),
+      color: MyApp.Color_background,
       child: ListView(
         children: [
           Container(
@@ -21,7 +23,7 @@ class _StartAppPageState extends State<StartAppPage> {
               'Приветствуем в \nuLife',
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: Colors.green,
+                color: MyApp.Color_accent,
                 decoration: TextDecoration.none,
                 fontFamily: 'Open Sans',
                 fontSize: 42,
@@ -32,7 +34,7 @@ class _StartAppPageState extends State<StartAppPage> {
             'uLife – это уникальное приложение, чтобы просто найти информацию о питательной ценности пищевых продуктов, которые Вы едите, а также легко отслеживать ваши блюда, медицинские показатели и вес.\n\nОсновными функциями приложения являются: ',
             textAlign: TextAlign.left,
             style: TextStyle(
-                color: Colors.white,
+                color: MyApp.Color_text,
                 decoration: TextDecoration.none,
                 fontFamily: 'Open Sans',
                 fontSize: 14,
@@ -55,14 +57,14 @@ class _StartAppPageState extends State<StartAppPage> {
                         margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
                         child: Icon(
                           Icons.library_books,
-                          color: Colors.green,
+                          color: MyApp.Color_accent,
                         ),
                       ),
                       Text(
                         'Пищевой дневник',
                         style: TextStyle(
                             fontSize: 14,
-                            color: Colors.white,
+                            color: MyApp.Color_text,
                             decoration: TextDecoration.none,
                             fontWeight: FontWeight.normal,
                             fontFamily: 'Open Sans'),
@@ -82,14 +84,14 @@ class _StartAppPageState extends State<StartAppPage> {
                         margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
                         child: Icon(
                           Icons.chat,
-                          color: Colors.green,
+                          color: MyApp.Color_accent,
                         ),
                       ),
                       Text(
                         'Общение со специалистами',
                         style: TextStyle(
                             fontSize: 14,
-                            color: Colors.white,
+                            color: MyApp.Color_text,
                             decoration: TextDecoration.none,
                             fontWeight: FontWeight.normal,
                             fontFamily: 'Open Sans'),
@@ -109,14 +111,14 @@ class _StartAppPageState extends State<StartAppPage> {
                         margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
                         child: Icon(
                           Icons.fitness_center,
-                          color: Colors.green,
+                          color: MyApp.Color_accent,
                         ),
                       ),
                       Text(
                         'Слежение за весом',
                         style: TextStyle(
                             fontSize: 14,
-                            color: Colors.white,
+                            color: MyApp.Color_text,
                             decoration: TextDecoration.none,
                             fontWeight: FontWeight.normal,
                             fontFamily: 'Open Sans'),
@@ -136,14 +138,14 @@ class _StartAppPageState extends State<StartAppPage> {
                         margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
                         child: Icon(
                           Icons.assistant_photo,
-                          color: Colors.green,
+                          color: MyApp.Color_accent,
                         ),
                       ),
                       Text(
                         'Отчётность и цели',
                         style: TextStyle(
                             fontSize: 14,
-                            color: Colors.white,
+                            color: MyApp.Color_text,
                             decoration: TextDecoration.none,
                             fontWeight: FontWeight.normal,
                             fontFamily: 'Open Sans'),
@@ -158,7 +160,7 @@ class _StartAppPageState extends State<StartAppPage> {
             'Чтобы продолжить, прочтите и примите Условия использования и Условие о конфиденциальности.',
             textAlign: TextAlign.left,
             style: TextStyle(
-              color: Colors.white,
+              color: MyApp.Color_text,
               decoration: TextDecoration.none,
               fontFamily: 'Open Sans',
               fontSize: 14,
@@ -167,8 +169,8 @@ class _StartAppPageState extends State<StartAppPage> {
           Container(
             margin: const EdgeInsets.symmetric(vertical: 20.0),
             child: RaisedButton(
-                color: Color.fromRGBO(59, 213, 91, 1),
-                textColor: Colors.white,
+                color: MyApp.Color_accent,
+                textColor: MyApp.Color_text_button,
                 padding: const EdgeInsets.symmetric(horizontal: 15.0),
                 child: new Text(
                   'Принимаю',

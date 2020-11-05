@@ -119,7 +119,7 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                     Container(
                         margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
                         child: Icon(
-                          Icons.science,
+                          Icons.science, //science
                           color: MyApp.Color_accent,
                         )),
                     Container(
@@ -141,7 +141,7 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                     Container(
                         margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
                         child: Icon(
-                          Icons.bar_chart,
+                          Icons.bar_chart, //bar_chart
                           color: MyApp.Color_accent,
                         )),
                     Container(

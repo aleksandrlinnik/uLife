@@ -7,9 +7,9 @@ void write_token(String key, String value) async {
 }
 
 // ignore: non_constant_identifier_names
-Future<String> read_token(String key) async {
+Future<String> read_storage(String key) async {
   final storage = new FlutterSecureStorage();
-  var g = storage.read(key: key);
+  var g = await storage.read(key: key);
   return g;
 }
 

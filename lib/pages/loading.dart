@@ -34,8 +34,16 @@ class _LoadingPageState extends State<LoadingPage> {
   }
 
   login() async {
-    String s = await read_token('token');
-    print(s);
+    String s = await read_storage('token');
+    MyApp.theme = await read_storage('theme');
+    MyApp.size_list = await read_storage('size_list');
+    MyApp.viewData = await read_storage('viewData');
+    MyApp.viewFoodAllInfo = await read_storage('viewFoodAllInfo');
+    MyApp.viewFood = await read_storage('viewFood');
+    MyApp.viewWater = await read_storage('viewWater');
+    MyApp.viewSleep = await read_storage('viewSleep');
+    print("Loading Info");
+    MyApp.loading_info('update');
     if (s == "" || s == null || s == 'null') {
       print(s);
       Navigator.pushAndRemoveUntil(

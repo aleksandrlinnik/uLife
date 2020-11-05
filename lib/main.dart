@@ -30,13 +30,14 @@ class MyApp extends StatelessWidget {
   static loading_info(String update) async {
     if (update == 'update') {
     } else {
-      theme = await read_token('theme');
-      size_list = await read_token('size_list');
-      viewData = await read_token('viewData');
-      viewFoodAllInfo = await read_token('viewFoodAllInfo');
-      viewFood = await read_token('viewFood');
-      viewWater = await read_token('viewWater');
-      viewSleep = await read_token('viewSleep');
+      theme = await read_storage('theme');
+      size_list = await read_storage('size_list');
+      viewData = await read_storage('viewData');
+      viewFoodAllInfo = await read_storage('viewFoodAllInfo');
+      viewFood = await read_storage('viewFood');
+      viewWater = await read_storage('viewWater');
+      viewSleep = await read_storage('viewSleep');
+      print("1");
     }
     print('theme $theme');
     print('size_list $size_list');

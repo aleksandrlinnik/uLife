@@ -146,7 +146,7 @@ class _SearchState extends State<SearchList> {
   }
 
   void getsearch_info(String value) async {
-    String token = await read_token('token');
+    String token = await read_storage('token');
     if (_search.text.isEmpty) {
       search = "";
     } else {

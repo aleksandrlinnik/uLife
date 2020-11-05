@@ -38,29 +38,52 @@ class _Product_PageState extends State<Product_Page> {
               borderRadius: BorderRadius.circular(10),
               color: MyApp.Color_block,
             ),
-            child: Row(
+            child: Column(
               children: [
-                Expanded(
-                  flex: 10,
-                  child: Text(
-                    'Название продукта',
-                    style: TextStyle(color: MyApp.Color_text, fontSize: 18),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 10,
+                      child: Text(
+                        'Название продукта',
+                        style: TextStyle(color: MyApp.Color_text, fontSize: 18),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: FlatButton(
+                        padding: const EdgeInsets.all(0),
+                        child: Icon(
+                          Icons.star_border,
+                          color: MyApp.Color_text,
+                        ),
+                        onPressed: () {
+                          _showErrorDialog('ОЙ...',
+                              'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+                        },
+                      ),
+                    )
+                  ],
+                ),
+                Container(
+                  margin: const EdgeInsets.fromLTRB(0, 15, 0, 0),
+                  child: Row(
+                    children: [
+                      Container(
+                        margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
+                        child: Icon(
+                          Icons.done,
+                          color: MyApp.Color_accent,
+                        ),
+                      ),
+                      Text('Проверенные питательные вещества',
+                          style: TextStyle(
+                              color: MyApp.Color_text,
+                              fontSize: 12.0,
+                              fontStyle: FontStyle.italic))
+                    ],
                   ),
                 ),
-                Expanded(
-                  flex: 1,
-                  child: FlatButton(
-                    padding: const EdgeInsets.all(0),
-                    child: Icon(
-                      Icons.star_border,
-                      color: MyApp.Color_text,
-                    ),
-                    onPressed: () {
-                      _showErrorDialog('ОЙ...',
-                          'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
-                    },
-                  ),
-                )
               ],
             ),
           ),

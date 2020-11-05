@@ -13,6 +13,7 @@ class _LoadingPageState extends State<LoadingPage> {
   @override
   Widget build(BuildContext context) {
     login();
+
     return Container(
       color: Colors.black,
       child: Center(
@@ -34,6 +35,7 @@ class _LoadingPageState extends State<LoadingPage> {
 
   login() async {
     String s = await read_token('token');
+    print(s);
     if (s == "" || s == null || s == 'null') {
       print(s);
       Navigator.pushAndRemoveUntil(

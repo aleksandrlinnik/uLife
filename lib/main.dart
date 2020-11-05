@@ -12,6 +12,8 @@ class MyApp extends StatelessWidget {
   static final URL = "http://194-67-109-92.cloudvps.regruhosting.ru:29013";
 
   static String theme;
+  static String size_list;
+
   static var Color_accent;
   static var Color_background;
   static var Color_block;
@@ -19,28 +21,30 @@ class MyApp extends StatelessWidget {
   static var Color_text60;
   static var Color_text_button;
 
-  @override
-  Widget build(BuildContext context) {
-    loading_theme(null);
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-          primarySwatch: MyApp.Color_accent,
-          visualDensity: VisualDensity.adaptivePlatformDensity,
-          fontFamily: 'Open Sans',
-          brightness: Brightness.dark,
-          unselectedWidgetColor: Color_accent),
-      home: LoadingPage(),
-    );
-  }
+  static var viewData;
+  static var viewFoodAllInfo;
+  static var viewFood;
+  static var viewWater;
+  static var viewSleep;
 
-  static loading_theme(String update) async {
+  static loading_info(String update) async {
     if (update == 'update') {
     } else {
       theme = await read_token('theme');
+      size_list = await read_token('size_list');
+      viewData = await read_token('viewData');
+      viewFoodAllInfo = await read_token('viewFoodAllInfo');
+      viewFood = await read_token('viewFood');
+      viewWater = await read_token('viewWater');
+      viewSleep = await read_token('viewSleep');
+    }
+    print('theme $theme');
+    print('size_list $size_list');
+    if (size_list == null) {
+      size_list = "max";
     }
 
-    if (theme == null || theme == '0') {
+    if (theme == 'null' || theme == null || theme == '0') {
       var sys_theme = WidgetsBinding.instance.window.platformBrightness;
       if (sys_theme.toString() == 'Brightness.light') {
         Color_accent = Colors.green;
@@ -84,5 +88,20 @@ class MyApp extends StatelessWidget {
       Color_text60 = Colors.white60;
       Color_text_button = Colors.white;
     }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    loading_info(null);
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+          primarySwatch: Colors.green,
+          visualDensity: VisualDensity.adaptivePlatformDensity,
+          fontFamily: 'Open Sans',
+          //brightness: Brightness.dark,
+          unselectedWidgetColor: Colors.green),
+      home: LoadingPage(),
+    );
   }
 }

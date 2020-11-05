@@ -38,9 +38,9 @@ class _Diary_WidgetState extends State<Diary_Widget> {
   }
 
   var size;
-  var breakfast = "max";
-  var lunch = "max";
-  var supper = "max";
+  var breakfast = MyApp.size_list;
+  var lunch = MyApp.size_list;
+  var supper = MyApp.size_list;
   var water = 0;
 
   @override
@@ -48,859 +48,891 @@ class _Diary_WidgetState extends State<Diary_Widget> {
     return ListView(
       children: [
         /*Начало даты*/
-        Container(
+        _viewData(),
+        /*Конец даты*/
+        /*Начало графика*/
+        _viewFoodAllInfo(),
+        /*Конец грфика*/
+        /*Начало ЕДА*/
+        _viewFood(),
+        /*Конец ЕДА*/
+        /*Начало ВОДА*/
+        _viewWater(),
+        /*Конец ВОДА*/
+        /*Начало СОН*/
+        _viewSleep(),
+        /*Конец СОН*/
+      ],
+    );
+  }
+
+  _viewData() {
+    if (MyApp.viewData == 1 || MyApp.viewData == null) {
+      return Container(
+        margin: EdgeInsets.all(10.0),
+        padding: EdgeInsets.all(20.0),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          color: MyApp.Color_block,
+        ),
+        child: Text(
+          '$formattedDateD $formattedDateM $formattedDateY г.',
+          style:
+              TextStyle(color: MyApp.Color_text, fontWeight: FontWeight.bold),
+          textAlign: TextAlign.center,
+        ),
+      );
+    } else {
+      return Container();
+    }
+  }
+
+  _viewFoodAllInfo() {
+    if (MyApp.viewFoodAllInfo == 1 || MyApp.viewFoodAllInfo == null) {
+      return Container(
           margin: EdgeInsets.all(10.0),
           padding: EdgeInsets.all(20.0),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
             color: MyApp.Color_block,
           ),
-          child: Text(
-            '$formattedDateD $formattedDateM $formattedDateY г.',
-            style:
-                TextStyle(color: MyApp.Color_text, fontWeight: FontWeight.bold),
-            textAlign: TextAlign.center,
-          ),
-        ),
-        /*Конец даты*/
-        /*Начало графика*/
-        Container(
-            margin: EdgeInsets.all(10.0),
-            padding: EdgeInsets.all(20.0),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              color: MyApp.Color_block,
-            ),
-            child: Column(
-              children: [
-                Container(
-                  width: 200,
-                  height: 200,
-                  margin: const EdgeInsets.fromLTRB(0, 0, 0, 30),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10000),
-                    color: MyApp.Color_block,
-                    border: Border.all(color: MyApp.Color_accent, width: 7.0),
-                  ),
-                  child: Center(
-                    child: Text(
-                      '1500\nКАЛОРИЙ ОСТАЛОСЬ',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: MyApp.Color_text,
-                        fontSize: 21,
-                        fontWeight: FontWeight.bold,
-                      ),
+          child: Column(
+            children: [
+              Container(
+                width: 200,
+                height: 200,
+                margin: const EdgeInsets.fromLTRB(0, 0, 0, 30),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10000),
+                  color: MyApp.Color_block,
+                  border: Border.all(color: MyApp.Color_accent, width: 7.0),
+                ),
+                child: Center(
+                  child: Text(
+                    '1500\nКАЛОРИЙ ОСТАЛОСЬ',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: MyApp.Color_text,
+                      fontSize: 21,
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
                 ),
-                Column(
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          flex: 2,
-                          child: Text(
-                            'БЕЛКИ',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: MyApp.Color_text,
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          flex: 2,
-                          child: Text(
-                            'ЖИРЫ',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: MyApp.Color_text,
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          flex: 2,
-                          child: Text(
-                            'УГЛЕВОДЫ',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: MyApp.Color_text,
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        Expanded(
-                          flex: 2,
-                          child: Text(
-                            '-',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: MyApp.Color_accent,
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          flex: 2,
-                          child: Text(
-                            '-',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: MyApp.Color_accent,
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          flex: 2,
-                          child: Text(
-                            '-',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: MyApp.Color_accent,
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        Expanded(
-                          flex: 2,
-                          child: Text(
-                            '20 гр.',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: MyApp.Color_text,
-                              fontSize: 16,
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          flex: 2,
-                          child: Text(
-                            '10 гр.',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: MyApp.Color_text,
-                              fontSize: 16,
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          flex: 2,
-                          child: Text(
-                            '50 гр.',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: MyApp.Color_text,
-                              fontSize: 16,
-                            ),
-                          ),
-                        ),
-                      ],
-                    )
-                  ],
-                ),
-              ],
-            )),
-        /*Конец грфика*/
-        /*Начало ЕДА*/
-        Container(
-            margin: EdgeInsets.all(10.0),
-            padding: EdgeInsets.all(20.0),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              color: MyApp.Color_block,
-            ),
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
-                      child: Icon(
-                        Icons.fastfood,
-                        color: MyApp.Color_accent,
-                      ),
-                    ),
-                    Text(
-                      'Еда',
-                      style: TextStyle(
-                          fontSize: 21,
-                          color: MyApp.Color_text,
-                          fontWeight: FontWeight.bold),
-                    )
-                  ],
-                ),
-                //начало описание таблицы
-                Container(
-                  padding: const EdgeInsets.symmetric(vertical: 10.0),
-                  decoration: BoxDecoration(
-                    border: Border(
-                        bottom:
-                            BorderSide(color: MyApp.Color_text60, width: 1.0)),
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        flex: 1,
-                        child: Text(
-                          'Кол-во',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                              fontSize: 12, color: MyApp.Color_text60),
-                        ),
-                      ),
-                      Expanded(
-                        flex: 1,
-                        child: Text(
-                          'Белки',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                              fontSize: 12, color: MyApp.Color_text60),
-                        ),
-                      ),
-                      Expanded(
-                        flex: 1,
-                        child: Text(
-                          'Жиры',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                              fontSize: 12, color: MyApp.Color_text60),
-                        ),
-                      ),
-                      Expanded(
-                        flex: 1,
-                        child: Text(
-                          'Углеводы',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                              fontSize: 12, color: MyApp.Color_text60),
-                        ),
-                      ),
-                      Expanded(
-                        flex: 1,
-                        child: Text(
-                          'ККалл',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                              fontSize: 12, color: MyApp.Color_text60),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                //Конец описания таблицы
-                //Начало завтрака
-                Container(
-                    margin: const EdgeInsets.fromLTRB(0, 20, 0, 0),
-                    decoration: BoxDecoration(
-                      border: Border(
-                          bottom:
-                              BorderSide(color: MyApp.Color_text, width: 2.0)),
-                    ),
-                    child: Column(
-                      children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              flex: 4,
-                              child: FlatButton(
-                                padding: const EdgeInsets.all(0),
-                                child: Container(
-                                  width: double.infinity,
-                                  child: Text(
-                                    'Завтрак',
-                                    textAlign: TextAlign.left,
-                                    style: TextStyle(
-                                        fontSize: 16,
-                                        color: MyApp.Color_text,
-                                        fontWeight: FontWeight.bold),
-                                  ),
-                                ),
-                                onPressed: () {
-                                  setState(() {
-                                    if (breakfast == "max") {
-                                      breakfast = "min";
-                                    } else {
-                                      breakfast = "max";
-                                    }
-                                  });
-                                },
-                              ),
-                            ),
-                            Expanded(
-                              flex: 2,
-                              child: RaisedButton(
-                                  color: MyApp.Color_accent,
-                                  textColor: MyApp.Color_text_button,
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 15.0),
-                                  child: Text(
-                                    'Добавить',
-                                    style:
-                                        TextStyle(fontWeight: FontWeight.bold),
-                                  ),
-                                  shape: RoundedRectangleBorder(
-                                      borderRadius:
-                                          BorderRadius.circular(18.0)),
-                                  onPressed: () {
-                                    Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) => Search()));
-                                  }),
-                            )
-                          ],
-                        ),
-                        Container(
-                          padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
-                          decoration: BoxDecoration(
-                            border: Border(
-                                top: BorderSide(
-                                    color: MyApp.Color_text, width: 1.0)),
-                          ),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                flex: 1,
-                                child: Text(
-                                  '8 ед.',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: MyApp.Color_text,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: Text(
-                                  '2.7',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: MyApp.Color_text,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: Text(
-                                  '0.1',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: MyApp.Color_text,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: Text(
-                                  '2.1',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: MyApp.Color_text,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: Text(
-                                  '36',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: MyApp.Color_text,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    )),
-                food(breakfast),
-                food(breakfast),
-                food(breakfast),
-                food(breakfast),
-                food(breakfast),
-                food(breakfast),
-                food(breakfast),
-                food(breakfast),
-                //Конец завтрака
-                //Начало обеда
-                Container(
-                    margin: const EdgeInsets.fromLTRB(0, 20, 0, 0),
-                    decoration: BoxDecoration(
-                      border: Border(
-                          bottom:
-                              BorderSide(color: MyApp.Color_text, width: 2.0)),
-                    ),
-                    child: Column(
-                      children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              flex: 4,
-                              child: FlatButton(
-                                padding: const EdgeInsets.all(0),
-                                child: Container(
-                                  width: double.infinity,
-                                  child: Text(
-                                    'Обед',
-                                    textAlign: TextAlign.left,
-                                    style: TextStyle(
-                                        fontSize: 16,
-                                        color: MyApp.Color_text,
-                                        fontWeight: FontWeight.bold),
-                                  ),
-                                ),
-                                onPressed: () {
-                                  setState(() {
-                                    if (lunch == "max") {
-                                      lunch = "min";
-                                    } else {
-                                      lunch = "max";
-                                    }
-                                  });
-                                },
-                              ),
-                            ),
-                            Expanded(
-                              flex: 2,
-                              child: RaisedButton(
-                                  color: MyApp.Color_accent,
-                                  textColor: MyApp.Color_text_button,
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 15.0),
-                                  child: Text(
-                                    'Добавить',
-                                    style:
-                                        TextStyle(fontWeight: FontWeight.bold),
-                                  ),
-                                  shape: RoundedRectangleBorder(
-                                      borderRadius:
-                                          BorderRadius.circular(18.0)),
-                                  onPressed: () {
-                                    Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) => Search()));
-                                  }),
-                            )
-                          ],
-                        ),
-                        Container(
-                          padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
-                          decoration: BoxDecoration(
-                            border: Border(
-                                top: BorderSide(
-                                    color: MyApp.Color_text, width: 1.0)),
-                          ),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                flex: 1,
-                                child: Text(
-                                  '6 ед.',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: MyApp.Color_text,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: Text(
-                                  '2.7',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: MyApp.Color_text,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: Text(
-                                  '0.1',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: MyApp.Color_text,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: Text(
-                                  '2.1',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: MyApp.Color_text,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: Text(
-                                  '36',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: MyApp.Color_text,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    )),
-                //за день
-                food(lunch),
-                food(lunch),
-                food(lunch),
-                food(lunch),
-                food(lunch),
-                food(lunch),
-                //Конец обеда
-                //Начало ужина
-                Container(
-                    margin: const EdgeInsets.fromLTRB(0, 20, 0, 0),
-                    decoration: BoxDecoration(
-                      border: Border(
-                          bottom:
-                              BorderSide(color: MyApp.Color_text, width: 2.0)),
-                    ),
-                    child: Column(
-                      children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              flex: 4,
-                              child: FlatButton(
-                                padding: const EdgeInsets.all(0),
-                                child: Container(
-                                  width: double.infinity,
-                                  child: Text(
-                                    'Ужин',
-                                    textAlign: TextAlign.left,
-                                    style: TextStyle(
-                                        fontSize: 16,
-                                        color: MyApp.Color_text,
-                                        fontWeight: FontWeight.bold),
-                                  ),
-                                ),
-                                onPressed: () {
-                                  setState(() {
-                                    if (supper == "max") {
-                                      supper = "min";
-                                    } else {
-                                      supper = "max";
-                                    }
-                                  });
-                                },
-                              ),
-                            ),
-                            Expanded(
-                              flex: 2,
-                              child: RaisedButton(
-                                  color: MyApp.Color_accent,
-                                  textColor: MyApp.Color_text_button,
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 15.0),
-                                  child: Text(
-                                    'Добавить',
-                                    style:
-                                        TextStyle(fontWeight: FontWeight.bold),
-                                  ),
-                                  shape: RoundedRectangleBorder(
-                                      borderRadius:
-                                          BorderRadius.circular(18.0)),
-                                  onPressed: () {
-                                    Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) => Search()));
-                                  }),
-                            )
-                          ],
-                        ),
-                        Container(
-                          padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
-                          decoration: BoxDecoration(
-                            border: Border(
-                                top: BorderSide(
-                                    color: MyApp.Color_text, width: 1.0)),
-                          ),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                flex: 1,
-                                child: Text(
-                                  '4 ед.',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: MyApp.Color_text,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: Text(
-                                  '2.7',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: MyApp.Color_text,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: Text(
-                                  '0.1',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: MyApp.Color_text,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: Text(
-                                  '2.1',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: MyApp.Color_text,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                              Expanded(
-                                flex: 1,
-                                child: Text(
-                                  '36',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: MyApp.Color_text,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    )),
-                //за день
-                food(supper),
-                food(supper),
-                food(supper),
-                food(supper),
-                //Конец ужина
-              ],
-            )),
-        /*Конец ЕДА*/
-        /*Начало ВОДА*/
-        Container(
-            margin: EdgeInsets.all(10.0),
-            padding: EdgeInsets.all(20.0),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              color: MyApp.Color_block,
-            ),
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
-                      child: Icon(
-                        Icons.free_breakfast,
-                        color: MyApp.Color_accent,
-                      ),
-                    ),
-                    Text(
-                      'Вода',
-                      style: TextStyle(
-                          fontSize: 21,
-                          color: MyApp.Color_text,
-                          fontWeight: FontWeight.bold),
-                    )
-                  ],
-                ),
-                Container(
-                  margin: const EdgeInsets.fromLTRB(0, 10, 0, 0),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        flex: 3,
-                        child: Text(
-                          '$water стак.',
-                          style:
-                              TextStyle(fontSize: 18, color: MyApp.Color_text),
-                        ),
-                      ),
-                      Expanded(
-                        flex: 1,
-                        child: Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 5),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(100),
-                            color: MyApp.Color_accent,
-                          ),
-                          child: FlatButton(
-                            child: Icon(
-                              Icons.remove,
-                              color: MyApp.Color_text_button,
-                            ),
-                            onPressed: () {
-                              setState(() {
-                                if (water <= 0) {
-                                  _showErrorDialog('Внимание',
-                                      'Минимальное допустимое значение 0 стаканов за день.');
-                                } else {
-                                  water--;
-                                }
-                              });
-                            },
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        flex: 1,
-                        child: Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 5),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(100),
-                            color: MyApp.Color_accent,
-                          ),
-                          child: FlatButton(
-                            child: Icon(
-                              Icons.add,
-                              color: MyApp.Color_text_button,
-                            ),
-                            onPressed: () {
-                              setState(() {
-                                water++;
-                              });
-                            },
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            )),
-        /*Конец ВОДА*/
-        /*Начало СОН*/
-        Container(
-            margin: EdgeInsets.all(10.0),
-            padding: EdgeInsets.all(20.0),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
-              color: MyApp.Color_block,
-            ),
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
-                      child: Icon(
-                        Icons.airline_seat_individual_suite,
-                        color: MyApp.Color_accent,
-                      ),
-                    ),
-                    Text(
-                      'Сон',
-                      style: TextStyle(
-                          fontSize: 21,
-                          color: MyApp.Color_text,
-                          fontWeight: FontWeight.bold),
-                    )
-                  ],
-                ),
-                Container(
-                  margin: const EdgeInsets.fromLTRB(0, 10, 0, 0),
-                  child: Row(
+              ),
+              Column(
+                children: [
+                  Row(
                     children: [
                       Expanded(
                         flex: 2,
                         child: Text(
-                          'Как спалось?',
-                          style:
-                              TextStyle(fontSize: 18, color: MyApp.Color_text),
+                          'БЕЛКИ',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                       Expanded(
-                        flex: 1,
-                        child: Container(
-                          //margin: const EdgeInsets.symmetric(horizontal: 5),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(100),
-                            color: MyApp.Color_accent,
+                        flex: 2,
+                        child: Text(
+                          'ЖИРЫ',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
                           ),
-                          child: FlatButton(
-                            child: Text(
-                              'Записать',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(color: MyApp.Color_text_button),
-                            ),
-                            onPressed: () {
-                              _showErrorDialog('ОЙ...',
-                                  'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
-                            },
+                        ),
+                      ),
+                      Expanded(
+                        flex: 2,
+                        child: Text(
+                          'УГЛЕВОДЫ',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
                       ),
                     ],
                   ),
+                  Row(
+                    children: [
+                      Expanded(
+                        flex: 2,
+                        child: Text(
+                          '-',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: MyApp.Color_accent,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 2,
+                        child: Text(
+                          '-',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: MyApp.Color_accent,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 2,
+                        child: Text(
+                          '-',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: MyApp.Color_accent,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  Row(
+                    children: [
+                      Expanded(
+                        flex: 2,
+                        child: Text(
+                          '20 гр.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontSize: 16,
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 2,
+                        child: Text(
+                          '10 гр.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontSize: 16,
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 2,
+                        child: Text(
+                          '50 гр.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontSize: 16,
+                          ),
+                        ),
+                      ),
+                    ],
+                  )
+                ],
+              ),
+            ],
+          ));
+    } else {
+      return Container();
+    }
+  }
+
+  _viewFood() {
+    if (MyApp.viewFood == 1 || MyApp.viewFood == null) {
+      return Container(
+          margin: EdgeInsets.all(10.0),
+          padding: EdgeInsets.all(20.0),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: MyApp.Color_block,
+          ),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  Container(
+                    margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
+                    child: Icon(
+                      Icons.fastfood,
+                      color: MyApp.Color_accent,
+                    ),
+                  ),
+                  Text(
+                    'Еда',
+                    style: TextStyle(
+                        fontSize: 21,
+                        color: MyApp.Color_text,
+                        fontWeight: FontWeight.bold),
+                  )
+                ],
+              ),
+              //начало описание таблицы
+              Container(
+                padding: const EdgeInsets.symmetric(vertical: 10.0),
+                decoration: BoxDecoration(
+                  border: Border(
+                      bottom:
+                          BorderSide(color: MyApp.Color_text60, width: 1.0)),
                 ),
-              ],
-            )),
-        /*Конец СОН*/
-      ],
-    );
+                child: Row(
+                  children: [
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        'Кол-во',
+                        textAlign: TextAlign.center,
+                        style:
+                            TextStyle(fontSize: 12, color: MyApp.Color_text60),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        'Белки',
+                        textAlign: TextAlign.center,
+                        style:
+                            TextStyle(fontSize: 12, color: MyApp.Color_text60),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        'Жиры',
+                        textAlign: TextAlign.center,
+                        style:
+                            TextStyle(fontSize: 12, color: MyApp.Color_text60),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        'Углеводы',
+                        textAlign: TextAlign.center,
+                        style:
+                            TextStyle(fontSize: 12, color: MyApp.Color_text60),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        'ККалл',
+                        textAlign: TextAlign.center,
+                        style:
+                            TextStyle(fontSize: 12, color: MyApp.Color_text60),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              //Конец описания таблицы
+              //Начало завтрака
+              Container(
+                  margin: const EdgeInsets.fromLTRB(0, 20, 0, 0),
+                  decoration: BoxDecoration(
+                    border: Border(
+                        bottom:
+                            BorderSide(color: MyApp.Color_text, width: 2.0)),
+                  ),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 4,
+                            child: FlatButton(
+                              padding: const EdgeInsets.all(0),
+                              child: Container(
+                                width: double.infinity,
+                                child: Text(
+                                  'Завтрак',
+                                  textAlign: TextAlign.left,
+                                  style: TextStyle(
+                                      fontSize: 16,
+                                      color: MyApp.Color_text,
+                                      fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                              onPressed: () {
+                                setState(() {
+                                  if (breakfast == "max") {
+                                    breakfast = "min";
+                                  } else {
+                                    breakfast = "max";
+                                  }
+                                });
+                              },
+                            ),
+                          ),
+                          Expanded(
+                            flex: 2,
+                            child: RaisedButton(
+                                color: MyApp.Color_accent,
+                                textColor: MyApp.Color_text_button,
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 15.0),
+                                child: Text(
+                                  'Добавить',
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(18.0)),
+                                onPressed: () {
+                                  Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => Search()));
+                                }),
+                          )
+                        ],
+                      ),
+                      Container(
+                        padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
+                        decoration: BoxDecoration(
+                          border: Border(
+                              top: BorderSide(
+                                  color: MyApp.Color_text, width: 1.0)),
+                        ),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '8 ед.',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '2.7',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '0.1',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '2.1',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '36',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  )),
+              food(breakfast),
+              food(breakfast),
+              food(breakfast),
+              food(breakfast),
+              food(breakfast),
+              food(breakfast),
+              food(breakfast),
+              food(breakfast),
+              //Конец завтрака
+              //Начало обеда
+              Container(
+                  margin: const EdgeInsets.fromLTRB(0, 20, 0, 0),
+                  decoration: BoxDecoration(
+                    border: Border(
+                        bottom:
+                            BorderSide(color: MyApp.Color_text, width: 2.0)),
+                  ),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 4,
+                            child: FlatButton(
+                              padding: const EdgeInsets.all(0),
+                              child: Container(
+                                width: double.infinity,
+                                child: Text(
+                                  'Обед',
+                                  textAlign: TextAlign.left,
+                                  style: TextStyle(
+                                      fontSize: 16,
+                                      color: MyApp.Color_text,
+                                      fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                              onPressed: () {
+                                setState(() {
+                                  if (lunch == "max") {
+                                    lunch = "min";
+                                  } else {
+                                    lunch = "max";
+                                  }
+                                });
+                              },
+                            ),
+                          ),
+                          Expanded(
+                            flex: 2,
+                            child: RaisedButton(
+                                color: MyApp.Color_accent,
+                                textColor: MyApp.Color_text_button,
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 15.0),
+                                child: Text(
+                                  'Добавить',
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(18.0)),
+                                onPressed: () {
+                                  Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => Search()));
+                                }),
+                          )
+                        ],
+                      ),
+                      Container(
+                        padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
+                        decoration: BoxDecoration(
+                          border: Border(
+                              top: BorderSide(
+                                  color: MyApp.Color_text, width: 1.0)),
+                        ),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '6 ед.',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '2.7',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '0.1',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '2.1',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '36',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  )),
+              //за день
+              food(lunch),
+              food(lunch),
+              food(lunch),
+              food(lunch),
+              food(lunch),
+              food(lunch),
+              //Конец обеда
+              //Начало ужина
+              Container(
+                  margin: const EdgeInsets.fromLTRB(0, 20, 0, 0),
+                  decoration: BoxDecoration(
+                    border: Border(
+                        bottom:
+                            BorderSide(color: MyApp.Color_text, width: 2.0)),
+                  ),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 4,
+                            child: FlatButton(
+                              padding: const EdgeInsets.all(0),
+                              child: Container(
+                                width: double.infinity,
+                                child: Text(
+                                  'Ужин',
+                                  textAlign: TextAlign.left,
+                                  style: TextStyle(
+                                      fontSize: 16,
+                                      color: MyApp.Color_text,
+                                      fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                              onPressed: () {
+                                setState(() {
+                                  if (supper == "max") {
+                                    supper = "min";
+                                  } else {
+                                    supper = "max";
+                                  }
+                                });
+                              },
+                            ),
+                          ),
+                          Expanded(
+                            flex: 2,
+                            child: RaisedButton(
+                                color: MyApp.Color_accent,
+                                textColor: MyApp.Color_text_button,
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 15.0),
+                                child: Text(
+                                  'Добавить',
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(18.0)),
+                                onPressed: () {
+                                  Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => Search()));
+                                }),
+                          )
+                        ],
+                      ),
+                      Container(
+                        padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
+                        decoration: BoxDecoration(
+                          border: Border(
+                              top: BorderSide(
+                                  color: MyApp.Color_text, width: 1.0)),
+                        ),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '4 ед.',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '2.7',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '0.1',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '2.1',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '36',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  )),
+              //за день
+              food(supper),
+              food(supper),
+              food(supper),
+              food(supper),
+              //Конец ужина
+            ],
+          ));
+    } else {
+      return Container();
+    }
+  }
+
+  _viewWater() {
+    if (MyApp.viewWater == 1 || MyApp.viewWater == null) {
+      return Container(
+          margin: EdgeInsets.all(10.0),
+          padding: EdgeInsets.all(20.0),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: MyApp.Color_block,
+          ),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  Container(
+                    margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
+                    child: Icon(
+                      Icons.free_breakfast,
+                      color: MyApp.Color_accent,
+                    ),
+                  ),
+                  Text(
+                    'Вода',
+                    style: TextStyle(
+                        fontSize: 21,
+                        color: MyApp.Color_text,
+                        fontWeight: FontWeight.bold),
+                  )
+                ],
+              ),
+              Container(
+                margin: const EdgeInsets.fromLTRB(0, 10, 0, 0),
+                child: Row(
+                  children: [
+                    Expanded(
+                      flex: 3,
+                      child: Text(
+                        '$water стак.',
+                        style: TextStyle(fontSize: 18, color: MyApp.Color_text),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 5),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(100),
+                          color: MyApp.Color_accent,
+                        ),
+                        child: FlatButton(
+                          child: Icon(
+                            Icons.remove,
+                            color: MyApp.Color_text_button,
+                          ),
+                          onPressed: () {
+                            setState(() {
+                              if (water <= 0) {
+                                _showErrorDialog('Внимание',
+                                    'Минимальное допустимое значение 0 стаканов за день.');
+                              } else {
+                                water--;
+                              }
+                            });
+                          },
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 5),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(100),
+                          color: MyApp.Color_accent,
+                        ),
+                        child: FlatButton(
+                          child: Icon(
+                            Icons.add,
+                            color: MyApp.Color_text_button,
+                          ),
+                          onPressed: () {
+                            setState(() {
+                              water++;
+                            });
+                          },
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ));
+    } else {
+      return Container();
+    }
+  }
+
+  _viewSleep() {
+    if (MyApp.viewSleep == 1 || MyApp.viewSleep == null) {
+      return Container(
+          margin: EdgeInsets.all(10.0),
+          padding: EdgeInsets.all(20.0),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: MyApp.Color_block,
+          ),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  Container(
+                    margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
+                    child: Icon(
+                      Icons.airline_seat_individual_suite,
+                      color: MyApp.Color_accent,
+                    ),
+                  ),
+                  Text(
+                    'Сон',
+                    style: TextStyle(
+                        fontSize: 21,
+                        color: MyApp.Color_text,
+                        fontWeight: FontWeight.bold),
+                  )
+                ],
+              ),
+              Container(
+                margin: const EdgeInsets.fromLTRB(0, 10, 0, 0),
+                child: Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        'Как спалось?',
+                        style: TextStyle(fontSize: 18, color: MyApp.Color_text),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Container(
+                        //margin: const EdgeInsets.symmetric(horizontal: 5),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(100),
+                          color: MyApp.Color_accent,
+                        ),
+                        child: FlatButton(
+                          child: Text(
+                            'Записать',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(color: MyApp.Color_text_button),
+                          ),
+                          onPressed: () {
+                            _showErrorDialog('ОЙ...',
+                                'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+                          },
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ));
+    } else {
+      return Container();
+    }
   }
 
   food(String size) {

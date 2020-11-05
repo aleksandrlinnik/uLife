@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
 import 'package:u_life/token.dart';
+import 'package:u_life/models/profile_edit_widget.dart';
 import 'package:u_life/pages/login.dart';
+import 'package:u_life/pages/premium.dart';
+import 'package:u_life/models/edit_diary_widget.dart';
 import 'package:u_life/pages/home.dart';
 
 import '../main.dart';
@@ -68,8 +71,8 @@ class _Profile_WidgetState extends State<Profile_Widget> {
               ],
             ),
             onPressed: () {
-              _showErrorDialog('ОЙ...',
-                  'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+              Navigator.push(context,
+                  MaterialPageRoute(builder: (context) => ProfileEdit()));
             },
           ),
         ),
@@ -97,8 +100,8 @@ class _Profile_WidgetState extends State<Profile_Widget> {
               ],
             ),
             onPressed: () {
-              _showErrorDialog('ОЙ...',
-                  'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+              Navigator.push(context,
+                  MaterialPageRoute(builder: (context) => PremiumPage()));
             },
           ),
         ),
@@ -108,26 +111,150 @@ class _Profile_WidgetState extends State<Profile_Widget> {
             borderRadius: BorderRadius.circular(10),
             color: MyApp.Color_block,
           ),
-          child: FlatButton(
-            child: Row(
-              children: [
-                Container(
-                    margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
-                    child: Icon(
-                      Icons.wb_sunny,
-                      color: MyApp.Color_accent,
+          child: Column(
+            children: [
+              FlatButton(
+                child: Row(
+                  children: [
+                    Container(
+                        margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
+                        child: Icon(
+                          Icons.science,
+                          color: MyApp.Color_accent,
+                        )),
+                    Container(
+                        child: Text(
+                      'Мои анализы',
+                      textAlign: TextAlign.left,
+                      style: TextStyle(color: MyApp.Color_text),
                     )),
-                Container(
-                    child: Text(
-                  'Цветовая схема',
-                  textAlign: TextAlign.left,
-                  style: TextStyle(color: MyApp.Color_text),
-                )),
-              ],
-            ),
-            onPressed: () {
-              _showTheme();
-            },
+                  ],
+                ),
+                onPressed: () {
+                  _showErrorDialog('ОЙ...',
+                      'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+                },
+              ),
+              FlatButton(
+                child: Row(
+                  children: [
+                    Container(
+                        margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
+                        child: Icon(
+                          Icons.bar_chart,
+                          color: MyApp.Color_accent,
+                        )),
+                    Container(
+                        child: Text(
+                      'Отчёты',
+                      textAlign: TextAlign.left,
+                      style: TextStyle(color: MyApp.Color_text),
+                    )),
+                  ],
+                ),
+                onPressed: () {
+                  _showErrorDialog('ОЙ...',
+                      'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+                },
+              ),
+              FlatButton(
+                child: Row(
+                  children: [
+                    Container(
+                        margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
+                        child: Icon(
+                          Icons.fitness_center,
+                          color: MyApp.Color_accent,
+                        )),
+                    Container(
+                        child: Text(
+                      'Вес',
+                      textAlign: TextAlign.left,
+                      style: TextStyle(color: MyApp.Color_text),
+                    )),
+                  ],
+                ),
+                onPressed: () {
+                  _showErrorDialog('ОЙ...',
+                      'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+                },
+              ),
+            ],
+          ),
+        ),
+        Container(
+          margin: EdgeInsets.all(10.0),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: MyApp.Color_block,
+          ),
+          child: Column(
+            children: [
+              FlatButton(
+                child: Row(
+                  children: [
+                    Container(
+                        margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
+                        child: Icon(
+                          Icons.wb_sunny,
+                          color: MyApp.Color_accent,
+                        )),
+                    Container(
+                        child: Text(
+                      'Цветовая схема',
+                      textAlign: TextAlign.left,
+                      style: TextStyle(color: MyApp.Color_text),
+                    )),
+                  ],
+                ),
+                onPressed: () {
+                  _showTheme();
+                },
+              ),
+              FlatButton(
+                child: Row(
+                  children: [
+                    Container(
+                        margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
+                        child: Icon(
+                          Icons.home,
+                          color: MyApp.Color_accent,
+                        )),
+                    Container(
+                        child: Text(
+                      'Управление элементами главного экрана',
+                      textAlign: TextAlign.left,
+                      style: TextStyle(color: MyApp.Color_text),
+                    )),
+                  ],
+                ),
+                onPressed: () {
+                  Navigator.push(context,
+                      MaterialPageRoute(builder: (context) => EditDiary()));
+                },
+              ),
+              FlatButton(
+                child: Row(
+                  children: [
+                    Container(
+                        margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
+                        child: Icon(
+                          Icons.list,
+                          color: MyApp.Color_accent,
+                        )),
+                    Container(
+                        child: Text(
+                      'Объём представления информации',
+                      textAlign: TextAlign.left,
+                      style: TextStyle(color: MyApp.Color_text),
+                    )),
+                  ],
+                ),
+                onPressed: () {
+                  _showSizeList();
+                },
+              ),
+            ],
           ),
         ),
 
@@ -141,7 +268,7 @@ class _Profile_WidgetState extends State<Profile_Widget> {
           child: null,
         ),*/
         Container(
-          margin: const EdgeInsets.all(10.0),
+          margin: const EdgeInsets.symmetric(horizontal: 10.0),
           child: RaisedButton(
               color: MyApp.Color_accent,
               textColor: MyApp.Color_text_button,
@@ -161,33 +288,16 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                     ModalRoute.withName("/Home"));
               }),
         ),
-        /*Container(
-          margin: EdgeInsets.all(10.0),
-          padding: EdgeInsets.all(20.0),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            color: MyApp.Color_block,
+        FlatButton(
+          child: Text(
+            'О приложении',
+            style: TextStyle(color: MyApp.Color_text60),
           ),
-          child: null,
-        ),
-        Container(
-          margin: EdgeInsets.all(10.0),
-          padding: EdgeInsets.all(20.0),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            color: MyApp.Color_block,
-          ),
-          child: null,
-        ),
-        Container(
-          margin: EdgeInsets.all(10.0),
-          padding: EdgeInsets.all(20.0),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            color: MyApp.Color_block,
-          ),
-          child: null,
-        ),*/
+          onPressed: () {
+            _showErrorDialog('uLife',
+                'uLife – это уникальное приложение, чтобы просто найти информацию о питательной ценности пищевых продуктов, которые Вы едите, а также легко отслеживать ваши блюда, медицинские показатели и вес.\n\nОсновными функциями приложения являются:\n• Пищевой дневник;\n• Общение со специалистами;\n• Слежение за весом;\n• Отчётность и цели.');
+          },
+        )
       ],
     );
   }
@@ -225,6 +335,52 @@ class _Profile_WidgetState extends State<Profile_Widget> {
     );
   }
 
+  Future<void> _showSizeList() async {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false, // user must tap button!
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: MyApp.Color_background,
+          title: Text(
+            'Объём представления информации',
+            style:
+                TextStyle(color: MyApp.Color_text, fontWeight: FontWeight.bold),
+          ),
+          content: SingleChildScrollView(
+            child: ListBody(
+              children: <Widget>[
+                Text(
+                    'Выберите по умолчанию удовлетворенный объём информации, который будет отображаться в разделах.',
+                    style: TextStyle(color: MyApp.Color_text)),
+              ],
+            ),
+          ),
+          actions: <Widget>[
+            FlatButton(
+              textColor: MyApp.Color_accent,
+              onPressed: () {
+                write_token('size_list', 'max');
+                MyApp.size_list = "max";
+                Navigator.of(context, rootNavigator: true).pop('dialog');
+              },
+              child: Text('Больше информации'),
+            ),
+            FlatButton(
+              textColor: MyApp.Color_accent,
+              onPressed: () {
+                write_token('size_list', 'min');
+                MyApp.size_list = "min";
+                Navigator.of(context, rootNavigator: true).pop('dialog');
+              },
+              child: Text('Меньше информации'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   Future<void> _showTheme() async {
     return showDialog<void>(
       context: context,
@@ -252,9 +408,9 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                   onChanged: (value) {
                     _character = value;
                     MyApp.theme = '0';
-                    write_token('theme', '0');
+                    delete_token('theme');
                     setState(() {
-                      MyApp.loading_theme('update');
+                      MyApp.loading_info('update');
                     });
                     Navigator.pushAndRemoveUntil(
                         context,
@@ -277,7 +433,7 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                     MyApp.theme = '1';
                     write_token('theme', '1');
                     setState(() {
-                      MyApp.loading_theme('update');
+                      MyApp.loading_info('update');
                     });
                     Navigator.pushAndRemoveUntil(
                         context,
@@ -300,7 +456,7 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                     MyApp.theme = '2';
                     write_token('theme', '2');
                     setState(() {
-                      MyApp.loading_theme('update');
+                      MyApp.loading_info('update');
                     });
                     Navigator.pushAndRemoveUntil(
                         context,

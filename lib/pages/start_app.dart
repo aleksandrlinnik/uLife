@@ -48,8 +48,9 @@ class _StartAppPageState extends State<StartAppPage> {
                   padding: const EdgeInsets.symmetric(vertical: 10.0),
                   decoration: BoxDecoration(
                     border: Border(
-                        top: BorderSide(color: Colors.white38, width: 1.0),
-                        bottom: BorderSide(color: Colors.white38, width: 1.0)),
+                        top: BorderSide(color: MyApp.Color_text60, width: 1.0),
+                        bottom:
+                            BorderSide(color: MyApp.Color_text60, width: 1.0)),
                   ),
                   child: Row(
                     children: [
@@ -76,7 +77,8 @@ class _StartAppPageState extends State<StartAppPage> {
                   padding: const EdgeInsets.symmetric(vertical: 10.0),
                   decoration: BoxDecoration(
                     border: Border(
-                        bottom: BorderSide(color: Colors.white38, width: 1.0)),
+                        bottom:
+                            BorderSide(color: MyApp.Color_text60, width: 1.0)),
                   ),
                   child: Row(
                     children: [
@@ -103,7 +105,8 @@ class _StartAppPageState extends State<StartAppPage> {
                   padding: const EdgeInsets.symmetric(vertical: 10.0),
                   decoration: BoxDecoration(
                     border: Border(
-                        bottom: BorderSide(color: Colors.white38, width: 1.0)),
+                        bottom:
+                            BorderSide(color: MyApp.Color_text60, width: 1.0)),
                   ),
                   child: Row(
                     children: [
@@ -130,7 +133,8 @@ class _StartAppPageState extends State<StartAppPage> {
                   padding: const EdgeInsets.symmetric(vertical: 10.0),
                   decoration: BoxDecoration(
                     border: Border(
-                        bottom: BorderSide(color: Colors.white38, width: 1.0)),
+                        bottom:
+                            BorderSide(color: MyApp.Color_text60, width: 1.0)),
                   ),
                   child: Row(
                     children: [

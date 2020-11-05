@@ -59,23 +59,18 @@ class _HomePageState extends State<HomePage> {
           currentIndex: _index,
           onTap: (value) {
             if (value == 0) {
-              print('Дневник');
               indexDock(0);
             }
             if (value == 1) {
-              print('Сервисы');
               indexDock(1);
             }
             if (value == 2) {
-              print('Чат');
               indexDock(2);
             }
             if (value == 3) {
-              print('Лента');
               indexDock(3);
             }
             if (value == 4) {
-              print('Профиль');
               indexDock(4);
             }
           },

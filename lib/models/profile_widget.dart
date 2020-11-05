@@ -281,7 +281,7 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                   borderRadius: BorderRadius.circular(18.0)),
               onPressed: () {
                 print('Exit');
-                delete_token('token');
+                delete_storage('token');
                 Navigator.pushAndRemoveUntil(
                     context,
                     MaterialPageRoute(builder: (context) => LoginPage()),
@@ -360,7 +360,7 @@ class _Profile_WidgetState extends State<Profile_Widget> {
             FlatButton(
               textColor: MyApp.Color_accent,
               onPressed: () {
-                write_token('size_list', 'max');
+                write_storage('size_list', 'max');
                 MyApp.size_list = "max";
                 Navigator.of(context, rootNavigator: true).pop('dialog');
               },
@@ -369,7 +369,7 @@ class _Profile_WidgetState extends State<Profile_Widget> {
             FlatButton(
               textColor: MyApp.Color_accent,
               onPressed: () {
-                write_token('size_list', 'min');
+                write_storage('size_list', 'min');
                 MyApp.size_list = "min";
                 Navigator.of(context, rootNavigator: true).pop('dialog');
               },
@@ -382,6 +382,9 @@ class _Profile_WidgetState extends State<Profile_Widget> {
   }
 
   Future<void> _showTheme() async {
+    if (_character == null || _character == '' || _character == 'null') {
+      _character = '0';
+    }
     return showDialog<void>(
       context: context,
       barrierDismissible: false, // user must tap button!
@@ -408,7 +411,7 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                   onChanged: (value) {
                     _character = value;
                     MyApp.theme = '0';
-                    delete_token('theme');
+                    delete_storage('theme');
                     setState(() {
                       MyApp.loading_info('update');
                     });
@@ -431,7 +434,7 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                   onChanged: (value) {
                     _character = value;
                     MyApp.theme = '1';
-                    write_token('theme', '1');
+                    write_storage('theme', '1');
                     setState(() {
                       MyApp.loading_info('update');
                     });
@@ -454,7 +457,7 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                   onChanged: (value) {
                     _character = value;
                     MyApp.theme = '2';
-                    write_token('theme', '2');
+                    write_storage('theme', '2');
                     setState(() {
                       MyApp.loading_info('update');
                     });

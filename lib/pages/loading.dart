@@ -34,7 +34,7 @@ class _LoadingPageState extends State<LoadingPage> {
   }
 
   login() async {
-    String s = await read_storage('token');
+    String token = await read_storage('token');
     MyApp.theme = await read_storage('theme');
     MyApp.size_list = await read_storage('size_list');
     MyApp.viewData = await read_storage('viewData');
@@ -42,16 +42,22 @@ class _LoadingPageState extends State<LoadingPage> {
     MyApp.viewFood = await read_storage('viewFood');
     MyApp.viewWater = await read_storage('viewWater');
     MyApp.viewSleep = await read_storage('viewSleep');
+    MyApp.viewWeight = await read_storage('viewWeight');
+
+    if (MyApp.size_list == null) {
+      MyApp.size_list = "max";
+    }
+
     print("Loading Info");
     MyApp.loading_info('update');
-    if (s == "" || s == null || s == 'null') {
-      print(s);
+    if (token == "" || token == null || token == 'null') {
+      print(token);
       Navigator.pushAndRemoveUntil(
           context,
           MaterialPageRoute(builder: (context) => StartAppPage()),
           ModalRoute.withName("/Home"));
     } else {
-      print(s);
+      print(token);
       Navigator.pushAndRemoveUntil(
           context,
           MaterialPageRoute(builder: (context) => HomePage()),

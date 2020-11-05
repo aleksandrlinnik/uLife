@@ -40,12 +40,7 @@ class _EditDiaryState extends State<EditDiary> {
     bool viewFood;
     bool viewWater;
     bool viewSleep;
-
-    /*print(MyApp.viewData +
-        MyApp.viewFoodAllInfo +
-        MyApp.viewFood +
-        MyApp.viewWater +
-        MyApp.viewSleep);*/
+    bool viewWeight;
 
     if (MyApp.viewData == 1 || MyApp.viewData == null) {
       viewData = true;
@@ -77,6 +72,12 @@ class _EditDiaryState extends State<EditDiary> {
       viewSleep = false;
     }
 
+    if (MyApp.viewWeight == 1 || MyApp.viewWeight == null) {
+      viewWeight = true;
+    } else {
+      viewWeight = false;
+    }
+
     return ListView(
       children: [
         Container(
@@ -104,12 +105,11 @@ class _EditDiaryState extends State<EditDiary> {
                   Checkbox(
                     value: viewData,
                     onChanged: (bool _viewData) {
-                      viewData = _viewData;
-                      if (viewData == true) {
-                        delete_token('viewData');
+                      if (_viewData == true) {
+                        delete_storage('viewData');
                         MyApp.viewData = 1;
                       } else {
-                        write_token('viewData', '0');
+                        write_storage('viewData', '0');
                         MyApp.viewData = 0;
                       }
                       setState(() {
@@ -130,12 +130,11 @@ class _EditDiaryState extends State<EditDiary> {
                   Checkbox(
                     value: viewFoodAllInfo,
                     onChanged: (bool _viewFoodAllInfo) {
-                      viewFoodAllInfo = _viewFoodAllInfo;
-                      if (viewData == true) {
-                        delete_token('viewFoodAllInfo');
+                      if (_viewFoodAllInfo == true) {
+                        delete_storage('viewFoodAllInfo');
                         MyApp.viewFoodAllInfo = 1;
                       } else {
-                        write_token('viewFoodAllInfo', '0');
+                        write_storage('viewFoodAllInfo', '0');
                         MyApp.viewFoodAllInfo = 0;
                       }
                       setState(() {
@@ -156,12 +155,11 @@ class _EditDiaryState extends State<EditDiary> {
                   Checkbox(
                     value: viewFood,
                     onChanged: (bool _viewFood) {
-                      viewFood = _viewFood;
-                      if (viewData == true) {
-                        delete_token('viewFood');
+                      if (_viewFood == true) {
+                        delete_storage('viewFood');
                         MyApp.viewFood = 1;
                       } else {
-                        write_token('viewFood', '0');
+                        write_storage('viewFood', '0');
                         MyApp.viewFood = 0;
                       }
                       setState(() {
@@ -182,12 +180,11 @@ class _EditDiaryState extends State<EditDiary> {
                   Checkbox(
                     value: viewWater,
                     onChanged: (bool _viewWater) {
-                      viewWater = _viewWater;
-                      if (viewWater == true) {
-                        delete_token('viewWater');
+                      if (_viewWater == true) {
+                        delete_storage('viewWater');
                         MyApp.viewWater = 1;
                       } else {
-                        write_token('viewWater', '0');
+                        write_storage('viewWater', '0');
                         MyApp.viewWater = 0;
                       }
                       setState(() {
@@ -208,12 +205,11 @@ class _EditDiaryState extends State<EditDiary> {
                   Checkbox(
                     value: viewSleep,
                     onChanged: (bool _viewSleep) {
-                      viewSleep = _viewSleep;
-                      if (viewSleep == true) {
-                        delete_token('viewSleep');
+                      if (_viewSleep == true) {
+                        delete_storage('viewSleep');
                         MyApp.viewSleep = 1;
                       } else {
-                        write_token('viewSleep', '0');
+                        write_storage('viewSleep', '0');
                         MyApp.viewSleep = 0;
                       }
                       setState(() {
@@ -225,6 +221,31 @@ class _EditDiaryState extends State<EditDiary> {
                   Expanded(
                       child: Text(
                     'Раздел "Сон"',
+                    style: TextStyle(color: MyApp.Color_text),
+                  )),
+                ],
+              ),
+              Row(
+                children: [
+                  Checkbox(
+                    value: viewWeight,
+                    onChanged: (bool _viewWeight) {
+                      if (_viewWeight == true) {
+                        delete_storage('viewWeight');
+                        MyApp.viewWeight = 1;
+                      } else {
+                        write_storage('viewWeight', '0');
+                        MyApp.viewWeight = 0;
+                      }
+                      setState(() {
+                        viewWeight = _viewWeight;
+                        print('Раздел "Вес": $viewWeight');
+                      });
+                    },
+                  ),
+                  Expanded(
+                      child: Text(
+                    'Раздел "Вес"',
                     style: TextStyle(color: MyApp.Color_text),
                   )),
                 ],

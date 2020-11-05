@@ -47,21 +47,12 @@ class _Diary_WidgetState extends State<Diary_Widget> {
   Widget build(BuildContext context) {
     return ListView(
       children: [
-        /*Начало даты*/
         _viewData(),
-        /*Конец даты*/
-        /*Начало графика*/
         _viewFoodAllInfo(),
-        /*Конец грфика*/
-        /*Начало ЕДА*/
         _viewFood(),
-        /*Конец ЕДА*/
-        /*Начало ВОДА*/
         _viewWater(),
-        /*Конец ВОДА*/
-        /*Начало СОН*/
         _viewSleep(),
-        /*Конец СОН*/
+        _viewWeight(),
       ],
     );
   }
@@ -75,11 +66,44 @@ class _Diary_WidgetState extends State<Diary_Widget> {
           borderRadius: BorderRadius.circular(10),
           color: MyApp.Color_block,
         ),
-        child: Text(
-          '$formattedDateD $formattedDateM $formattedDateY г.',
-          style:
-              TextStyle(color: MyApp.Color_text, fontWeight: FontWeight.bold),
-          textAlign: TextAlign.center,
+        child: Row(
+          children: [
+            Expanded(
+              flex: 1,
+              child: FlatButton(
+                  child: Icon(
+                    Icons.chevron_left,
+                    color: MyApp.Color_text,
+                  ),
+                  padding: const EdgeInsets.all(0),
+                  onPressed: () {
+                    _showErrorDialog('ОЙ...',
+                        'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+                  }),
+            ),
+            Expanded(
+              flex: 5,
+              child: Text(
+                '$formattedDateD $formattedDateM $formattedDateY г.',
+                style: TextStyle(
+                    color: MyApp.Color_text, fontWeight: FontWeight.bold),
+                textAlign: TextAlign.center,
+              ),
+            ),
+            Expanded(
+              flex: 1,
+              child: FlatButton(
+                  child: Icon(
+                    Icons.chevron_right,
+                    color: MyApp.Color_text,
+                  ),
+                  padding: const EdgeInsets.all(0),
+                  onPressed: () {
+                    _showErrorDialog('ОЙ...',
+                        'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+                  }),
+            ),
+          ],
         ),
       );
     } else {
@@ -901,6 +925,77 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                       flex: 2,
                       child: Text(
                         'Как спалось?',
+                        style: TextStyle(fontSize: 18, color: MyApp.Color_text),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Container(
+                        //margin: const EdgeInsets.symmetric(horizontal: 5),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(100),
+                          color: MyApp.Color_accent,
+                        ),
+                        child: FlatButton(
+                          child: Text(
+                            'Записать',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(color: MyApp.Color_text_button),
+                          ),
+                          onPressed: () {
+                            _showErrorDialog('ОЙ...',
+                                'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+                          },
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ));
+    } else {
+      return Container();
+    }
+  }
+
+  _viewWeight() {
+    if (MyApp.viewWeight == 1 || MyApp.viewWeight == null) {
+      return Container(
+          margin: EdgeInsets.all(10.0),
+          padding: EdgeInsets.all(20.0),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: MyApp.Color_block,
+          ),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  Container(
+                    margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
+                    child: Icon(
+                      Icons.fitness_center,
+                      color: MyApp.Color_accent,
+                    ),
+                  ),
+                  Text(
+                    'Вес',
+                    style: TextStyle(
+                        fontSize: 21,
+                        color: MyApp.Color_text,
+                        fontWeight: FontWeight.bold),
+                  )
+                ],
+              ),
+              Container(
+                margin: const EdgeInsets.fromLTRB(0, 10, 0, 0),
+                child: Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        '-- кг',
                         style: TextStyle(fontSize: 18, color: MyApp.Color_text),
                       ),
                     ),

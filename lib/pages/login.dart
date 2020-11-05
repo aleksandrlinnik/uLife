@@ -194,10 +194,10 @@ class _LoginPageState extends State<LoginPage> {
       print('Неверный логин или пароль');
       _showLoading(0);
       _showErrorDialog('Возникла ошибка', 'Вы ввели неверный логин или пароль');
-      write_token('token', "");
+      write_storage('token', "");
     } else {
       print('Функция кнопки _loginPressed возвращает: ' + token);
-      write_token('token', token);
+      write_storage('token', token);
       Navigator.pushAndRemoveUntil(
           context,
           MaterialPageRoute(builder: (context) => HomePage()),

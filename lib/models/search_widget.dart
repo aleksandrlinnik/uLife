@@ -106,7 +106,8 @@ class _SearchState extends State<SearchList> {
                     Navigator.push(
                         context,
                         MaterialPageRoute(
-                            builder: (context) => Product_Page()));
+                            builder: (context) =>
+                                Product_Page(product_list[index].uuid)));
                   },
                 ),
               );

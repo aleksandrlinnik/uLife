@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import '../main.dart';
 
 class Product_Page extends StatefulWidget {
+  final String id; //if you have multiple values add here
+  Product_Page(this.id, {Key key}) : super(key: key);
+
   @override
   _Product_PageState createState() => _Product_PageState();
 }
@@ -45,7 +48,7 @@ class _Product_PageState extends State<Product_Page> {
                     Expanded(
                       flex: 10,
                       child: Text(
-                        'Название продукта',
+                        widget.id,
                         style: TextStyle(color: MyApp.Color_text, fontSize: 18),
                       ),
                     ),

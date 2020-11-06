@@ -1,7 +1,6 @@
 import 'package:flutter/rendering.dart' show debugPaintSizeEnabled;
 import 'package:flutter/material.dart';
 import 'package:u_life/pages/loading.dart';
-import 'package:u_life/token.dart';
 
 void main() {
   debugPaintSizeEnabled = false;

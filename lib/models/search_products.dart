@@ -1,10 +1,12 @@
 import 'dart:convert';
 
-List<Product> productFromJson(String str) =>
+List<Product> productsFromJson(String str) =>
     List<Product>.from(json.decode(str).map((x) => Product.fromJson(x)));
 
-String productToJson(List<Product> data) =>
+String productsToJson(List<Product> data) =>
     json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
+
+Product productFromJson(String str) => Product.fromJson(json.decode(str));
 
 class Product {
   Product({

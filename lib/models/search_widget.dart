@@ -164,7 +164,7 @@ class _SearchState extends State<SearchList> {
           'Content-Type': 'application/json; charset=UTF-8',
         });
 
-    var f = productFromJson(g.body);
+    var f = productsFromJson(g.body);
     setState(() {
       _SearchState.product_list = f;
     });

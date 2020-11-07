@@ -1,14 +1,27 @@
+import 'dart:io';
+
 import 'package:flutter/rendering.dart' show debugPaintSizeEnabled;
 import 'package:flutter/material.dart';
 import 'package:u_life/pages/loading.dart';
 
+class MyHttpOverrides extends HttpOverrides {
+  @override
+  HttpClient createHttpClient(SecurityContext context) {
+    return super.createHttpClient(context)
+      ..badCertificateCallback =
+          (X509Certificate cert, String host, int port) => true;
+  }
+}
+
 void main() {
   debugPaintSizeEnabled = false;
-  return runApp(MyApp());
+  // return runApp(MyApp());
+  HttpOverrides.global = new MyHttpOverrides();
+  return runApp(new MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  static final URL = "http://194-67-109-92.cloudvps.regruhosting.ru:29013";
+  static final URL = "https://194-67-109-92.cloudvps.regruhosting.ru:29013";
 
   static String theme;
   static String size_list;

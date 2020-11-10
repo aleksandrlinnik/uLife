@@ -41,6 +41,7 @@ class SearchList extends StatefulWidget {
 }
 
 class _SearchState extends State<SearchList> {
+  static bool search_true = false;
   static List<Product> product_list = List<Product>();
 
   final TextEditingController _search = new TextEditingController();
@@ -86,31 +87,62 @@ class _SearchState extends State<SearchList> {
             itemCount: product_list?.length ?? 0,
             physics: NeverScrollableScrollPhysics(),
             itemBuilder: (BuildContext context, int index) {
-              return Container(
-                padding: const EdgeInsets.symmetric(vertical: 2.0),
-                decoration: BoxDecoration(
-                  border: Border(
-                      bottom:
-                          BorderSide(color: MyApp.Color_text60, width: 1.0)),
-                ),
-                child: FlatButton(
-                  child: Container(
-                    width: double.infinity,
-                    child: Text(
-                      '${product_list[index].title}',
-                      style: TextStyle(fontSize: 14, color: MyApp.Color_text),
-                      textAlign: TextAlign.left,
+              if (search_true == true) {
+                if (product_list[index].verified == search_true) {
+                  return Container(
+                    padding: const EdgeInsets.symmetric(vertical: 2.0),
+                    decoration: BoxDecoration(
+                      border: Border(
+                          bottom: BorderSide(
+                              color: MyApp.Color_text60, width: 1.0)),
                     ),
+                    child: FlatButton(
+                      child: Container(
+                        width: double.infinity,
+                        child: Text(
+                          '${product_list[index].title}',
+                          style:
+                              TextStyle(fontSize: 14, color: MyApp.Color_text),
+                          textAlign: TextAlign.left,
+                        ),
+                      ),
+                      onPressed: () {
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) =>
+                                    Product_Page(product_list[index].uuid)));
+                      },
+                    ),
+                  );
+                }
+              } else {
+                return Container(
+                  padding: const EdgeInsets.symmetric(vertical: 2.0),
+                  decoration: BoxDecoration(
+                    border: Border(
+                        bottom:
+                            BorderSide(color: MyApp.Color_text60, width: 1.0)),
                   ),
-                  onPressed: () {
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) =>
-                                Product_Page(product_list[index].uuid)));
-                  },
-                ),
-              );
+                  child: FlatButton(
+                    child: Container(
+                      width: double.infinity,
+                      child: Text(
+                        '${product_list[index].title}',
+                        style: TextStyle(fontSize: 14, color: MyApp.Color_text),
+                        textAlign: TextAlign.left,
+                      ),
+                    ),
+                    onPressed: () {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) =>
+                                  Product_Page(product_list[index].uuid)));
+                    },
+                  ),
+                );
+              }
             }),
       );
     }
@@ -128,14 +160,35 @@ class _SearchState extends State<SearchList> {
             borderRadius: BorderRadius.circular(10),
             color: MyApp.Color_block,
           ),
-          child: TextField(
-            controller: _search,
-            onChanged: getsearch_info,
-            decoration: InputDecoration(
-                labelText: 'Введите название продукта',
-                labelStyle: TextStyle(color: MyApp.Color_text),
-                fillColor: MyApp.Color_text),
-            style: TextStyle(color: MyApp.Color_text),
+          child: Column(
+            children: [
+              TextField(
+                controller: _search,
+                onChanged: getsearch_info,
+                decoration: InputDecoration(
+                    labelText: 'Введите название продукта',
+                    labelStyle: TextStyle(color: MyApp.Color_text),
+                    fillColor: MyApp.Color_text),
+                style: TextStyle(color: MyApp.Color_text),
+              ),
+              Row(
+                children: [
+                  Switch(
+                      value: search_true,
+                      onChanged: (bool _search_true) {
+                        setState(() {
+                          search_true = _search_true;
+                          //getsearch_info(search);
+                        });
+                      }),
+                  Expanded(
+                      child: Text(
+                    'Только проверенные продукты',
+                    style: TextStyle(color: MyApp.Color_text),
+                  )),
+                ],
+              ),
+            ],
           ),
         ),
         /*конец поля для ввода*/
@@ -157,11 +210,11 @@ class _SearchState extends State<SearchList> {
         MyApp.URL +
             '/products/search' +
             Uri(queryParameters: <String, String>{
-              'token': token,
               'q': value,
             }).toString(),
         headers: <String, String>{
           'Content-Type': 'application/json; charset=UTF-8',
+          'user_token': token
         });
 
     var f = productsFromJson(g.body);

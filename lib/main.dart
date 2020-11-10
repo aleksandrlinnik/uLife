@@ -39,6 +39,7 @@ class MyApp extends StatelessWidget {
   static var viewWater;
   static var viewSleep;
   static var viewWeight;
+  static var viewResults;
 
   static loading_info(String update) async {
     if (theme == 'null' || theme == null || theme == '0') {

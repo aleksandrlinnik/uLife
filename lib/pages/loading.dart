@@ -43,6 +43,7 @@ class _LoadingPageState extends State<LoadingPage> {
     MyApp.viewWater = await read_storage('viewWater');
     MyApp.viewSleep = await read_storage('viewSleep');
     MyApp.viewWeight = await read_storage('viewWeight');
+    MyApp.viewResults = await read_storage('viewResults');
 
     if (MyApp.size_list == null) {
       MyApp.size_list = "max";

@@ -211,49 +211,6 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                   _showTheme();
                 },
               ),
-              FlatButton(
-                child: Row(
-                  children: [
-                    Container(
-                        margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
-                        child: Icon(
-                          Icons.home,
-                          color: MyApp.Color_accent,
-                        )),
-                    Container(
-                        child: Text(
-                      'Управление элементами главного экрана',
-                      textAlign: TextAlign.left,
-                      style: TextStyle(color: MyApp.Color_text),
-                    )),
-                  ],
-                ),
-                onPressed: () {
-                  Navigator.push(context,
-                      MaterialPageRoute(builder: (context) => EditDiary()));
-                },
-              ),
-              FlatButton(
-                child: Row(
-                  children: [
-                    Container(
-                        margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
-                        child: Icon(
-                          Icons.list,
-                          color: MyApp.Color_accent,
-                        )),
-                    Container(
-                        child: Text(
-                      'Объём представления информации',
-                      textAlign: TextAlign.left,
-                      style: TextStyle(color: MyApp.Color_text),
-                    )),
-                  ],
-                ),
-                onPressed: () {
-                  _showSizeList();
-                },
-              ),
             ],
           ),
         ),

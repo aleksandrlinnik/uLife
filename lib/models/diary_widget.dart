@@ -1,8 +1,11 @@
+import 'dart:ffi';
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:u_life/models/search_widget.dart';
 
 import '../main.dart';
+import 'edit_diary_widget.dart';
 
 Map<String, String> months = {
   '01': 'января',
@@ -41,7 +44,10 @@ class _Diary_WidgetState extends State<Diary_Widget> {
   var breakfast = MyApp.size_list;
   var lunch = MyApp.size_list;
   var supper = MyApp.size_list;
-  var water = 0;
+  var snack1 = MyApp.size_list;
+  var snack2 = MyApp.size_list;
+  var additives = MyApp.size_list;
+  double water = 0;
 
   @override
   Widget build(BuildContext context) {
@@ -53,6 +59,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
         _viewWater(),
         _viewSleep(),
         _viewWeight(),
+        _viewResults(),
+        FlatButton(
+          child: Text('Управление элементами главного экрана'),
+          onPressed: () {
+            Navigator.push(
+                context, MaterialPageRoute(builder: (context) => EditDiary()));
+          },
+        ),
       ],
     );
   }
@@ -150,7 +164,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                       Expanded(
                         flex: 2,
                         child: Text(
-                          'БЕЛКИ',
+                          'ОСТАЛОСЬ\nБЕЛКОВ',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: MyApp.Color_text,
@@ -162,7 +176,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                       Expanded(
                         flex: 2,
                         child: Text(
-                          'ЖИРЫ',
+                          'ОСТАЛОСЬ\nЖИРОВ',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: MyApp.Color_text,
@@ -174,7 +188,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                       Expanded(
                         flex: 2,
                         child: Text(
-                          'УГЛЕВОДЫ',
+                          'ОСТАЛОСЬ\nУГЛЕВОДОВ',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: MyApp.Color_text,
@@ -377,13 +391,21 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                               padding: const EdgeInsets.all(0),
                               child: Container(
                                 width: double.infinity,
-                                child: Text(
-                                  'Завтрак',
-                                  textAlign: TextAlign.left,
-                                  style: TextStyle(
-                                      fontSize: 16,
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      Icons.expand_more,
                                       color: MyApp.Color_text,
-                                      fontWeight: FontWeight.bold),
+                                    ),
+                                    Text(
+                                      'Завтрак (с 8:00)',
+                                      textAlign: TextAlign.left,
+                                      style: TextStyle(
+                                          fontSize: 16,
+                                          color: MyApp.Color_text,
+                                          fontWeight: FontWeight.bold),
+                                    ),
+                                  ],
                                 ),
                               ),
                               onPressed: () {
@@ -502,6 +524,150 @@ class _Diary_WidgetState extends State<Diary_Widget> {
               food(breakfast),
               food(breakfast),
               //Конец завтрака
+              //Начало перекуса 1
+              Container(
+                  margin: const EdgeInsets.fromLTRB(0, 20, 0, 0),
+                  decoration: BoxDecoration(
+                    border: Border(
+                        bottom:
+                            BorderSide(color: MyApp.Color_text, width: 2.0)),
+                  ),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 4,
+                            child: FlatButton(
+                              padding: const EdgeInsets.all(0),
+                              child: Container(
+                                width: double.infinity,
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      Icons.expand_more,
+                                      color: MyApp.Color_text,
+                                    ),
+                                    Text(
+                                      'Первый перекус (с 10:30)',
+                                      textAlign: TextAlign.left,
+                                      style: TextStyle(
+                                          fontSize: 16,
+                                          color: MyApp.Color_text,
+                                          fontWeight: FontWeight.bold),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              onPressed: () {
+                                setState(() {
+                                  if (snack1 == "max") {
+                                    snack1 = "min";
+                                  } else {
+                                    snack1 = "max";
+                                  }
+                                });
+                              },
+                            ),
+                          ),
+                          Expanded(
+                            flex: 2,
+                            child: RaisedButton(
+                                color: MyApp.Color_accent,
+                                textColor: MyApp.Color_text_button,
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 15.0),
+                                child: Text(
+                                  'Добавить',
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(18.0)),
+                                onPressed: () {
+                                  Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => Search()));
+                                }),
+                          )
+                        ],
+                      ),
+                      Container(
+                        padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
+                        decoration: BoxDecoration(
+                          border: Border(
+                              top: BorderSide(
+                                  color: MyApp.Color_text, width: 1.0)),
+                        ),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '1 ед.',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '2.7',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '0.1',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '2.1',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '36',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  )),
+              food(snack1),
+              //Конец перекуса 1
               //Начало обеда
               Container(
                   margin: const EdgeInsets.fromLTRB(0, 20, 0, 0),
@@ -520,13 +686,21 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                               padding: const EdgeInsets.all(0),
                               child: Container(
                                 width: double.infinity,
-                                child: Text(
-                                  'Обед',
-                                  textAlign: TextAlign.left,
-                                  style: TextStyle(
-                                      fontSize: 16,
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      Icons.expand_more,
                                       color: MyApp.Color_text,
-                                      fontWeight: FontWeight.bold),
+                                    ),
+                                    Text(
+                                      'Обед (с 13:00)',
+                                      textAlign: TextAlign.left,
+                                      style: TextStyle(
+                                          fontSize: 16,
+                                          color: MyApp.Color_text,
+                                          fontWeight: FontWeight.bold),
+                                    ),
+                                  ],
                                 ),
                               ),
                               onPressed: () {
@@ -644,6 +818,150 @@ class _Diary_WidgetState extends State<Diary_Widget> {
               food(lunch),
               food(lunch),
               //Конец обеда
+              //Начало перекуса 2
+              Container(
+                  margin: const EdgeInsets.fromLTRB(0, 20, 0, 0),
+                  decoration: BoxDecoration(
+                    border: Border(
+                        bottom:
+                            BorderSide(color: MyApp.Color_text, width: 2.0)),
+                  ),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 4,
+                            child: FlatButton(
+                              padding: const EdgeInsets.all(0),
+                              child: Container(
+                                width: double.infinity,
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      Icons.expand_more,
+                                      color: MyApp.Color_text,
+                                    ),
+                                    Text(
+                                      'Второй перекус (с 15:30)',
+                                      textAlign: TextAlign.left,
+                                      style: TextStyle(
+                                          fontSize: 16,
+                                          color: MyApp.Color_text,
+                                          fontWeight: FontWeight.bold),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              onPressed: () {
+                                setState(() {
+                                  if (snack2 == "max") {
+                                    snack2 = "min";
+                                  } else {
+                                    snack2 = "max";
+                                  }
+                                });
+                              },
+                            ),
+                          ),
+                          Expanded(
+                            flex: 2,
+                            child: RaisedButton(
+                                color: MyApp.Color_accent,
+                                textColor: MyApp.Color_text_button,
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 15.0),
+                                child: Text(
+                                  'Добавить',
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(18.0)),
+                                onPressed: () {
+                                  Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => Search()));
+                                }),
+                          )
+                        ],
+                      ),
+                      Container(
+                        padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
+                        decoration: BoxDecoration(
+                          border: Border(
+                              top: BorderSide(
+                                  color: MyApp.Color_text, width: 1.0)),
+                        ),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '1 ед.',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '2.7',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '0.1',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '2.1',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '36',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  )),
+              food(snack2),
+              //Конец перекуса 2
               //Начало ужина
               Container(
                   margin: const EdgeInsets.fromLTRB(0, 20, 0, 0),
@@ -662,13 +980,21 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                               padding: const EdgeInsets.all(0),
                               child: Container(
                                 width: double.infinity,
-                                child: Text(
-                                  'Ужин',
-                                  textAlign: TextAlign.left,
-                                  style: TextStyle(
-                                      fontSize: 16,
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      Icons.expand_more,
                                       color: MyApp.Color_text,
-                                      fontWeight: FontWeight.bold),
+                                    ),
+                                    Text(
+                                      'Ужин (с 18:00)',
+                                      textAlign: TextAlign.left,
+                                      style: TextStyle(
+                                          fontSize: 16,
+                                          color: MyApp.Color_text,
+                                          fontWeight: FontWeight.bold),
+                                    ),
+                                  ],
                                 ),
                               ),
                               onPressed: () {
@@ -784,6 +1110,150 @@ class _Diary_WidgetState extends State<Diary_Widget> {
               food(supper),
               food(supper),
               //Конец ужина
+              //Начало перекуса 1
+              Container(
+                  margin: const EdgeInsets.fromLTRB(0, 20, 0, 0),
+                  decoration: BoxDecoration(
+                    border: Border(
+                        bottom:
+                            BorderSide(color: MyApp.Color_text, width: 2.0)),
+                  ),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 4,
+                            child: FlatButton(
+                              padding: const EdgeInsets.all(0),
+                              child: Container(
+                                width: double.infinity,
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      Icons.expand_more,
+                                      color: MyApp.Color_text,
+                                    ),
+                                    Text(
+                                      'Пищевые добавки',
+                                      textAlign: TextAlign.left,
+                                      style: TextStyle(
+                                          fontSize: 16,
+                                          color: MyApp.Color_text,
+                                          fontWeight: FontWeight.bold),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              onPressed: () {
+                                setState(() {
+                                  if (additives == "max") {
+                                    additives = "min";
+                                  } else {
+                                    additives = "max";
+                                  }
+                                });
+                              },
+                            ),
+                          ),
+                          Expanded(
+                            flex: 2,
+                            child: RaisedButton(
+                                color: MyApp.Color_accent,
+                                textColor: MyApp.Color_text_button,
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 15.0),
+                                child: Text(
+                                  'Добавить',
+                                  style: TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(18.0)),
+                                onPressed: () {
+                                  Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => Search()));
+                                }),
+                          )
+                        ],
+                      ),
+                      Container(
+                        padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
+                        decoration: BoxDecoration(
+                          border: Border(
+                              top: BorderSide(
+                                  color: MyApp.Color_text, width: 1.0)),
+                        ),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '1 ед.',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            /*Expanded(
+                              flex: 1,
+                              child: Text(
+                                '2.7',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '0.1',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '2.1',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 1,
+                              child: Text(
+                                '36',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),*/
+                          ],
+                        ),
+                      ),
+                    ],
+                  )),
+              food(additives),
+              //Конец перекуса 1
             ],
           ));
     } else {
@@ -827,7 +1297,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                     Expanded(
                       flex: 3,
                       child: Text(
-                        '$water стак.',
+                        '$water л.',
                         style: TextStyle(fontSize: 18, color: MyApp.Color_text),
                       ),
                     ),
@@ -848,9 +1318,9 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             setState(() {
                               if (water <= 0) {
                                 _showErrorDialog('Внимание',
-                                    'Минимальное допустимое значение 0 стаканов за день.');
+                                    'Минимальное допустимое значение 0 литров за день.');
                               } else {
-                                water--;
+                                water -= 0.250;
                               }
                             });
                           },
@@ -872,7 +1342,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           ),
                           onPressed: () {
                             setState(() {
-                              water++;
+                              water += 0.250;
                             });
                           },
                         ),
@@ -1030,6 +1500,42 @@ class _Diary_WidgetState extends State<Diary_Widget> {
     }
   }
 
+  _viewResults() {
+    if (MyApp.viewResults == 1 || MyApp.viewResults == null) {
+      return Container(
+          margin: EdgeInsets.all(10.0),
+          padding: EdgeInsets.all(20.0),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: MyApp.Color_block,
+          ),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  Container(
+                    margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
+                    child: Icon(
+                      Icons.donut_small,
+                      color: MyApp.Color_accent,
+                    ),
+                  ),
+                  Text(
+                    'Итоги дня',
+                    style: TextStyle(
+                        fontSize: 21,
+                        color: MyApp.Color_text,
+                        fontWeight: FontWeight.bold),
+                  )
+                ],
+              ),
+            ],
+          ));
+    } else {
+      return Container();
+    }
+  }
+
   food(String size) {
     if (size == "max" || size == null) {
       return Container(
@@ -1104,36 +1610,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
         ),
       );
     } else {
-      return Container(
-        //padding: const EdgeInsets.fromLTRB(0, 0, 0, 10),
-        decoration: BoxDecoration(
-          border:
-              Border(bottom: BorderSide(color: MyApp.Color_text, width: 1.0)),
-        ),
-        child: Container(
-            width: double.infinity,
-            padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
-            child: Row(
-              children: [
-                Expanded(
-                  flex: 3,
-                  child: Text(
-                    'Гречка',
-                    style: TextStyle(color: MyApp.Color_text),
-                    textAlign: TextAlign.left,
-                  ),
-                ),
-                Expanded(
-                  flex: 1,
-                  child: Text(
-                    '56 Ккал',
-                    style: TextStyle(color: MyApp.Color_text),
-                    textAlign: TextAlign.right,
-                  ),
-                ),
-              ],
-            )),
-      );
+      return Container();
     }
   }
 

@@ -26,7 +26,7 @@ class _HomePageState extends State<HomePage> {
     if (index == 0) return Diary_Widget();
     if (index == 1) return No_Page();
     if (index == 2) return ChatList_Page();
-    if (index == 3) return No_Page(); //News_Widget()
+    if (index == 3) return News_Widget();
     if (index == 4) return Profile_Widget();
   }
 

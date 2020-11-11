@@ -101,7 +101,7 @@ class _EditDiaryState extends State<EditDiary> {
           Container(
               margin: const EdgeInsets.fromLTRB(0, 0, 0, 15),
               child: Text(
-                'Добавьте или уберите пункты меню, которые необходимы именно Вам.',
+                'Настройка дневника',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: MyApp.Color_text,
@@ -307,7 +307,7 @@ class _EditDiaryState extends State<EditDiary> {
           Container(
               margin: const EdgeInsets.fromLTRB(0, 0, 0, 15),
               child: Text(
-                'Добавьте или уберите пункты меню, которые необходимы именно Вам.',
+                'Дополнительно',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   color: MyApp.Color_text,

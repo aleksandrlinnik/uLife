@@ -9,26 +9,52 @@ import '../main.dart';
 class Search extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        iconTheme: IconThemeData(
-          color: MyApp.Color_text,
+    return DefaultTabController(
+      length: 3,
+      initialIndex: 1,
+      child: Scaffold(
+        appBar: AppBar(
+          iconTheme: IconThemeData(
+            color: MyApp.Color_text,
+          ),
+          backgroundColor: MyApp.Color_background,
+          title: Text(
+            'Добавить продукт',
+            style: TextStyle(color: MyApp.Color_text),
+          ),
+          actions: [
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+            ),
+          ],
+          //bottomOpacity: 0.0,
+          elevation: 0.0,
+          bottom: TabBar(
+            tabs: [
+              Tab(
+                child: Text(
+                  'Избранное',
+                  style: TextStyle(color: MyApp.Color_text),
+                ),
+              ),
+              Tab(
+                  child: Text(
+                'Поиск',
+                style: TextStyle(color: MyApp.Color_text),
+              )),
+              Tab(
+                  child: Text(
+                'История',
+                style: TextStyle(color: MyApp.Color_text),
+              )),
+            ],
+          ),
+        ),
+        body: TabBarView(
+          children: [Favourites(), SearchList(), History()],
         ),
         backgroundColor: MyApp.Color_background,
-        title: Text(
-          'Добавить продукт',
-          style: TextStyle(color: MyApp.Color_text),
-        ),
-        actions: [
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
-          ),
-        ],
-        bottomOpacity: 0.0,
-        elevation: 0.0,
       ),
-      body: SearchList(),
-      backgroundColor: MyApp.Color_background,
     );
   }
 }
@@ -222,4 +248,62 @@ class _SearchState extends State<SearchList> {
       _SearchState.product_list = f;
     });
   }
+}
+
+Widget Favourites() {
+  return Container(
+    child: Column(
+      children: [
+        Container(
+          margin: const EdgeInsets.symmetric(vertical: 30.0),
+          padding: const EdgeInsets.symmetric(horizontal: 20.0),
+          child: Icon(
+            Icons.star_border,
+            color: MyApp.Color_accent,
+            size: 120,
+          ),
+        ),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 20.0),
+          child: Text(
+            'Тут будут собраны все продукты, которые Вы отметили как Избранные.',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: MyApp.Color_text,
+              fontSize: 21,
+            ),
+          ),
+        )
+      ],
+    ),
+  );
+}
+
+Widget History() {
+  return Container(
+    child: Column(
+      children: [
+        Container(
+          margin: const EdgeInsets.symmetric(vertical: 30.0),
+          padding: const EdgeInsets.symmetric(horizontal: 20.0),
+          child: Icon(
+            Icons.history,
+            color: MyApp.Color_accent,
+            size: 120,
+          ),
+        ),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 20.0),
+          child: Text(
+            'Тут будут собраны продукты, которые Вы недавно искали.',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: MyApp.Color_text,
+              fontSize: 21,
+            ),
+          ),
+        )
+      ],
+    ),
+  );
 }

@@ -77,7 +77,7 @@ class Content {
   });
 
   int cholesterol;
-  int mono;
+  double mono;
   int poly;
   int calories;
   double fats;

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:dash_chat/dash_chat.dart';
 
 import '../main.dart';
 

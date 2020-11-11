@@ -61,7 +61,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
         _viewWeight(),
         _viewResults(),
         FlatButton(
-          child: Text('Управление элементами главного экрана'),
+          child: Text('Управление элементами главного экрана',
+              style: TextStyle(color: MyApp.Color_text60)),
           onPressed: () {
             Navigator.push(
                 context, MaterialPageRoute(builder: (context) => EditDiary()));
@@ -1526,9 +1527,518 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                         fontSize: 21,
                         color: MyApp.Color_text,
                         fontWeight: FontWeight.bold),
-                  )
+                  ),
                 ],
               ),
+              Container(
+                  margin: const EdgeInsets.fromLTRB(0, 10, 0, 0),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Калории',
+                              style: TextStyle(
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- ККал',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Container(
+                        height: 10,
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Белки',
+                              style: TextStyle(
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Container(
+                        height: 10,
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Углеводы',
+                              style: TextStyle(
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Пищевые волокна',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Сахара',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Container(
+                        height: 10,
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Жиры',
+                              style: TextStyle(
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Насыщенные жиры',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Мононенасыщенные жиры',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Полиненасыщенные жиры',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Container(
+                        height: 10,
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Другое',
+                              style: TextStyle(
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(flex: 1, child: Container()),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Холестерин',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Натрий',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Соль',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Вода',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Алкоголь',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Container(
+                        height: 10,
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Витамины',
+                              style: TextStyle(
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(flex: 1, child: Container()),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Витамин В7',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Витамин С',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Витамин D',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Витамин Е',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Витамин К',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Container(
+                        height: 10,
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Минеральные вещества',
+                              style: TextStyle(
+                                  color: MyApp.Color_text,
+                                  fontWeight: FontWeight.bold),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(flex: 1, child: Container()),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Железо',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Калий',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Кальций',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Магний',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Цинк',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                    ],
+                  )),
             ],
           ));
     } else {

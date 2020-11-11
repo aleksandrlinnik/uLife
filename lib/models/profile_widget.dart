@@ -141,6 +141,28 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                     Container(
                         margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
                         child: Icon(
+                          Icons.tune,
+                          color: MyApp.Color_accent,
+                        )),
+                    Container(
+                        child: Text(
+                      'Замеры',
+                      textAlign: TextAlign.left,
+                      style: TextStyle(color: MyApp.Color_text),
+                    )),
+                  ],
+                ),
+                onPressed: () {
+                  _showErrorDialog('ОЙ...',
+                      'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+                },
+              ),
+              FlatButton(
+                child: Row(
+                  children: [
+                    Container(
+                        margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
+                        child: Icon(
                           Icons.bar_chart, //bar_chart
                           color: MyApp.Color_accent,
                         )),
@@ -285,52 +307,6 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                 Navigator.of(context, rootNavigator: true).pop('dialog');
               },
               child: Text('Закрыть'),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
-  Future<void> _showSizeList() async {
-    return showDialog<void>(
-      context: context,
-      barrierDismissible: false, // user must tap button!
-      builder: (BuildContext context) {
-        return AlertDialog(
-          backgroundColor: MyApp.Color_background,
-          title: Text(
-            'Объём представления информации',
-            style:
-                TextStyle(color: MyApp.Color_text, fontWeight: FontWeight.bold),
-          ),
-          content: SingleChildScrollView(
-            child: ListBody(
-              children: <Widget>[
-                Text(
-                    'Выберите по умолчанию удовлетворенный объём информации, который будет отображаться в разделах.',
-                    style: TextStyle(color: MyApp.Color_text)),
-              ],
-            ),
-          ),
-          actions: <Widget>[
-            FlatButton(
-              textColor: MyApp.Color_accent,
-              onPressed: () {
-                write_storage('size_list', 'max');
-                MyApp.size_list = "max";
-                Navigator.of(context, rootNavigator: true).pop('dialog');
-              },
-              child: Text('Больше информации'),
-            ),
-            FlatButton(
-              textColor: MyApp.Color_accent,
-              onPressed: () {
-                write_storage('size_list', 'min');
-                MyApp.size_list = "min";
-                Navigator.of(context, rootNavigator: true).pop('dialog');
-              },
-              child: Text('Меньше информации'),
             ),
           ],
         );

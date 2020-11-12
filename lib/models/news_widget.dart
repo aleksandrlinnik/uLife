@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../main.dart';
+import 'news_post_widget.dart';
 
 class News_Widget extends StatefulWidget {
   @override
@@ -122,8 +123,8 @@ class _News_WidgetState extends State<News_Widget> {
                     ],
                   ),
                   onPressed: () {
-                    _showErrorDialog('ОЙ...',
-                        'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+                    Navigator.push(context,
+                        MaterialPageRoute(builder: (context) => NewsPost()));
                   }),
             ],
           )

@@ -141,7 +141,7 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                     Container(
                         margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
                         child: Icon(
-                          Icons.tune,
+                          Icons.timeline,
                           color: MyApp.Color_accent,
                         )),
                     Container(

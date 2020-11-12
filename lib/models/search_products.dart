@@ -76,24 +76,24 @@ class Content {
     this.cellulose,
   });
 
-  int cholesterol;
+  double cholesterol;
   double mono;
-  int poly;
-  int calories;
+  double poly;
+  double calories;
   double fats;
   double carbohydrates;
   double proteins;
-  int cellulose;
+  double cellulose;
 
   factory Content.fromJson(Map<String, dynamic> json) => Content(
-        cholesterol: json["cholesterol"],
-        mono: json["mono"],
-        poly: json["poly"],
-        calories: json["calories"],
+        cholesterol: json["cholesterol"].toDouble(),
+        mono: json["mono"].toDouble(),
+        poly: json["poly"].toDouble(),
+        calories: json["calories"].toDouble(),
         fats: json["fats"].toDouble(),
         carbohydrates: json["carbohydrates"].toDouble(),
         proteins: json["proteins"].toDouble(),
-        cellulose: json["cellulose"],
+        cellulose: json["cellulose"].toDouble(),
       );
 
   Map<String, dynamic> toJson() => {

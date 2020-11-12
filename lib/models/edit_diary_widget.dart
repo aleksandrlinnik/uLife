@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:u_life/pages/home.dart';
 import 'package:u_life/token.dart';
 
 import '../main.dart';
@@ -30,6 +31,17 @@ class _EditDiaryState extends State<EditDiary> {
           'Управление элементами главного экрана',
           style: TextStyle(color: MyApp.Color_text),
         ),
+        leading: FlatButton(
+            child: Icon(
+              Icons.arrow_back,
+              color: MyApp.Color_text,
+            ),
+            onPressed: () {
+              Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(builder: (context) => HomePage()),
+                  ModalRoute.withName("/Home"));
+            }),
         actions: [
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),

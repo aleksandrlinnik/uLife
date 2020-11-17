@@ -63,8 +63,15 @@ class _MessagesState extends State<Messages> {
 
   List<ChatMessage> messages = List<ChatMessage>();
   var m = List<ChatMessage>();
-
   var i = 0;
+
+  _MessagesState() {
+    messages.add(new ChatMessage(id: "sdfgdf", text: "", user: user));
+    messages.add(new ChatMessage(id: "sdfg", text: "", user: user));
+    messages.add(new ChatMessage(id: "sdfgs", text: "", user: user));
+    messages.add(new ChatMessage(id: "fgs", text: "", user: user));
+    messages.add(new ChatMessage(id: "sfg", text: "", user: user));
+  }
 
   @override
   void initState() {
@@ -98,7 +105,7 @@ class _MessagesState extends State<Messages> {
       onSend: null,
       sendOnEnter: true,
       textInputAction: TextInputAction.send,
-      user: null,
+      user: user,
       inputDecoration:
           InputDecoration.collapsed(hintText: "Add message here..."),
       dateFormat: DateFormat('yyyy-MMM-dd'),
@@ -154,46 +161,7 @@ class _MessagesState extends State<Messages> {
       shouldShowLoadEarlier: false,
       showTraillingBeforeSend: true,
       trailing: <Widget>[
-        IconButton(
-            icon: Icon(Icons.photo),
-            onPressed: () {
-//                    File result = await ImagePicker.pickImage(
-//                      source: ImageSource.gallery,
-//                      imageQuality: 80,
-//                      maxHeight: 400,
-//                      maxWidth: 400,
-//                    );
-//
-//                    if (result != null) {
-//                      final StorageReference storageRef =
-//                      FirebaseStorage.instance.ref().child("chat_images");
-//
-//                      StorageUploadTask uploadTask = storageRef.putFile(
-//                        result,
-//                        StorageMetadata(
-//                          contentType: 'image/jpg',
-//                        ),
-//                      );
-//                      StorageTaskSnapshot download =
-//                      await uploadTask.onComplete;
-//
-//                      String url = await download.ref.getDownloadURL();
-//
-//                      ChatMessage message =
-//                      ChatMessage(text: "", user: user, image: url);
-//
-//                      var documentReference = Firestore.instance
-//                          .collection('messages')
-//                          .document(DateTime.now()
-//                          .millisecondsSinceEpoch
-//                          .toString());
-//
-//                      Firestore.instance.runTransaction((transaction) async {
-//                        await transaction.set(
-//                          documentReference,
-//                          message.toJson(),
-//                        );
-            })
+        IconButton(icon: Icon(Icons.photo), onPressed: () async {})
       ],
     );
   }

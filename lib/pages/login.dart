@@ -200,7 +200,7 @@ class _LoginPageState extends State<LoginPage> {
       write_storage('token', token);
       Navigator.pushAndRemoveUntil(
           context,
-          MaterialPageRoute(builder: (context) => HomePage()),
+          MaterialPageRoute(builder: (context) => HomePage(0)),
           ModalRoute.withName("/Home"));
     }
   }

@@ -39,7 +39,7 @@ class _EditDiaryState extends State<EditDiary> {
             onPressed: () {
               Navigator.pushAndRemoveUntil(
                   context,
-                  MaterialPageRoute(builder: (context) => HomePage()),
+                  MaterialPageRoute(builder: (context) => HomePage(0)),
                   ModalRoute.withName("/Home"));
             }),
         actions: [

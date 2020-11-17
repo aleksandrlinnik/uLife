@@ -13,19 +13,29 @@ class _LoadingPageState extends State<LoadingPage> {
   @override
   Widget build(BuildContext context) {
     login();
-
+    var Color_background;
+    var Color_text;
+    var sys_theme = WidgetsBinding.instance.window.platformBrightness;
+    if (sys_theme.toString() == 'Brightness.light') {
+      Color_background = Color.fromRGBO(230, 230, 230, 1);
+      Color_text = Colors.green;
+    } else {
+      if (sys_theme.toString() == 'Brightness.dark') {
+        Color_background = Colors.black;
+        Color_text = Colors.white;
+      } else {
+        //не получилось определить
+        Color_background = Color.fromRGBO(230, 230, 230, 1);
+        Color_text = Colors.green;
+      }
+    }
     return Container(
-      color: Colors.black,
+      color: Color_background,
       child: Center(
-        /*child: Image.asset(
-          'assets/images/logo-white.png',
-          fit: BoxFit.cover,
-          height: 100,
-        ),*/
         child: Text(
           'uLife',
           style: TextStyle(
-              color: Colors.white,
+              color: Color_text,
               decoration: TextDecoration.none,
               fontFamily: 'Open Sans'),
         ),
@@ -61,7 +71,7 @@ class _LoadingPageState extends State<LoadingPage> {
       print(token);
       Navigator.pushAndRemoveUntil(
           context,
-          MaterialPageRoute(builder: (context) => HomePage()),
+          MaterialPageRoute(builder: (context) => HomePage(0)),
           ModalRoute.withName("/Home"));
     }
   }

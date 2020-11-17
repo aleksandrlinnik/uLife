@@ -350,7 +350,7 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                     });
                     Navigator.pushAndRemoveUntil(
                         context,
-                        MaterialPageRoute(builder: (context) => HomePage()),
+                        MaterialPageRoute(builder: (context) => HomePage(4)),
                         ModalRoute.withName("/Home"));
                   },
                 ),
@@ -373,7 +373,7 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                     });
                     Navigator.pushAndRemoveUntil(
                         context,
-                        MaterialPageRoute(builder: (context) => HomePage()),
+                        MaterialPageRoute(builder: (context) => HomePage(4)),
                         ModalRoute.withName("/Home"));
                   },
                 ),
@@ -396,7 +396,7 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                     });
                     Navigator.pushAndRemoveUntil(
                         context,
-                        MaterialPageRoute(builder: (context) => HomePage()),
+                        MaterialPageRoute(builder: (context) => HomePage(4)),
                         ModalRoute.withName("/Home"));
                   },
                 ),

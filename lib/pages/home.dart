@@ -9,13 +9,30 @@ import 'package:u_life/models/noPage_widget.dart';
 import '../main.dart';
 
 class HomePage extends StatefulWidget {
+  int indexP;
+  HomePage(int index) {
+    if (index != null) {
+      indexP = index;
+    } else {
+      indexP = 0;
+    }
+  }
   @override
-  _HomePageState createState() => _HomePageState();
+  _HomePageState createState() => _HomePageState(indexP);
 }
 
 class _HomePageState extends State<HomePage> {
-  @override
   var _index = 0;
+
+  _HomePageState(int index) {
+    if (index != null) {
+      _index = index;
+    } else {
+      _index = 0;
+    }
+  }
+
+  @override
   void indexDock(index) {
     setState(() {
       _index = index;

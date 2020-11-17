@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:u_life/models/chatMess_widget.dart';
 import 'package:http/http.dart' as http;
+import 'package:u_life/pages/home.dart';
 import '../main.dart';
 import '../token.dart';
 import 'chat.dart';
@@ -290,6 +291,10 @@ class _ChatList_PageState extends State<ChatList_Page> {
                   });
                   Navigator.of(context, rootNavigator: true).pop('dialog');
                   _showErrorDialog('Отлично', 'Ваш чат успешно создан.');
+                  Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute(builder: (context) => HomePage(2)),
+                      ModalRoute.withName("/Home"));
                 } else {
                   print('Error');
                   _showErrorDialog('Возникла ошибка',

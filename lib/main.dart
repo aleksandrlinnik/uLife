@@ -97,6 +97,8 @@ class MyApp extends StatelessWidget {
           primarySwatch: Colors.green,
           visualDensity: VisualDensity.adaptivePlatformDensity,
           fontFamily: 'Open Sans',
+          accentColor: Colors.green,
+          primaryColor: Colors.green,
           //brightness: Brightness.dark,
           unselectedWidgetColor: Colors.green),
       home: LoadingPage(),

@@ -49,28 +49,86 @@ class _MessagesState extends State<Messages> {
   final GlobalKey<DashChatState> _chatViewKey = GlobalKey<DashChatState>();
 
   final ChatUser user = ChatUser(
-    name: "Fayeed",
-    firstName: "Fayeed",
-    lastName: "Pawaskar",
-    uid: "12345678",
-    avatar: "https://www.wrappixel.com/ampleadmin/assets/images/users/4.jpg",
-  );
+      name: "Fayeed",
+      firstName: "Fayeed",
+      lastName: "Pawaskar",
+      uid: "12345678",
+      avatar: "https://www.wrappixel.com/ampleadmin/assets/images/users/4.jpg",
+      containerColor: MyApp.Color_accent,
+      color: MyApp.Color_text_button);
 
   final ChatUser otherUser = ChatUser(
-    name: "Mrfatty",
-    uid: "25649654",
-  );
+      name: "Mrfatty",
+      uid: "25649654",
+      // avatar: "https://www.wrappixel.com/ampleadmin/assets/images/users/4.jpg",
+      containerColor: MyApp.Color_block,
+      color: MyApp.Color_text);
 
   List<ChatMessage> messages = List<ChatMessage>();
   var m = List<ChatMessage>();
   var i = 0;
 
   _MessagesState() {
-    messages.add(new ChatMessage(id: "sdfgdf", text: "", user: user));
-    messages.add(new ChatMessage(id: "sdfg", text: "", user: user));
-    messages.add(new ChatMessage(id: "sdfgs", text: "", user: user));
-    messages.add(new ChatMessage(id: "fgs", text: "", user: user));
-    messages.add(new ChatMessage(id: "sfg", text: "", user: user));
+    messages.add(new ChatMessage(
+        id: "sdfgdf",
+        text: "лоываоа фовыоа lasjfl лофываофывоа jaslkdjf",
+        user: user));
+    messages.add(new ChatMessage(
+        id: "sdfg",
+        text:
+            "dsf s.d,jmf sdjfsld jfjsdlfjskdjflksjdf lkjldkfj дылво адло ываlk jsldk jflksjdflkjsl dkjf",
+        user: user));
+    messages
+        .add(new ChatMessage(id: "sdfgs", text: "ыва ыва ы", user: otherUser));
+    messages.add(new ChatMessage(
+        id: "fgs", text: "выа ываыв fsdf sdf sdf", user: otherUser));
+    messages
+        .add(new ChatMessage(id: "sfg", text: "ыва ыва ывавы а", user: user));
+    messages.add(new ChatMessage(
+        id: "sdfgdf",
+        text: "лоываоа фовыоа lasjfl лофываофывоа jaslkdjf",
+        user: user));
+    messages.add(new ChatMessage(
+        id: "sdfg",
+        text:
+            "dsf s.d,jmf sdjfsld jfjsdlfjskdjflksjdf lkjldkfj дылво адло ываlk jsldk jflksjdflkjsl dkjf",
+        user: user));
+    messages
+        .add(new ChatMessage(id: "sdfgs", text: "ыва ыва ы", user: otherUser));
+    messages.add(new ChatMessage(
+        id: "fgs", text: "выа ываыв fsdf sdf sdf", user: otherUser));
+    messages
+        .add(new ChatMessage(id: "sfg", text: "ыва ыва ывавы а", user: user));
+    messages.add(new ChatMessage(
+        id: "sdfgdf",
+        text: "лоываоа фовыоа lasjfl лофываофывоа jaslkdjf",
+        user: user));
+    messages.add(new ChatMessage(
+        id: "sdfg",
+        text:
+            "dsf s.d,jmf sdjfsld jfjsdlfjskdjflksjdf lkjldkfj дылво адло ываlk jsldk jflksjdflkjsl dkjf",
+        user: user));
+    messages
+        .add(new ChatMessage(id: "sdfgs", text: "ыва ыва ы", user: otherUser));
+    messages.add(new ChatMessage(
+        id: "fgs", text: "выа ываыв fsdf sdf sdf", user: otherUser));
+    messages
+        .add(new ChatMessage(id: "sfg", text: "ыва ыва ывавы а", user: user));
+    messages.add(new ChatMessage(
+        id: "sdfgdf",
+        text: "лоываоа фовыоа lasjfl лофываофывоа jaslkdjf",
+        user: user));
+    messages.add(new ChatMessage(
+        id: "sdfg",
+        text:
+            "dsf s.d,jmf sdjfsld jfjsdlfjskdjflksjdf lkjldkfj дылво адло ываlk jsldk jflksjdflkjsl dkjf",
+        user: user));
+    messages
+        .add(new ChatMessage(id: "sdfgs", text: "ыва ыва ы", user: otherUser));
+    messages.add(new ChatMessage(
+        id: "fgs", text: "выа ываыв fsdf sdf sdf", user: otherUser));
+    messages
+        .add(new ChatMessage(id: "sfg", text: "ыва ыва ывавы а", user: user));
   }
 
   @override
@@ -102,16 +160,17 @@ class _MessagesState extends State<Messages> {
     return DashChat(
       key: null,
       inverted: false,
-      onSend: null,
+      onSend: null, //отправка по энтеру
       sendOnEnter: true,
       textInputAction: TextInputAction.send,
       user: user,
       inputDecoration:
-          InputDecoration.collapsed(hintText: "Add message here..."),
-      dateFormat: DateFormat('yyyy-MMM-dd'),
+          InputDecoration.collapsed(hintText: "Начните вводить Ваше сообщение"),
+      inputCursorColor: MyApp.Color_text,
+      dateFormat: DateFormat('dd MMM yyyy'),
       timeFormat: DateFormat('HH:mm'),
       messages: messages,
-      showUserAvatar: false,
+      showUserAvatar: true,
       showAvatarForEveryMessage: false,
       scrollToBottom: true,
       onPressAvatar: (ChatUser user) {
@@ -120,20 +179,22 @@ class _MessagesState extends State<Messages> {
       onLongPressAvatar: (ChatUser user) {
         print("OnLongPressAvatar: ${user.name}");
       },
-      inputMaxLines: 5,
+      inputMaxLines: 3,
       messageContainerPadding: EdgeInsets.only(left: 5.0, right: 5.0),
       alwaysShowSend: true,
-      inputTextStyle: TextStyle(fontSize: 16.0),
+      inputTextStyle: TextStyle(
+          fontSize: 16.0,
+          color: MyApp.Color_text,
+          backgroundColor: MyApp.Color_block),
       inputContainerStyle: BoxDecoration(
+        borderRadius: BorderRadius.circular(0),
         border: Border.all(width: 0.0),
-        color: MyApp.Color_text,
+        color: MyApp.Color_block,
       ),
       onQuickReply: (Reply reply) {
         setState(() {
           messages.add(ChatMessage(
-              text: reply.value, createdAt: DateTime.now(), user: null));
-
-          messages = [...messages];
+              text: reply.value, createdAt: DateTime.now(), user: user));
         });
 
         Timer(Duration(milliseconds: 300), () {
@@ -156,12 +217,17 @@ class _MessagesState extends State<Messages> {
         });
       },
       onLoadEarlier: () {
-        print("laoding...");
+        print("Загрузка...");
       },
       shouldShowLoadEarlier: false,
       showTraillingBeforeSend: true,
       trailing: <Widget>[
-        IconButton(icon: Icon(Icons.photo), onPressed: () async {})
+        IconButton(
+            icon: Icon(
+              Icons.photo,
+              color: MyApp.Color_text,
+            ),
+            onPressed: () async {})
       ],
     );
   }

@@ -297,7 +297,7 @@ class _Product_PageState extends State<Product_Page> {
                             style: TextStyle(color: MyApp.Color_text),
                           ),
                           Text(
-                            info_product.content.calories.toString(),
+                            info_product.content.kcal.toString(),
                             textAlign: TextAlign.center,
                             style: TextStyle(
                                 color: MyApp.Color_accent,
@@ -433,7 +433,7 @@ class _Product_PageState extends State<Product_Page> {
                     Expanded(
                       flex: 1,
                       child: Text(
-                        info_product.content.calories.toString() + ' ККал',
+                        info_product.content.kcal.toString() + ' ККал',
                         textAlign: TextAlign.right,
                         style: TextStyle(color: MyApp.Color_text),
                       ),
@@ -478,7 +478,7 @@ class _Product_PageState extends State<Product_Page> {
                     Expanded(
                       flex: 1,
                       child: Text(
-                        info_product.content.cholesterol.toString() + ' гр.',
+                        info_product.other.cholesterol.toString() + ' гр.',
                         textAlign: TextAlign.right,
                         style: TextStyle(color: MyApp.Color_text),
                       ),
@@ -568,7 +568,7 @@ class _Product_PageState extends State<Product_Page> {
                     Expanded(
                       flex: 1,
                       child: Text(
-                        info_product.content.cellulose.toString() + ' гр.',
+                        info_product.other.cellulose.toString() + ' гр.',
                         textAlign: TextAlign.right,
                         style: TextStyle(color: MyApp.Color_text),
                       ),

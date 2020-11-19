@@ -69,6 +69,8 @@ class SearchList extends StatefulWidget {
 class _SearchState extends State<SearchList> {
   static bool search_true = false;
   static List<Product> product_list = List<Product>();
+  int from = 0;
+  int to = 10;
 
   final TextEditingController _search = new TextEditingController();
 
@@ -225,8 +227,10 @@ class _SearchState extends State<SearchList> {
     );
   }
 
-  void getsearch_info(String value) async {
+  Future<void> getsearch_info(String value) async {
     String token = await read_storage('token');
+    from = 0;
+    to = 10;
     if (_search.text.isEmpty) {
       search = "";
     } else {
@@ -237,13 +241,23 @@ class _SearchState extends State<SearchList> {
             '/products/search' +
             Uri(queryParameters: <String, String>{
               'q': value,
+              'from':  from.toString(),
+              'to':   to.toString()
             }).toString(),
         headers: <String, String>{
           'Content-Type': 'application/json; charset=UTF-8',
           'user_token': token
         });
 
+
+      if (g.body == "null") {
+        return;
+      }
+
     var f = productsFromJson(g.body);
+    from += f.length;
+    to += f.length;
+
     setState(() {
       _SearchState.product_list = f;
     });

@@ -3,16 +3,31 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:dash_chat/dash_chat.dart';
 import 'package:u_life/models/chat.dart';
+import 'package:u_life/models/user.dart';
+import 'dart:convert';
+import 'package:http/http.dart' as http;
 import 'dart:ui' as ui;
+import '../token.dart';
 
 import '../main.dart';
 
 class ChatMess_Page extends StatefulWidget {
+  final String id;
+  final String name;
+  ChatMess_Page(this.id, this.name, {Key key}) : super(key: key);
+
   @override
-  _ChatMess_PageState createState() => _ChatMess_PageState();
+  _ChatMess_PageState createState() => _ChatMess_PageState(id, name);
 }
 
 class _ChatMess_PageState extends State<ChatMess_Page> {
+    String id;
+    String name;
+   _ChatMess_PageState(String id, String name){
+    this.id = id;
+    this.name = name;
+  }
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -22,7 +37,7 @@ class _ChatMess_PageState extends State<ChatMess_Page> {
         ),
         backgroundColor: MyApp.Color_background,
         title: Text(
-          'Имя собеседника',
+          name,
           style: TextStyle(
             color: MyApp.Color_text,
           ),
@@ -35,104 +50,72 @@ class _ChatMess_PageState extends State<ChatMess_Page> {
         bottomOpacity: 0.0,
         elevation: 0.0,
       ),
-      body: Messages(),
+      body: Messages(id),
       backgroundColor: MyApp.Color_background,
     );
   }
 }
 
 class Messages extends StatefulWidget {
+  final String id;
+  Messages(this.id, {Key key}) : super(key: key);
+
   @override
-  _MessagesState createState() => _MessagesState();
+  _MessagesState createState() => _MessagesState(id);
 }
 
 class _MessagesState extends State<Messages> {
+  Chat  chat;
+  Map<String, ChatUser> Users = new Map<String, ChatUser>();
   final GlobalKey<DashChatState> _chatViewKey = GlobalKey<DashChatState>();
 
   final ChatUser user = ChatUser(
-      name: "Fayeed",
-      firstName: "Fayeed",
-      lastName: "Pawaskar",
-      uid: "12345678",
-      avatar: "https://www.wrappixel.com/ampleadmin/assets/images/users/4.jpg",
+      // name: "Fayeed",
+      // firstName: "Fayeed",
+      // lastName: "Pawaskar",
+      // uid: "12345678",
+      // avatar: "https://www.wrappixel.com/ampleadmin/assets/images/users/4.jpg",
       containerColor: MyApp.Color_accent,
       color: MyApp.Color_text_button);
 
-  final ChatUser otherUser = ChatUser(
-      name: "Mrfatty",
-      uid: "25649654",
-      // avatar: "https://www.wrappixel.com/ampleadmin/assets/images/users/4.jpg",
-      containerColor: MyApp.Color_block,
-      color: MyApp.Color_text);
+  // final ChatUser otherUser = ChatUser(
+  //     name: "Mrfatty",
+  //     uid: "25649654",
+  //     // avatar: "https://www.wrappixel.com/ampleadmin/assets/images/users/4.jpg",
+  //     containerColor: MyApp.Color_block,
+  //     color: MyApp.Color_text);
 
   List<ChatMessage> messages = List<ChatMessage>();
   var m = List<ChatMessage>();
   var i = 0;
 
-  _MessagesState() {
-    messages.add(new ChatMessage(
-        id: "sdfgdf",
-        text: "лоываоа фовыоа lasjfl лофываофывоа jaslkdjf",
-        user: user));
-    messages.add(new ChatMessage(
-        id: "sdfg",
-        text:
-            "dsf s.d,jmf sdjfsld jfjsdlfjskdjflksjdf lkjldkfj дылво адло ываlk jsldk jflksjdflkjsl dkjf",
-        user: user));
-    messages
-        .add(new ChatMessage(id: "sdfgs", text: "ыва ыва ы", user: otherUser));
-    messages.add(new ChatMessage(
-        id: "fgs", text: "выа ываыв fsdf sdf sdf", user: otherUser));
-    messages
-        .add(new ChatMessage(id: "sfg", text: "ыва ыва ывавы а", user: user));
-    messages.add(new ChatMessage(
-        id: "sdfgdf",
-        text: "лоываоа фовыоа lasjfl лофываофывоа jaslkdjf",
-        user: user));
-    messages.add(new ChatMessage(
-        id: "sdfg",
-        text:
-            "dsf s.d,jmf sdjfsld jfjsdlfjskdjflksjdf lkjldkfj дылво адло ываlk jsldk jflksjdflkjsl dkjf",
-        user: user));
-    messages
-        .add(new ChatMessage(id: "sdfgs", text: "ыва ыва ы", user: otherUser));
-    messages.add(new ChatMessage(
-        id: "fgs",
-        text: "выа ываыв fsdf sdf sdf",
-        user: otherUser,
-        createdAt: DateTime.parse("1969-07-20 20:18:04Z")));
-    messages
-        .add(new ChatMessage(id: "sfg", text: "ыва ыва ывавы а", user: user));
-    messages.add(new ChatMessage(
-        id: "sdfgdf",
-        text: "лоываоа фовыоа lasjfl лофываофывоа jaslkdjf",
-        user: user));
-    messages.add(new ChatMessage(
-        id: "sdfg",
-        text:
-            "dsf s.d,jmf sdjfsld jfjsdlfjskdjflksjdf lkjldkfj дылво адло ываlk jsldk jflksjdflkjsl dkjf",
-        user: user));
-    messages
-        .add(new ChatMessage(id: "sdfgs", text: "ыва ыва ы", user: otherUser));
-    messages.add(new ChatMessage(
-        id: "fgs", text: "выа ываыв fsdf sdf sdf", user: otherUser));
-    messages
-        .add(new ChatMessage(id: "sfg", text: "ыва ыва ывавы а", user: user));
-    messages.add(new ChatMessage(
-        id: "sdfgdf",
-        text: "лоываоа фовыоа lasjfl лофываофывоа jaslkdjf",
-        user: user));
-    messages.add(new ChatMessage(
-        id: "sdfg",
-        text:
-            "dsf s.d,jmf sdjfsld jfjsdlfjskdjflksjdf lkjldkfj дылво адло ываlk jsldk jflksjdflkjsl dkjf",
-        user: user));
-    messages
-        .add(new ChatMessage(id: "sdfgs", text: "ыва ыва ы", user: otherUser));
-    messages.add(new ChatMessage(
-        id: "fgs", text: "выа ываыв fsdf sdf sdf", user: otherUser));
-    messages
-        .add(new ChatMessage(id: "sfg", text: "ыва ыва ывавы а", user: user));
+  _MessagesState(String id) {
+    var f1 = _getFirstData(id, 0, 30);
+    f1.catchError((e){
+      print(e.toString());
+
+    });
+
+    Future.wait([f1]).then((_){
+      for (var item in chat.users) {
+        if(!Users.containsKey(item.uuid)){
+          Users[item.uuid] = ChatUser(
+          name: item.name,
+          firstName: item.userInfo.firstName,
+          lastName: item.userInfo.lastName,
+          containerColor: MyApp.Color_block,
+          color: MyApp.Color_text);
+        }
+      }
+
+      for (var item in chat.messages) {
+        messages.add(new ChatMessage(
+        id: item.uuid,
+        text: item.text,
+        user: Users[item.from.uuid],
+        createdAt: item.creationDate));
+      }
+    });
   }
 
   @override
@@ -164,7 +147,13 @@ class _MessagesState extends State<Messages> {
     return DashChat(
       key: null,
       inverted: false,
-      onSend: null, //отправка по энтеру
+      onSend: (ChatMessage message){
+        var f1 =_sendMessage(message);
+
+        Future.wait([f1]).then((_){
+          this.messages.add(message);
+        });
+      }, //отправка по энтеру
       sendOnEnter: true,
       textInputAction: TextInputAction.send,
       user: user,
@@ -221,6 +210,7 @@ class _MessagesState extends State<Messages> {
         });
       },
       onLoadEarlier: () {
+
         print("Загрузка...");
       },
       shouldShowLoadEarlier: false,
@@ -231,8 +221,70 @@ class _MessagesState extends State<Messages> {
               Icons.photo,
               color: MyApp.Color_text,
             ),
-            onPressed: () async {})
+            onPressed: () async {
+              print("snaiper");
+            })
       ],
     );
+  }
+
+  Future<void> _sendMessage(ChatMessage message) async {
+    String token = await read_storage('token');
+
+
+    var mes = await http.post(
+          MyApp.URL +
+              '/message/send',
+              body: jsonEncode(<String, String>{
+                "chat": this.chat.uuid,
+                "text": message.text
+              }),
+          headers: <String, String>{
+            'Content-Type': 'application/json; charset=UTF-8',
+            'user_token': token
+          });
+
+  }
+
+  Future<void> _getFirstData(String dhatId, int from, int to) async {
+      String token = await read_storage('token');
+
+      var user = await http.get(
+          MyApp.URL +
+              '/user/info/own',
+          headers: <String, String>{
+            'Content-Type': 'application/json; charset=UTF-8',
+            'user_token': token
+          });
+
+      var chat = await http.get(
+          MyApp.URL +
+              '/chat' +
+              Uri(queryParameters: <String, String>{
+                'sel': dhatId,
+                'from': from.toString(),
+                'to': to.toString(),
+              }).toString(),
+          headers: <String, String>{
+            'Content-Type': 'application/json; charset=UTF-8',
+            'user_token': token
+          });
+
+
+        if (chat.body == "null") {
+          return;
+        }
+
+      var a = chatFromJson(chat.body);
+      var b = userFromJson(user.body);
+              
+
+      this.chat = a;
+      this.user.uid = b.uuid;
+      this.user.firstName = b.userInfo.firstName;
+      this.user.lastName = b.userInfo.lastName;
+      this.user.name  = b.name;
+      this.user.avatar = b.userInfo.avatarUrl;
+      this.Users[this.user.uid] = this.user;
   }
 }

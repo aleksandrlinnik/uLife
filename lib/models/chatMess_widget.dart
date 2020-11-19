@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:dash_chat/dash_chat.dart';
 import 'package:u_life/models/chat.dart';
+import 'dart:ui' as ui;
 
 import '../main.dart';
 
@@ -96,7 +97,10 @@ class _MessagesState extends State<Messages> {
     messages
         .add(new ChatMessage(id: "sdfgs", text: "ыва ыва ы", user: otherUser));
     messages.add(new ChatMessage(
-        id: "fgs", text: "выа ываыв fsdf sdf sdf", user: otherUser));
+        id: "fgs",
+        text: "выа ываыв fsdf sdf sdf",
+        user: otherUser,
+        createdAt: DateTime.parse("1969-07-20 20:18:04Z")));
     messages
         .add(new ChatMessage(id: "sfg", text: "ыва ыва ывавы а", user: user));
     messages.add(new ChatMessage(

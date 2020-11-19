@@ -70,7 +70,7 @@ class _SearchState extends State<SearchList> {
   static bool search_true = false;
   static List<Product> product_list = List<Product>();
   int from = 0;
-  int to = 10;
+  int to = 50;
 
   final TextEditingController _search = new TextEditingController();
 
@@ -241,18 +241,17 @@ class _SearchState extends State<SearchList> {
             '/products/search' +
             Uri(queryParameters: <String, String>{
               'q': value,
-              'from':  from.toString(),
-              'to':   to.toString()
+              'from': from.toString(),
+              'to': to.toString()
             }).toString(),
         headers: <String, String>{
           'Content-Type': 'application/json; charset=UTF-8',
           'user_token': token
         });
 
-
-      if (g.body == "null") {
-        return;
-      }
+    if (g.body == "null") {
+      return;
+    }
 
     var f = productsFromJson(g.body);
     from += f.length;

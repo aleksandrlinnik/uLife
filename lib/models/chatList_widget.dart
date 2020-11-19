@@ -148,7 +148,7 @@ class _ChatList_PageState extends State<ChatList_Page> {
                           Navigator.push(
                               context,
                               MaterialPageRoute(
-                                  builder: (context) => ChatMess_Page()));
+                                  builder: (context) => ChatMess_Page(Chats[index].uuid, Chats[index].name)));
                         },
                       ),
                     );
@@ -203,7 +203,7 @@ class _ChatList_PageState extends State<ChatList_Page> {
             'Content-Type': 'application/json; charset=UTF-8',
             'user_token': token
           });
-      var f = chatFromJson(g.body);
+      var f = chatArrFromJson(g.body);
       setState(() {
         Chats += f;
       });

@@ -11,6 +11,7 @@ import 'package:oauth2_client/oauth2_helper.dart';
 import 'package:oauth2_client/google_oauth2_client.dart';
 
 import '../main.dart';
+import 'get_userinfo.dart';
 
 class LoginPage extends StatefulWidget {
   @override
@@ -198,10 +199,45 @@ class _LoginPageState extends State<LoginPage> {
     } else {
       print('Функция кнопки _loginPressed возвращает: ' + token);
       write_storage('token', token);
-      Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(builder: (context) => HomePage(0)),
-          ModalRoute.withName("/Home"));
+      var loading_info = await http.get(MyApp.URL + '/user/info/own',
+          headers: <String, String>{
+            'Content-Type': 'application/json; charset=UTF-8',
+            'user_token': token
+          });
+      Map<String, dynamic> respons;
+      String user_info;
+      try {
+        respons = jsonDecode(loading_info.body);
+      } catch (e) {
+        print('Error jsonDecode: ' + e.toString());
+      }
+      print('loading_info содержит: ' + loading_info.body);
+      try {
+        if (loading_info.statusCode == 200) {
+          MyApp.first_name = respons["first_name"];
+          write_storage('first_name', MyApp.first_name);
+          MyApp.last_name = respons["last_name"];
+          write_storage('last_name', MyApp.last_name);
+          MyApp.avatar_url = respons["avatar"];
+          write_storage('avatar', MyApp.avatar_url);
+          MyApp.sex = respons["sex"];
+          write_storage('avatar', MyApp.sex);
+
+          Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (context) => HomePage(0)),
+              ModalRoute.withName("/Home"));
+        }
+        if (loading_info.statusCode > 299 && loading_info.statusCode < 600) {
+          //открываем заполнение профиля
+          Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (context) => GetUserInfo()),
+              ModalRoute.withName("/Home"));
+        }
+      } catch (e) {
+        _showErrorDialog('Возникла ошибка', e.toString());
+      }
     }
   }
 

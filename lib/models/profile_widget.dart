@@ -39,18 +39,15 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                         padding: const EdgeInsets.fromLTRB(0, 0, 10, 0),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(1000.0),
-                          child: Image.network(
-                              'https://zenithmedicolegal.co.uk/wp-content/uploads/2017/11/team_2-350x450.jpg',
-                              fit: BoxFit.cover,
-                              width: 75,
-                              height: 75),
+                          child: Image.network('${MyApp.avatar_url}',
+                              fit: BoxFit.cover, width: 75, height: 75),
                         ),
                       ),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Имя пользователя',
+                            '${MyApp.first_name} ${MyApp.last_name}',
                             textAlign: TextAlign.left,
                             style: TextStyle(
                                 color: MyApp.Color_text, fontSize: 21),
@@ -261,6 +258,9 @@ class _Profile_WidgetState extends State<Profile_Widget> {
               onPressed: () {
                 print('Exit');
                 delete_storage('token');
+                delete_storage('first_name');
+                delete_storage('last_name');
+                delete_storage('avatar_url');
                 Navigator.pushAndRemoveUntil(
                     context,
                     MaterialPageRoute(builder: (context) => LoginPage()),

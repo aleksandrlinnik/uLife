@@ -1844,6 +1844,186 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           Expanded(
                             flex: 2,
                             child: Text(
+                              'Витамин A',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Витамин В',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Витамин В1',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Витамин В11',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Витамин В12',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Витамин В2',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Витамин В3',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Витамин В4',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Витамин В5',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
+                              'Витамин В6',
+                              style: TextStyle(color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                            ),
+                          ),
+                          Expanded(
+                            flex: 1,
+                            child: Text('-- г.',
+                                style: TextStyle(color: MyApp.Color_text),
+                                textAlign: TextAlign.right),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Text(
                               'Витамин В7',
                               style: TextStyle(color: MyApp.Color_text),
                               textAlign: TextAlign.left,

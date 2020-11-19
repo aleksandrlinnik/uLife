@@ -129,8 +129,9 @@ class _Product_PageState extends State<Product_Page> {
     }
   }
 
-  food() {
-    if (info_product.title.toString() != null) {
+  Widget food() {
+    if (info_product.title.toString() != null ||
+        info_product.title.toString() != '') {
       return ListView(
         children: [
           Container(
@@ -544,7 +545,50 @@ class _Product_PageState extends State<Product_Page> {
                     Expanded(
                       flex: 1,
                       child: Text(
-                        info_product.content.carbohydrates.toString() + ' гр.',
+                        info_product.content.saturated.toString() + ' гр.',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(color: MyApp.Color_text),
+                      ),
+                    )
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        'Пищевые волокна',
+                        style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontStyle: FontStyle.italic),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        info_product.content.alimentaryFiber.toString() +
+                            ' гр.',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(color: MyApp.Color_text),
+                      ),
+                    )
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        'Сахара',
+                        style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontStyle: FontStyle.italic),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        info_product.content.saccharide.toString() + ' гр.',
                         textAlign: TextAlign.right,
                         style: TextStyle(color: MyApp.Color_text),
                       ),
@@ -593,6 +637,345 @@ class _Product_PageState extends State<Product_Page> {
                       flex: 1,
                       child: Text(
                         info_product.content.proteins.toString() + ' гр.',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(color: MyApp.Color_text),
+                      ),
+                    )
+                  ],
+                ),
+                Container(
+                  margin: const EdgeInsets.all(5),
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        'Витамины',
+                        style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        '',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(color: MyApp.Color_text),
+                      ),
+                    )
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        'Витамин A',
+                        style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontStyle: FontStyle.italic),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        info_product.vitamins.a.toString() + ' гр.',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(color: MyApp.Color_text),
+                      ),
+                    )
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        'Витамин B',
+                        style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontStyle: FontStyle.italic),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        info_product.vitamins.b.toString() + ' гр.',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(color: MyApp.Color_text),
+                      ),
+                    )
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        'Витамин B1',
+                        style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontStyle: FontStyle.italic),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        info_product.vitamins.b1.toString() + ' гр.',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(color: MyApp.Color_text),
+                      ),
+                    )
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        'Витамин B11',
+                        style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontStyle: FontStyle.italic),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        info_product.vitamins.b11.toString() + ' гр.',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(color: MyApp.Color_text),
+                      ),
+                    )
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        'Витамин B12',
+                        style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontStyle: FontStyle.italic),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        info_product.vitamins.b12.toString() + ' гр.',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(color: MyApp.Color_text),
+                      ),
+                    )
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        'Витамин B2',
+                        style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontStyle: FontStyle.italic),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        info_product.vitamins.b2.toString() + ' гр.',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(color: MyApp.Color_text),
+                      ),
+                    )
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        'Витамин B3',
+                        style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontStyle: FontStyle.italic),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        info_product.vitamins.b3.toString() + ' гр.',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(color: MyApp.Color_text),
+                      ),
+                    )
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        'Витамин B4',
+                        style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontStyle: FontStyle.italic),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        info_product.vitamins.b4.toString() + ' гр.',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(color: MyApp.Color_text),
+                      ),
+                    )
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        'Витамин B5',
+                        style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontStyle: FontStyle.italic),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        info_product.vitamins.b5.toString() + ' гр.',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(color: MyApp.Color_text),
+                      ),
+                    )
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        'Витамин B6',
+                        style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontStyle: FontStyle.italic),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        info_product.vitamins.b6.toString() + ' гр.',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(color: MyApp.Color_text),
+                      ),
+                    )
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        'Витамин B7',
+                        style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontStyle: FontStyle.italic),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        info_product.vitamins.b7.toString() + ' гр.',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(color: MyApp.Color_text),
+                      ),
+                    )
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        'Витамин C',
+                        style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontStyle: FontStyle.italic),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        info_product.vitamins.c.toString() + ' гр.',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(color: MyApp.Color_text),
+                      ),
+                    )
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        'Витамин D',
+                        style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontStyle: FontStyle.italic),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        info_product.vitamins.d.toString() + ' гр.',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(color: MyApp.Color_text),
+                      ),
+                    )
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        'Витамин E',
+                        style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontStyle: FontStyle.italic),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        info_product.vitamins.e.toString() + ' гр.',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(color: MyApp.Color_text),
+                      ),
+                    )
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        'Витамин K',
+                        style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontStyle: FontStyle.italic),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        info_product.vitamins.k.toString() + ' гр.',
                         textAlign: TextAlign.right,
                         style: TextStyle(color: MyApp.Color_text),
                       ),

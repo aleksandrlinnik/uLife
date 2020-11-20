@@ -5,6 +5,7 @@ import 'package:flutter_auth_buttons/flutter_auth_buttons.dart';
 import 'package:u_life/pages/home.dart';
 import 'package:u_life/pages/register.dart';
 import 'package:u_life/token.dart';
+import 'package:u_life/models/user.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:oauth2_client/oauth2_helper.dart';
@@ -214,13 +215,14 @@ class _LoginPageState extends State<LoginPage> {
       print('loading_info содержит: ' + loading_info.body);
       try {
         if (loading_info.statusCode == 200) {
-          MyApp.first_name = respons["first_name"];
+          var user = userFromJson(loading_info.body);
+          MyApp.first_name = user.userInfo.firstName;
           write_storage('first_name', MyApp.first_name);
-          MyApp.last_name = respons["last_name"];
+          MyApp.last_name = user.userInfo.lastName;
           write_storage('last_name', MyApp.last_name);
-          MyApp.avatar_url = respons["avatar"];
+          MyApp.avatar_url = user.userInfo.avatarUrl;
           write_storage('avatar', MyApp.avatar_url);
-          MyApp.sex = respons["sex"];
+          MyApp.sex = "M";
           write_storage('avatar', MyApp.sex);
 
           Navigator.pushAndRemoveUntil(

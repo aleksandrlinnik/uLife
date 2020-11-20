@@ -21,13 +21,13 @@ class ChatMess_Page extends StatefulWidget {
 }
 
 class _ChatMess_PageState extends State<ChatMess_Page> {
-    String id;
-    String name;
-   _ChatMess_PageState(String id, String name){
+  String id;
+  String name;
+  _ChatMess_PageState(String id, String name) {
     this.id = id;
     this.name = name;
   }
-  
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -65,7 +65,7 @@ class Messages extends StatefulWidget {
 }
 
 class _MessagesState extends State<Messages> {
-  Chat  chat;
+  Chat chat;
   Map<String, ChatUser> Users = new Map<String, ChatUser>();
   final GlobalKey<DashChatState> _chatViewKey = GlobalKey<DashChatState>();
 
@@ -91,30 +91,32 @@ class _MessagesState extends State<Messages> {
 
   _MessagesState(String id) {
     var f1 = _getFirstData(id, 0, 30);
-    f1.catchError((e){
+    f1.catchError((e) {
       print(e.toString());
-
     });
 
-    Future.wait([f1]).then((_){
-      for (var item in chat.users) {
-        if(!Users.containsKey(item.uuid)){
-          Users[item.uuid] = ChatUser(
-          name: item.name,
-          firstName: item.userInfo.firstName,
-          lastName: item.userInfo.lastName,
-          containerColor: MyApp.Color_block,
-          color: MyApp.Color_text);
+    Future.wait([f1]).then((_) {
+      setState(() {
+        for (var item in chat.users) {
+          print("object");
+          if (!Users.containsKey(item.uuid)) {
+            Users[item.uuid] = ChatUser(
+                name: item.name,
+                firstName: item.userInfo.firstName,
+                lastName: item.userInfo.lastName,
+                containerColor: MyApp.Color_block,
+                color: MyApp.Color_text);
+          }
         }
-      }
 
-      for (var item in chat.messages) {
-        messages.add(new ChatMessage(
-        id: item.uuid,
-        text: item.text,
-        user: Users[item.from.uuid],
-        createdAt: item.creationDate));
-      }
+        for (var item in chat.messages) {
+          messages.add(new ChatMessage(
+              id: item.uuid,
+              text: item.text,
+              user: Users[item.from.uuid],
+              createdAt: item.creationDate));
+        }
+      });
     });
   }
 
@@ -147,10 +149,10 @@ class _MessagesState extends State<Messages> {
     return DashChat(
       key: null,
       inverted: false,
-      onSend: (ChatMessage message){
-        var f1 =_sendMessage(message);
+      onSend: (ChatMessage message) {
+        var f1 = _sendMessage(message);
 
-        Future.wait([f1]).then((_){
+        Future.wait([f1]).then((_) {
           this.messages.add(message);
         });
       }, //отправка по энтеру
@@ -210,7 +212,6 @@ class _MessagesState extends State<Messages> {
         });
       },
       onLoadEarlier: () {
-
         print("Загрузка...");
       },
       shouldShowLoadEarlier: false,
@@ -231,60 +232,53 @@ class _MessagesState extends State<Messages> {
   Future<void> _sendMessage(ChatMessage message) async {
     String token = await read_storage('token');
 
-
-    var mes = await http.post(
-          MyApp.URL +
-              '/message/send',
-              body: jsonEncode(<String, String>{
-                "chat": this.chat.uuid,
-                "text": message.text
-              }),
-          headers: <String, String>{
-            'Content-Type': 'application/json; charset=UTF-8',
-            'user_token': token
-          });
-
+    var mes = await http.post(MyApp.URL + '/message/send',
+        body: jsonEncode(
+            <String, String>{"chat": this.chat.uuid, "text": message.text}),
+        headers: <String, String>{
+          'Content-Type': 'application/json; charset=UTF-8',
+          'user_token': token
+        });
   }
 
   Future<void> _getFirstData(String dhatId, int from, int to) async {
-      String token = await read_storage('token');
+    String token = await read_storage('token');
 
-      var user = await http.get(
-          MyApp.URL +
-              '/user/info/own',
-          headers: <String, String>{
-            'Content-Type': 'application/json; charset=UTF-8',
-            'user_token': token
-          });
+    var user = await http.get(MyApp.URL + '/user/info/own',
+        headers: <String, String>{
+          'Content-Type': 'application/json; charset=UTF-8',
+          'user_token': token
+        });
 
-      var chat = await http.get(
-          MyApp.URL +
-              '/chat' +
-              Uri(queryParameters: <String, String>{
-                'sel': dhatId,
-                'from': from.toString(),
-                'to': to.toString(),
-              }).toString(),
-          headers: <String, String>{
-            'Content-Type': 'application/json; charset=UTF-8',
-            'user_token': token
-          });
+    var chat = await http.get(
+        MyApp.URL +
+            '/chat' +
+            Uri(queryParameters: <String, String>{
+              'sel': dhatId,
+              'from': from.toString(),
+              'to': to.toString(),
+            }).toString(),
+        headers: <String, String>{
+          'Content-Type': 'application/json; charset=UTF-8',
+          'user_token': token
+        });
 
+    if (chat.body == "null") {
+      return;
+    }
 
-        if (chat.body == "null") {
-          return;
-        }
-
+    try {
       var a = chatFromJson(chat.body);
       var b = userFromJson(user.body);
-              
-
       this.chat = a;
       this.user.uid = b.uuid;
       this.user.firstName = b.userInfo.firstName;
       this.user.lastName = b.userInfo.lastName;
-      this.user.name  = b.name;
+      this.user.name = b.name;
       this.user.avatar = b.userInfo.avatarUrl;
       this.Users[this.user.uid] = this.user;
+    } catch (e) {
+      print(e.toString());
+    }
   }
 }

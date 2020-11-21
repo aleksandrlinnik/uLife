@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:dash_chat/dash_chat.dart';
 import 'package:u_life/models/chat.dart';
 import 'package:u_life/models/user.dart';
+import 'package:u_life/models/message.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'dart:ui' as ui;
@@ -70,53 +71,47 @@ class _MessagesState extends State<Messages> {
   final GlobalKey<DashChatState> _chatViewKey = GlobalKey<DashChatState>();
 
   final ChatUser user = ChatUser(
-      // name: "Fayeed",
-      // firstName: "Fayeed",
-      // lastName: "Pawaskar",
-      // uid: "12345678",
-      // avatar: "https://www.wrappixel.com/ampleadmin/assets/images/users/4.jpg",
       containerColor: MyApp.Color_accent,
       color: MyApp.Color_text_button);
 
-  // final ChatUser otherUser = ChatUser(
-  //     name: "Mrfatty",
-  //     uid: "25649654",
-  //     // avatar: "https://www.wrappixel.com/ampleadmin/assets/images/users/4.jpg",
-  //     containerColor: MyApp.Color_block,
-  //     color: MyApp.Color_text);
 
   List<ChatMessage> messages = List<ChatMessage>();
   var m = List<ChatMessage>();
   var i = 0;
 
+  int from = 0;
+  int to = 30;
+  bool loaded = false;
+
+  void userExist(User user){
+     if(!Users.containsKey(user.uuid)){
+          Users[user.uuid] = ChatUser(
+          name: user.name,
+          avatar: user.userInfo.avatarUrl,
+          firstName: user.userInfo.firstName,
+          lastName:  user.userInfo.lastName,
+          containerColor: MyApp.Color_block,
+          color: MyApp.Color_text);
+        }
+  }
+
   _MessagesState(String id) {
-    var f1 = _getFirstData(id, 0, 30);
-    f1.catchError((e) {
+    var f1 = _getFirstData(id);
+    f1.catchError((e){
       print(e.toString());
     });
 
-    Future.wait([f1]).then((_) {
-      setState(() {
-        for (var item in chat.users) {
-          print("object");
-          if (!Users.containsKey(item.uuid)) {
-            Users[item.uuid] = ChatUser(
-                name: item.name,
-                firstName: item.userInfo.firstName,
-                lastName: item.userInfo.lastName,
-                containerColor: MyApp.Color_block,
-                color: MyApp.Color_text);
-          }
-        }
-
-        for (var item in chat.messages) {
-          messages.add(new ChatMessage(
-              id: item.uuid,
-              text: item.text,
-              user: Users[item.from.uuid],
-              createdAt: item.creationDate));
-        }
-      });
+    Future.wait([f1]).then((_){
+      for (var item in chat.messages) {
+        userExist(item.from);
+        messages.add(new ChatMessage(
+        id: item.uuid,
+        text: item.text,
+        user: Users[item.from.uuid],
+        createdAt: item.creationDate.add(new Duration(hours: 3))));
+      }
+      from += chat.messages.length;
+      this.loaded = true;
     });
   }
 
@@ -151,9 +146,8 @@ class _MessagesState extends State<Messages> {
       inverted: false,
       onSend: (ChatMessage message) {
         var f1 = _sendMessage(message);
-
-        Future.wait([f1]).then((_) {
-          this.messages.add(message);
+        Future.wait([f1]).then((_){
+          this.messages.add(message);        
         });
       }, //отправка по энтеру
       sendOnEnter: true,
@@ -212,7 +206,10 @@ class _MessagesState extends State<Messages> {
         });
       },
       onLoadEarlier: () {
-        print("Загрузка...");
+        if(loaded){
+          _scrollLoadMessages();
+        }
+
       },
       shouldShowLoadEarlier: false,
       showTraillingBeforeSend: true,
@@ -231,43 +228,53 @@ class _MessagesState extends State<Messages> {
 
   Future<void> _sendMessage(ChatMessage message) async {
     String token = await read_storage('token');
+    var mes = await http.post(
+      MyApp.URL +
+          '/message/send',
+          body: jsonEncode(<String, String>{
+            "chat": this.chat.uuid,
+            "text": message.text
+          }),
+      headers: <String, String>{
+        'Content-Type': 'application/json; charset=UTF-8',
+        'user_token': token
+      });
 
-    var mes = await http.post(MyApp.URL + '/message/send',
-        body: jsonEncode(
-            <String, String>{"chat": this.chat.uuid, "text": message.text}),
-        headers: <String, String>{
-          'Content-Type': 'application/json; charset=UTF-8',
-          'user_token': token
-        });
   }
 
-  Future<void> _getFirstData(String dhatId, int from, int to) async {
-    String token = await read_storage('token');
+  Future<void> _getFirstData(String dhatId) async {
+      String token = await read_storage('token');
 
-    var user = await http.get(MyApp.URL + '/user/info/own',
-        headers: <String, String>{
-          'Content-Type': 'application/json; charset=UTF-8',
-          'user_token': token
-        });
+      var user = await http.get(
+          MyApp.URL +
+              '/user/info/own',
+          headers: <String, String>{
+            'Content-Type': 'application/json; charset=UTF-8',
+            'user_token': token
+          });
 
-    var chat = await http.get(
-        MyApp.URL +
-            '/chat' +
-            Uri(queryParameters: <String, String>{
-              'sel': dhatId,
-              'from': from.toString(),
-              'to': to.toString(),
-            }).toString(),
-        headers: <String, String>{
-          'Content-Type': 'application/json; charset=UTF-8',
-          'user_token': token
-        });
+      var chat = await http.get(
+          MyApp.URL +
+              '/chat' +
+              Uri(queryParameters: <String, String>{
+                'sel': dhatId,
+                'from': this.from.toString(),
+                'to': this.to.toString(),
+              }).toString(),
+          headers: <String, String>{
+            'Content-Type': 'application/json; charset=UTF-8',
+            'user_token': token
+          });
 
     if (chat.body == "null") {
       return;
     }
+    
+      var a = chatFromJson(chat.body);
+      var b = userFromJson(user.body);
 
-    try {
+      a.messages = new List.from(a.messages.reversed);
+  
       var a = chatFromJson(chat.body);
       var b = userFromJson(user.body);
       this.chat = a;
@@ -277,8 +284,61 @@ class _MessagesState extends State<Messages> {
       this.user.name = b.name;
       this.user.avatar = b.userInfo.avatarUrl;
       this.Users[this.user.uid] = this.user;
-    } catch (e) {
-      print(e.toString());
-    }
+  }
+
+  Future<void> _scrollLoadMessages() async {
+      String token = await read_storage('token');
+
+      var user = await http.get(
+          MyApp.URL +
+              '/user/info/own',
+          headers: <String, String>{
+            'Content-Type': 'application/json; charset=UTF-8',
+            'user_token': token
+          });
+
+      var chat = await http.get(
+          MyApp.URL +
+              '/messages' +
+              Uri(queryParameters: <String, String>{
+                'sel': this.chat.uuid,
+                'from': this.from.toString(),
+                'to': this.to.toString(),
+              }).toString(),
+          headers: <String, String>{
+            'Content-Type': 'application/json; charset=UTF-8',
+            'user_token': token
+          });
+
+
+        if (chat.body == "null") {
+          return;
+        }
+
+      var a = messageArrayFromJson(chat.body);
+      if(a.length == 0){
+        this.loaded = true;
+        return;
+      }
+
+      a = new List.from(a.reversed);
+      
+      List<ChatMessage> m = new List<ChatMessage>();
+      for(var item in a){
+        userExist(item.from);
+        m.add(new ChatMessage(
+        id: item.uuid,
+        text: item.text,
+        user: Users[item.from.uuid],
+        createdAt: item.creationDate.add(new Duration(hours: 3))));
+      }
+
+      setState((){
+        this.messages = m + this.messages;
+      });
+      
+
+      this.from += m.length; 
+      this.loaded = true;
   }
 }

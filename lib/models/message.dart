@@ -1,4 +1,11 @@
 import 'package:u_life/models/user.dart';
+import 'dart:convert';
+
+List<Message> messageArrayFromJson(String str) => List<Message>.from(json.decode(str).map((x) => Message.fromJson(x)));
+
+Message messageFromJson(String str) => Message.fromJson(json.decode(str));
+
+String messageToJson(Message data) => json.encode(data.toJson());
 
 class Message {
     Message({

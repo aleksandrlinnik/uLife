@@ -274,9 +274,7 @@ class _MessagesState extends State<Messages> {
       var b = userFromJson(user.body);
 
       a.messages = new List.from(a.messages.reversed);
-  
-      var a = chatFromJson(chat.body);
-      var b = userFromJson(user.body);
+
       this.chat = a;
       this.user.uid = b.uuid;
       this.user.firstName = b.userInfo.firstName;

@@ -41,6 +41,11 @@ class MyApp extends StatelessWidget {
   static var viewWeight;
   static var viewResults;
 
+  static String first_name;
+  static String last_name;
+  static String avatar_url;
+  static String sex;
+
   static loading_info(String update) async {
     if (theme == 'null' || theme == null || theme == '0') {
       var sys_theme = WidgetsBinding.instance.window.platformBrightness;

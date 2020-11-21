@@ -54,6 +54,9 @@ class _LoadingPageState extends State<LoadingPage> {
     MyApp.viewSleep = await read_storage('viewSleep');
     MyApp.viewWeight = await read_storage('viewWeight');
     MyApp.viewResults = await read_storage('viewResults');
+    MyApp.first_name = await read_storage('first_name');
+    MyApp.last_name = await read_storage('last_name');
+    MyApp.avatar_url = await read_storage('avatar_url');
 
     if (MyApp.size_list == null) {
       MyApp.size_list = "max";

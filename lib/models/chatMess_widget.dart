@@ -22,13 +22,13 @@ class ChatMess_Page extends StatefulWidget {
 }
 
 class _ChatMess_PageState extends State<ChatMess_Page> {
-    String id;
-    String name;
-   _ChatMess_PageState(String id, String name){
+  String id;
+  String name;
+  _ChatMess_PageState(String id, String name) {
     this.id = id;
     this.name = name;
   }
-  
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -66,7 +66,7 @@ class Messages extends StatefulWidget {
 }
 
 class _MessagesState extends State<Messages> {
-  Chat  chat;
+  Chat chat;
   Map<String, ChatUser> Users = new Map<String, ChatUser>();
   final GlobalKey<DashChatState> _chatViewKey = GlobalKey<DashChatState>();
 
@@ -144,9 +144,8 @@ class _MessagesState extends State<Messages> {
     return DashChat(
       key: null,
       inverted: false,
-      onSend: (ChatMessage message){
-        var f1 =_sendMessage(message);
-
+      onSend: (ChatMessage message) {
+        var f1 = _sendMessage(message);
         Future.wait([f1]).then((_){
           this.messages.add(message);        
         });
@@ -210,6 +209,7 @@ class _MessagesState extends State<Messages> {
         if(loaded){
           _scrollLoadMessages();
         }
+
       },
       shouldShowLoadEarlier: false,
       showTraillingBeforeSend: true,
@@ -228,8 +228,6 @@ class _MessagesState extends State<Messages> {
 
   Future<void> _sendMessage(ChatMessage message) async {
     String token = await read_storage('token');
-
-
     var mes = await http.post(
       MyApp.URL +
           '/message/send',
@@ -268,22 +266,22 @@ class _MessagesState extends State<Messages> {
             'user_token': token
           });
 
-
-        if (chat.body == "null") {
-          return;
-        }
-
-      print(chat.body);
+    if (chat.body == "null") {
+      return;
+    }
+    
       var a = chatFromJson(chat.body);
       var b = userFromJson(user.body);
 
       a.messages = new List.from(a.messages.reversed);
-
+  
+      var a = chatFromJson(chat.body);
+      var b = userFromJson(user.body);
       this.chat = a;
       this.user.uid = b.uuid;
       this.user.firstName = b.userInfo.firstName;
       this.user.lastName = b.userInfo.lastName;
-      this.user.name  = b.name;
+      this.user.name = b.name;
       this.user.avatar = b.userInfo.avatarUrl;
       this.Users[this.user.uid] = this.user;
   }

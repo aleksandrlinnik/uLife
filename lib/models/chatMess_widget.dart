@@ -71,47 +71,104 @@ class _MessagesState extends State<Messages> {
   final GlobalKey<DashChatState> _chatViewKey = GlobalKey<DashChatState>();
 
   final ChatUser user = ChatUser(
-      containerColor: MyApp.Color_accent,
-      color: MyApp.Color_text_button);
-
+      containerColor: MyApp.Color_accent, color: MyApp.Color_text_button);
 
   List<ChatMessage> messages = List<ChatMessage>();
   var m = List<ChatMessage>();
   var i = 0;
 
   int from = 0;
-  int to = 30;
-  bool loaded = false;
+  int to = 15;
+  bool loadedOldMessages = false;
+  bool loadedNewMessages = false;
 
-  void userExist(User user){
-     if(!Users.containsKey(user.uuid)){
-          Users[user.uuid] = ChatUser(
+  void userExist(User user) {
+    if (!Users.containsKey(user.uuid)) {
+      Users[user.uuid] = ChatUser(
           name: user.name,
           avatar: user.userInfo.avatarUrl,
           firstName: user.userInfo.firstName,
-          lastName:  user.userInfo.lastName,
+          lastName: user.userInfo.lastName,
           containerColor: MyApp.Color_block,
           color: MyApp.Color_text);
-        }
+    }
   }
 
   _MessagesState(String id) {
     var f1 = _getFirstData(id);
-    f1.catchError((e){
-      print(e.toString());
-    });
-
-    Future.wait([f1]).then((_){
+    f1.whenComplete(() {
       for (var item in chat.messages) {
         userExist(item.from);
         messages.add(new ChatMessage(
-        id: item.uuid,
-        text: item.text,
-        user: Users[item.from.uuid],
-        createdAt: item.creationDate.add(new Duration(hours: 3))));
+            id: item.uuid,
+            text: item.text,
+            user: Users[item.from.uuid],
+            createdAt: item.creationDate.add(new Duration(hours: 3))));
       }
       from += chat.messages.length;
-      this.loaded = true;
+      this.loadedOldMessages = true;
+
+      interval(new Duration(seconds: 3), (timer) async {
+        if (this.loadedOldMessages == this.loadedNewMessages) {
+          this.loadedNewMessages = false;
+          String token = await read_storage('token');
+
+          print(this
+                            .messages[messages.length-1]
+                            .createdAt.add(Duration(hours: -3))
+                            .toIso8601String());
+          var chat = await http.get(
+              MyApp.URL +
+                  '/messages/unchecked' +
+                  Uri(queryParameters: <String, String>{
+                    'sel': this.chat.uuid,
+                    'last_date': this.messages.length == 0
+                        ? this.chat.creationDate.toIso8601String()
+                        : this
+                            .messages[messages.length-1]
+                            .createdAt.add(Duration(hours: -3))
+                            .toIso8601String(),
+                  }).toString(),
+              headers: <String, String>{
+                'Content-Type': 'application/json; charset=UTF-8',
+                'user_token': token
+              });
+
+          if (chat.body == "null") {
+            return;
+          }
+
+          print(chat.body);
+          var a = messageArrayFromJson(chat.body);
+          if (a.length == 0) {
+            this.loadedNewMessages = true;
+            return;
+          }
+
+          a = new List.from(a.reversed);
+
+          List<ChatMessage> m = new List<ChatMessage>();
+          for (var item in a) {
+            userExist(item.from);
+            m.add(new ChatMessage(
+                id: item.uuid,
+                text: item.text,
+                user: Users[item.from.uuid],
+                createdAt: item.creationDate.add(new Duration(hours: 3))));
+          }
+
+          for (var item in m) {
+            await Future.delayed(Duration(milliseconds: 6));
+            setState(() {
+              this.messages = [...this.messages, item];
+            });
+          }
+
+          this.from += m.length;
+          this.loadedNewMessages = true;
+        }
+      });
+      this.loadedNewMessages = true;
     });
   }
 
@@ -139,15 +196,38 @@ class _MessagesState extends State<Messages> {
     });
   }
 
+  Timer interval(Duration duration, func)  {
+    Timer function()  {
+      Timer timer = new Timer(duration, function);
+
+       func(timer);
+
+      return timer;
+    }
+
+    return new Timer(duration, function);
+  }
+
   @override
   Widget build(BuildContext context) {
     return DashChat(
-      key: null,
+      key: _chatViewKey,
       inverted: false,
       onSend: (ChatMessage message) {
         var f1 = _sendMessage(message);
-        Future.wait([f1]).then((_){
-          this.messages.add(message);        
+        Future.wait([f1]).then((_) {
+          // setState(() {
+          //   messages = [...messages, message];
+          // });
+          Timer(Duration(milliseconds: 100), () {
+            _chatViewKey.currentState.scrollController
+              ..animateTo(
+                _chatViewKey
+                    .currentState.scrollController.position.maxScrollExtent,
+                curve: Curves.easeOut,
+                duration: const Duration(milliseconds: 300),
+              );
+          });
         });
       }, //отправка по энтеру
       sendOnEnter: true,
@@ -161,7 +241,7 @@ class _MessagesState extends State<Messages> {
       messages: messages,
       showUserAvatar: true,
       showAvatarForEveryMessage: false,
-      scrollToBottom: true,
+      scrollToBottom: false,
       onPressAvatar: (ChatUser user) {
         print("OnPressAvatar: ${user.name}");
       },
@@ -181,6 +261,7 @@ class _MessagesState extends State<Messages> {
         color: MyApp.Color_block,
       ),
       onQuickReply: (Reply reply) {
+        print("object");
         setState(() {
           messages.add(ChatMessage(
               text: reply.value, createdAt: DateTime.now(), user: user));
@@ -206,10 +287,9 @@ class _MessagesState extends State<Messages> {
         });
       },
       onLoadEarlier: () {
-        if(loaded){
+        if (loadedOldMessages) {
           _scrollLoadMessages();
         }
-
       },
       shouldShowLoadEarlier: false,
       showTraillingBeforeSend: true,
@@ -228,115 +308,107 @@ class _MessagesState extends State<Messages> {
 
   Future<void> _sendMessage(ChatMessage message) async {
     String token = await read_storage('token');
-    var mes = await http.post(
-      MyApp.URL +
-          '/message/send',
-          body: jsonEncode(<String, String>{
-            "chat": this.chat.uuid,
-            "text": message.text
-          }),
-      headers: <String, String>{
-        'Content-Type': 'application/json; charset=UTF-8',
-        'user_token': token
-      });
-
+    var mes = await http.post(MyApp.URL + '/message/send',
+        body: jsonEncode(
+            <String, String>{"chat": this.chat.uuid, "text": message.text}),
+        headers: <String, String>{
+          'Content-Type': 'application/json; charset=UTF-8',
+          'user_token': token
+        });
   }
 
   Future<void> _getFirstData(String dhatId) async {
-      String token = await read_storage('token');
+    String token = await read_storage('token');
 
-      var user = await http.get(
-          MyApp.URL +
-              '/user/info/own',
-          headers: <String, String>{
-            'Content-Type': 'application/json; charset=UTF-8',
-            'user_token': token
-          });
+    var user = await http.get(MyApp.URL + '/user/info/own',
+        headers: <String, String>{
+          'Content-Type': 'application/json; charset=UTF-8',
+          'user_token': token
+        });
 
-      var chat = await http.get(
-          MyApp.URL +
-              '/chat' +
-              Uri(queryParameters: <String, String>{
-                'sel': dhatId,
-                'from': this.from.toString(),
-                'to': this.to.toString(),
-              }).toString(),
-          headers: <String, String>{
-            'Content-Type': 'application/json; charset=UTF-8',
-            'user_token': token
-          });
+    var chat = await http.get(
+        MyApp.URL +
+            '/chat' +
+            Uri(queryParameters: <String, String>{
+              'sel': dhatId,
+              'from': this.from.toString(),
+              'to': this.to.toString(),
+            }).toString(),
+        headers: <String, String>{
+          'Content-Type': 'application/json; charset=UTF-8',
+          'user_token': token
+        });
 
     if (chat.body == "null") {
       return;
     }
-    
-      var a = chatFromJson(chat.body);
-      var b = userFromJson(user.body);
 
-      a.messages = new List.from(a.messages.reversed);
+    var a = chatFromJson(chat.body);
+    var b = userFromJson(user.body);
 
-      this.chat = a;
-      this.user.uid = b.uuid;
-      this.user.firstName = b.userInfo.firstName;
-      this.user.lastName = b.userInfo.lastName;
-      this.user.name = b.name;
-      this.user.avatar = b.userInfo.avatarUrl;
-      this.Users[this.user.uid] = this.user;
+    a.messages = new List.from(a.messages.reversed);
+
+    this.chat = a;
+    this.user.uid = b.uuid;
+    this.user.firstName = b.userInfo.firstName;
+    this.user.lastName = b.userInfo.lastName;
+    this.user.name = b.name;
+    this.user.avatar = b.userInfo.avatarUrl;
+    this.Users[this.user.uid] = this.user;
   }
 
   Future<void> _scrollLoadMessages() async {
-      String token = await read_storage('token');
+    String token = await read_storage('token');
 
-      var user = await http.get(
-          MyApp.URL +
-              '/user/info/own',
-          headers: <String, String>{
-            'Content-Type': 'application/json; charset=UTF-8',
-            'user_token': token
-          });
+    var user = await http.get(MyApp.URL + '/user/info/own',
+        headers: <String, String>{
+          'Content-Type': 'application/json; charset=UTF-8',
+          'user_token': token
+        });
 
-      var chat = await http.get(
-          MyApp.URL +
-              '/messages' +
-              Uri(queryParameters: <String, String>{
-                'sel': this.chat.uuid,
-                'from': this.from.toString(),
-                'to': this.to.toString(),
-              }).toString(),
-          headers: <String, String>{
-            'Content-Type': 'application/json; charset=UTF-8',
-            'user_token': token
-          });
+    var chat = await http.get(
+        MyApp.URL +
+            '/messages' +
+            Uri(queryParameters: <String, String>{
+              'sel': this.chat.uuid,
+              'from': this.from.toString(),
+              'to': this.to.toString(),
+            }).toString(),
+        headers: <String, String>{
+          'Content-Type': 'application/json; charset=UTF-8',
+          'user_token': token
+        });
 
+    if (chat.body == "null") {
+      return;
+    }
 
-        if (chat.body == "null") {
-          return;
-        }
+    var a = messageArrayFromJson(chat.body);
+    if (a.length == 0) {
+      this.loadedOldMessages = true;
+      return;
+    }
 
-      var a = messageArrayFromJson(chat.body);
-      if(a.length == 0){
-        this.loaded = true;
-        return;
-      }
+    a = new List.from(a.reversed);
 
-      a = new List.from(a.reversed);
-      
-      List<ChatMessage> m = new List<ChatMessage>();
-      for(var item in a){
-        userExist(item.from);
-        m.add(new ChatMessage(
-        id: item.uuid,
-        text: item.text,
-        user: Users[item.from.uuid],
-        createdAt: item.creationDate.add(new Duration(hours: 3))));
-      }
+    List<ChatMessage> m = new List<ChatMessage>();
+    for (var item in a) {
+      userExist(item.from);
+      m.add(new ChatMessage(
+          id: item.uuid,
+          text: item.text,
+          user: Users[item.from.uuid],
+          createdAt: item.creationDate.add(new Duration(hours: 3))));
+    }
 
-      setState((){
-        this.messages = m + this.messages;
+    for (var item in m) {
+      await Future.delayed(Duration(milliseconds: 60));
+      setState(() {
+        this.messages = [item, ...this.messages];
       });
-      
+    }
 
-      this.from += m.length; 
-      this.loaded = true;
+    this.from += m.length;
+    this.loadedOldMessages = true;
   }
 }

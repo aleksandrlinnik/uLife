@@ -12,7 +12,6 @@ class Message {
         this.uuid,
         this.from,
         this.text,
-        this.checked,
         this.creationDate,
         this.updatedDate,
     });
@@ -20,7 +19,6 @@ class Message {
     String uuid;
     User from;
     String text;
-    bool checked;
     DateTime creationDate;
     DateTime updatedDate;
 
@@ -28,7 +26,6 @@ class Message {
         uuid: json["uuid"],
         from: User.fromJson(json["from"]),
         text: json["text"],
-        checked: json["checked"],
         creationDate: DateTime.parse(json["creation_date"]),
         updatedDate: DateTime.parse(json["updated_date"]),
     );
@@ -37,7 +34,6 @@ class Message {
         "uuid": uuid,
         "from": from.toJson(),
         "text": text,
-        "checked": checked,
         "creation_date": creationDate.toIso8601String(),
         "updated_date": updatedDate.toIso8601String(),
     };

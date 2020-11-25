@@ -7,6 +7,7 @@ import 'package:u_life/models/user.dart';
 import 'package:u_life/models/message.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:u_life/pages/home.dart';
 import 'dart:ui' as ui;
 import '../token.dart';
 
@@ -43,6 +44,16 @@ class _ChatMess_PageState extends State<ChatMess_Page> {
             color: MyApp.Color_text,
           ),
         ),
+        // leading: FlatButton(
+        //     child: Icon(
+        //       Icons.arrow_back,
+        //       color: MyApp.Color_text,
+        //     ),
+        //     onPressed: () {
+        //       print("sdsd");
+        //       Navigator.push(
+        //         context, MaterialPageRoute(builder: (context) => HomePage(2)));
+        //     }),
         actions: [
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
@@ -81,6 +92,7 @@ class _MessagesState extends State<Messages> {
   int to = 15;
   bool loadedOldMessages = false;
   bool loadedNewMessages = false;
+  Timer timer;
 
   void userExist(User user) {
     if (!Users.containsKey(user.uuid)) {
@@ -108,15 +120,11 @@ class _MessagesState extends State<Messages> {
       from += chat.messages.length;
       this.loadedOldMessages = true;
 
-      interval(new Duration(seconds: 3), (timer) async {
+      Timer.periodic(Duration(seconds: 5), (timer) async {
+        this.timer = timer;
         if (this.loadedOldMessages == this.loadedNewMessages) {
           this.loadedNewMessages = false;
           String token = await read_storage('token');
-
-          print(this
-                            .messages[messages.length-1]
-                            .createdAt.add(Duration(hours: -3))
-                            .toIso8601String());
           var chat = await http.get(
               MyApp.URL +
                   '/messages/unchecked' +
@@ -138,7 +146,6 @@ class _MessagesState extends State<Messages> {
             return;
           }
 
-          print(chat.body);
           var a = messageArrayFromJson(chat.body);
           if (a.length == 0) {
             this.loadedNewMessages = true;
@@ -177,6 +184,12 @@ class _MessagesState extends State<Messages> {
     super.initState();
   }
 
+  @override
+  void dispose() {
+    this.timer.cancel();
+    super.dispose();
+  }
+
   void systemMessage() {
     Timer(Duration(milliseconds: 300), () {
       if (i < 6) {
@@ -194,18 +207,6 @@ class _MessagesState extends State<Messages> {
           );
       });
     });
-  }
-
-  Timer interval(Duration duration, func)  {
-    Timer function()  {
-      Timer timer = new Timer(duration, function);
-
-       func(timer);
-
-      return timer;
-    }
-
-    return new Timer(duration, function);
   }
 
   @override

@@ -7,11 +7,9 @@ import 'package:u_life/models/user.dart';
 import 'package:u_life/models/message.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:u_life/pages/home.dart';
 import 'dart:ui' as ui;
-import '../token.dart';
-
 import '../main.dart';
+import '../token.dart';
 
 class ChatMess_Page extends StatefulWidget {
   final String id;
@@ -86,6 +84,7 @@ class _MessagesState extends State<Messages> {
 
   List<ChatMessage> messages = List<ChatMessage>();
   var m = List<ChatMessage>();
+  var sentMessages = List<ChatMessage>();
   var i = 0;
 
   int from = 0;
@@ -93,6 +92,7 @@ class _MessagesState extends State<Messages> {
   bool loadedOldMessages = false;
   bool loadedNewMessages = false;
   Timer timer;
+  DateTime lastDate;
 
   void userExist(User user) {
     if (!Users.containsKey(user.uuid)) {
@@ -119,7 +119,12 @@ class _MessagesState extends State<Messages> {
       }
       from += chat.messages.length;
       this.loadedOldMessages = true;
-
+      this.lastDate = this.messages.length == 0
+          ? this.chat.creationDate
+          : this
+              .messages[messages.length - 1]
+              .createdAt
+              .add(Duration(hours: -3));
       Timer.periodic(Duration(seconds: 5), (timer) async {
         this.timer = timer;
         if (this.loadedOldMessages == this.loadedNewMessages) {
@@ -130,12 +135,7 @@ class _MessagesState extends State<Messages> {
                   '/messages/unchecked' +
                   Uri(queryParameters: <String, String>{
                     'sel': this.chat.uuid,
-                    'last_date': this.messages.length == 0
-                        ? this.chat.creationDate.toIso8601String()
-                        : this
-                            .messages[messages.length-1]
-                            .createdAt.add(Duration(hours: -3))
-                            .toIso8601String(),
+                    'last_date': lastDate.toIso8601String(),
                   }).toString(),
               headers: <String, String>{
                 'Content-Type': 'application/json; charset=UTF-8',
@@ -155,22 +155,36 @@ class _MessagesState extends State<Messages> {
           a = new List.from(a.reversed);
 
           List<ChatMessage> m = new List<ChatMessage>();
+          List<ChatMessage> rm = new List<ChatMessage>();
           for (var item in a) {
             userExist(item.from);
+            if (item.from.uuid == this.user.uid &&
+                this.sentMessages.length != 0) {
+              for (var msg in this.sentMessages) {
+                if (msg.text == item.text) {
+                  this.messages.remove(msg);
+                  rm.add(msg);
+                }
+              }
+            }
             m.add(new ChatMessage(
                 id: item.uuid,
                 text: item.text,
                 user: Users[item.from.uuid],
                 createdAt: item.creationDate.add(new Duration(hours: 3))));
           }
-
+          this.lastDate =
+              m[m.length - 1].createdAt.add(new Duration(hours: -3));
+          this.messages.removeWhere((element) => element.id == "");
           for (var item in m) {
             await Future.delayed(Duration(milliseconds: 6));
             setState(() {
               this.messages = [...this.messages, item];
             });
           }
-
+          for (var item in rm) {
+            this.sentMessages.remove(item);
+          }
           this.from += m.length;
           this.loadedNewMessages = true;
         }
@@ -216,21 +230,40 @@ class _MessagesState extends State<Messages> {
       inverted: false,
       onSend: (ChatMessage message) {
         var f1 = _sendMessage(message);
-        Future.wait([f1]).then((_) {
-          // setState(() {
-          //   messages = [...messages, message];
-          // });
-          Timer(Duration(milliseconds: 100), () {
-            _chatViewKey.currentState.scrollController
-              ..animateTo(
-                _chatViewKey
-                    .currentState.scrollController.position.maxScrollExtent,
-                curve: Curves.easeOut,
-                duration: const Duration(milliseconds: 300),
-              );
-          });
+        setState(() {
+          message.customProperties = new Map<String, dynamic>();
+          message.customProperties["sent"] = true;
+          this.sentMessages.add(message);
+          messages = [...messages, message];
         });
+        Timer(Duration(milliseconds: 100), () {
+          _chatViewKey.currentState.scrollController
+            ..animateTo(
+              _chatViewKey
+                  .currentState.scrollController.position.maxScrollExtent,
+              curve: Curves.easeOut,
+              duration: const Duration(milliseconds: 300),
+            );
+        });
+        Future.wait([f1]).then((_) {});
       }, //отправка по энтеру
+      messageDecorationBuilder: (ChatMessage msg, bool isUser) {
+        if (msg.customProperties != null) {
+          if (msg.customProperties.containsKey("sent")) {
+            return BoxDecoration(
+                color: Colors.grey, borderRadius: new BorderRadius.circular(9));
+          }
+        }
+        return BoxDecoration(
+            color: isUser ? MyApp.Color_accent : MyApp.Color_block,
+            borderRadius: new BorderRadius.circular(9));
+      },
+      // messageBuilder: (ChatMessage msg) {
+      //   return Container();
+      // },
+      // inputFooterBuilder: (){
+      //   return Container();
+      // },
       sendOnEnter: true,
       textInputAction: TextInputAction.send,
       user: user,

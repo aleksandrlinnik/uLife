@@ -140,19 +140,19 @@ class Minerals {
     double zinc;
 
     factory Minerals.fromJson(Map<String, dynamic> json) => Minerals(
-        iron: json["iron"].toDouble(),
-        potassium: json["potassium"].toDouble(),
-        calcium: json["calcium"].toDouble(),
-        magnesium: json["magnesium"].toDouble(),
-        zinc: json["zinc"].toDouble(),
+        iron: json["Fe"].toDouble(),
+        potassium: json["K"].toDouble(),
+        calcium: json["Ca"].toDouble(),
+        magnesium: json["Mg"].toDouble(),
+        zinc: json["Zn"].toDouble(),
     );
 
     Map<String, dynamic> toJson() => {
-        "iron": iron,
-        "potassium": potassium,
-        "calcium": calcium,
-        "magnesium": magnesium,
-        "zinc": zinc,
+        "Fe": iron,
+        "K": potassium,
+        "Ca": calcium,
+        "Mg": magnesium,
+        "Zn": zinc,
     };
 }
 
@@ -288,38 +288,38 @@ class Vitamins {
     double k;
 
     factory Vitamins.fromJson(Map<String, dynamic> json) => Vitamins(
-        a: json["a"].toDouble(),
-        b: json["b"].toDouble(),
-        b1: json["b1"].toDouble(),
-        b11: json["b11"].toDouble(),
-        b12: json["b12"].toDouble(),
-        b2: json["b2"].toDouble(),
-        b3: json["b3"].toDouble(),
-        b4: json["b4"].toDouble(),
-        b5: json["b5"].toDouble(),
-        b6: json["b6"].toDouble(),
-        b7: json["b7"].toDouble(),
-        c: json["c"].toDouble(),
-        d: json["d"].toDouble(),
-        e: json["e"].toDouble(),
-        k: json["k"].toDouble(),
+        a: json["A"].toDouble(),
+        b: json["B"].toDouble(),
+        b1: json["B1"].toDouble(),
+        b11: json["B11"].toDouble(),
+        b12: json["B12"].toDouble(),
+        b2: json["B2"].toDouble(),
+        b3: json["B3"].toDouble(),
+        b4: json["B4"].toDouble(),
+        b5: json["B5"].toDouble(),
+        b6: json["B6"].toDouble(),
+        b7: json["B7"].toDouble(),
+        c: json["C"].toDouble(),
+        d: json["D"].toDouble(),
+        e: json["E"].toDouble(),
+        k: json["K"].toDouble(),
     );
 
     Map<String, dynamic> toJson() => {
-        "a": a,
-        "b": b,
-        "b1": b1,
-        "b11": b11,
-        "b12": b12,
-        "b2": b2,
-        "b3": b3,
-        "b4": b4,
-        "b5": b5,
-        "b6": b6,
-        "b7": b7,
-        "c": c,
-        "d": d,
-        "e": e,
-        "k": k,
+        "A": a,
+        "B": b,
+        "B1": b1,
+        "B11": b11,
+        "B12": b12,
+        "B2": b2,
+        "B3": b3,
+        "B4": b4,
+        "B5": b5,
+        "B6": b6,
+        "B7": b7,
+        "C": c,
+        "D": d,
+        "E": e,
+        "K": k,
     };
 }

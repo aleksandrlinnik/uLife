@@ -389,6 +389,12 @@ class _MessagesState extends State<Messages> {
     this.user.name = b.name;
     this.user.avatar = b.userInfo.avatarUrl;
     this.Users[this.user.uid] = this.user;
+    messages.add(new ChatMessage(
+        id: "",
+        user: this.user,
+        video: MyApp.URL +
+            "/file/load?path=users/Novar/9f5ddb9f6baa1d237af1d3fae894f7",
+        text: ""));
   }
 
   Future<void> _scrollLoadMessages() async {

@@ -8,40 +8,42 @@ String productsToJson(List<Product> data) =>
 
 Product productFromJson(String str) => Product.fromJson(json.decode(str));
 
+String productToJson(Product data) => json.encode(data.toJson());
+
 class Product {
-    Product({
-        this.uuid,
-        this.user,
-        this.title,
-        this.verified,
-        this.content,
-        this.other,
-        this.minerals,
-        this.vitamins,
-        this.servingSizes,
-        this.isHelpful,
-        this.standard,
-        this.equivalent,
-        this.creationDate,
-        this.updatedDate,
-    });
+  Product({
+    this.uuid,
+    this.user,
+    this.title,
+    this.verified,
+    this.content,
+    this.other,
+    this.minerals,
+    this.vitamins,
+    this.servingSizes,
+    this.isHelpful,
+    this.standard,
+    this.equivalent,
+    this.creationDate,
+    this.updatedDate,
+  });
 
-    String uuid;
-    User user;
-    String title;
-    bool verified;
-    Content content;
-    Other other;
-    Minerals minerals;
-    Vitamins vitamins;
-    dynamic servingSizes;
-    bool isHelpful;
-    double standard;
-    String equivalent;
-    DateTime creationDate;
-    DateTime updatedDate;
+  String uuid;
+  User user;
+  String title;
+  bool verified;
+  Content content;
+  Other other;
+  Minerals minerals;
+  Vitamins vitamins;
+  dynamic servingSizes;
+  bool isHelpful;
+  double standard;
+  String equivalent;
+  DateTime creationDate;
+  DateTime updatedDate;
 
-    factory Product.fromJson(Map<String, dynamic> json) => Product(
+  factory Product.fromJson(Map<String, dynamic> json) => Product(
         uuid: json["uuid"],
         user: User.fromJson(json["user"]),
         title: json["title"],
@@ -56,9 +58,9 @@ class Product {
         equivalent: json["equivalent"],
         creationDate: DateTime.parse(json["creation_date"]),
         updatedDate: DateTime.parse(json["updated_date"]),
-    );
+      );
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "uuid": uuid,
         "user": user.toJson(),
         "title": title,
@@ -73,33 +75,33 @@ class Product {
         "equivalent": equivalent,
         "creation_date": creationDate.toIso8601String(),
         "updated_date": updatedDate.toIso8601String(),
-    };
+      };
 }
 
 class Content {
-    Content({
-        this.kcal,
-        this.proteins,
-        this.fats,
-        this.mono,
-        this.poly,
-        this.saturated,
-        this.carbohydrates,
-        this.saccharide,
-        this.alimentaryFiber,
-    });
+  Content({
+    this.kcal,
+    this.proteins,
+    this.fats,
+    this.mono,
+    this.poly,
+    this.saturated,
+    this.carbohydrates,
+    this.saccharide,
+    this.alimentaryFiber,
+  });
 
-    int kcal;
-    double proteins;
-    double fats;
-    double mono;
-    double poly;
-    double saturated;
-    double carbohydrates;
-    double saccharide;
-    double alimentaryFiber;
+  int kcal;
+  double proteins;
+  double fats;
+  double mono;
+  double poly;
+  double saturated;
+  double carbohydrates;
+  double saccharide;
+  double alimentaryFiber;
 
-    factory Content.fromJson(Map<String, dynamic> json) => Content(
+  factory Content.fromJson(Map<String, dynamic> json) => Content(
         kcal: json["kcal"],
         proteins: json["proteins"].toDouble(),
         fats: json["fats"].toDouble(),
@@ -109,9 +111,9 @@ class Content {
         carbohydrates: json["carbohydrates"].toDouble(),
         saccharide: json["saccharide"].toDouble(),
         alimentaryFiber: json["alimentary_fiber"].toDouble(),
-    );
+      );
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "kcal": kcal,
         "proteins": proteins,
         "fats": fats,
@@ -121,173 +123,173 @@ class Content {
         "carbohydrates": carbohydrates,
         "saccharide": saccharide,
         "alimentary_fiber": alimentaryFiber,
-    };
+      };
 }
 
 class Minerals {
-    Minerals({
-        this.iron,
-        this.potassium,
-        this.calcium,
-        this.magnesium,
-        this.zinc,
-    });
+  Minerals({
+    this.iron,
+    this.potassium,
+    this.calcium,
+    this.magnesium,
+    this.zinc,
+  });
 
-    double iron;
-    double potassium;
-    double calcium;
-    double magnesium;
-    double zinc;
+  double iron;
+  double potassium;
+  double calcium;
+  double magnesium;
+  double zinc;
 
-    factory Minerals.fromJson(Map<String, dynamic> json) => Minerals(
+  factory Minerals.fromJson(Map<String, dynamic> json) => Minerals(
         iron: json["Fe"].toDouble(),
         potassium: json["K"].toDouble(),
         calcium: json["Ca"].toDouble(),
         magnesium: json["Mg"].toDouble(),
         zinc: json["Zn"].toDouble(),
-    );
+      );
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "Fe": iron,
         "K": potassium,
         "Ca": calcium,
         "Mg": magnesium,
         "Zn": zinc,
-    };
+      };
 }
 
 class Other {
-    Other({
-        this.cellulose,
-        this.cholesterol,
-        this.alcohol,
-        this.water,
-        this.salt,
-        this.sodium,
-    });
+  Other({
+    this.cellulose,
+    this.cholesterol,
+    this.alcohol,
+    this.water,
+    this.salt,
+    this.sodium,
+  });
 
-    double cellulose;
-    double cholesterol;
-    double alcohol;
-    double water;
-    double salt;
-    double sodium;
+  double cellulose;
+  double cholesterol;
+  double alcohol;
+  double water;
+  double salt;
+  double sodium;
 
-    factory Other.fromJson(Map<String, dynamic> json) => Other(
+  factory Other.fromJson(Map<String, dynamic> json) => Other(
         cellulose: json["cellulose"].toDouble(),
         cholesterol: json["cholesterol"].toDouble(),
         alcohol: json["alcohol"].toDouble(),
         water: json["water"].toDouble(),
         salt: json["salt"].toDouble(),
         sodium: json["sodium"].toDouble(),
-    );
+      );
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "cellulose": cellulose,
         "cholesterol": cholesterol,
         "alcohol": alcohol,
         "water": water,
         "salt": salt,
         "sodium": sodium,
-    };
+      };
 }
 
 class User {
-    User({
-        this.uuid,
-        this.name,
-        this.userInfo,
-        this.creationDate,
-        this.updatedDate,
-    });
+  User({
+    this.uuid,
+    this.name,
+    this.userInfo,
+    this.creationDate,
+    this.updatedDate,
+  });
 
-    String uuid;
-    String name;
-    UserInfo userInfo;
-    DateTime creationDate;
-    DateTime updatedDate;
+  String uuid;
+  String name;
+  UserInfo userInfo;
+  DateTime creationDate;
+  DateTime updatedDate;
 
-    factory User.fromJson(Map<String, dynamic> json) => User(
+  factory User.fromJson(Map<String, dynamic> json) => User(
         uuid: json["uuid"],
         name: json["name"],
         userInfo: UserInfo.fromJson(json["user_info"]),
         creationDate: DateTime.parse(json["creation_date"]),
         updatedDate: DateTime.parse(json["updated_date"]),
-    );
+      );
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "uuid": uuid,
         "name": name,
         "user_info": userInfo.toJson(),
         "creation_date": creationDate.toIso8601String(),
         "updated_date": updatedDate.toIso8601String(),
-    };
+      };
 }
 
 class UserInfo {
-    UserInfo({
-        this.uuid,
-        this.firstName,
-        this.lastName,
-        this.avatarUrl,
-    });
+  UserInfo({
+    this.uuid,
+    this.firstName,
+    this.lastName,
+    this.avatarUrl,
+  });
 
-    String uuid;
-    String firstName;
-    String lastName;
-    String avatarUrl;
+  String uuid;
+  String firstName;
+  String lastName;
+  String avatarUrl;
 
-    factory UserInfo.fromJson(Map<String, dynamic> json) => UserInfo(
+  factory UserInfo.fromJson(Map<String, dynamic> json) => UserInfo(
         uuid: json["uuid"],
         firstName: json["first_name"],
         lastName: json["last_name"],
         avatarUrl: json["avatar_url"],
-    );
+      );
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "uuid": uuid,
         "first_name": firstName,
         "last_name": lastName,
         "avatar_url": avatarUrl,
-    };
+      };
 }
 
 class Vitamins {
-    Vitamins({
-        this.a,
-        this.b,
-        this.b1,
-        this.b11,
-        this.b12,
-        this.b2,
-        this.b3,
-        this.b4,
-        this.b5,
-        this.b6,
-        this.b7,
-        this.c,
-        this.d,
-        this.e,
-        this.k,
-    });
+  Vitamins({
+    this.a,
+    this.b,
+    this.b1,
+    this.b11,
+    this.b12,
+    this.b2,
+    this.b3,
+    this.b4,
+    this.b5,
+    this.b6,
+    this.b7,
+    this.c,
+    this.d,
+    this.e,
+    this.k,
+  });
 
-    double a;
-    double b;
-    double b1;
-    double b11;
-    double b12;
-    double b2;
-    double b3;
-    double b4;
-    double b5;
-    double b6;
-    double b7;
-    double c;
-    double d;
-    double e;
-    double k;
+  double a;
+  double b;
+  double b1;
+  double b11;
+  double b12;
+  double b2;
+  double b3;
+  double b4;
+  double b5;
+  double b6;
+  double b7;
+  double c;
+  double d;
+  double e;
+  double k;
 
-    factory Vitamins.fromJson(Map<String, dynamic> json) => Vitamins(
+  factory Vitamins.fromJson(Map<String, dynamic> json) => Vitamins(
         a: json["A"].toDouble(),
         b: json["B"].toDouble(),
         b1: json["B1"].toDouble(),
@@ -303,9 +305,9 @@ class Vitamins {
         d: json["D"].toDouble(),
         e: json["E"].toDouble(),
         k: json["K"].toDouble(),
-    );
+      );
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "A": a,
         "B": b,
         "B1": b1,
@@ -321,5 +323,5 @@ class Vitamins {
         "D": d,
         "E": e,
         "K": k,
-    };
+      };
 }

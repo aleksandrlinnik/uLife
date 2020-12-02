@@ -36,6 +36,7 @@ dependencies:
   charts_flutter: ^0.9.0
   intl:
   dash_chat: ^1.1.15
+  audioplayers: ^0.17.0
 
 dev_dependencies:
   flutter_test:

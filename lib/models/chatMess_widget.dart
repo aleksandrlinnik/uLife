@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:dash_chat/dash_chat.dart';
@@ -10,6 +11,10 @@ import 'package:http/http.dart' as http;
 import 'dart:ui' as ui;
 import '../main.dart';
 import '../token.dart';
+import 'package:flutter/widgets.dart';
+import 'package:audioplayers/audio_cache.dart';
+import 'package:audioplayers/audioplayers.dart';
+import 'player_widget.dart';
 
 class ChatMess_Page extends StatefulWidget {
   final String id;
@@ -226,6 +231,13 @@ class _MessagesState extends State<Messages> {
   @override
   Widget build(BuildContext context) {
     return DashChat(
+      messageImageBuilder: (String url, [message]) {
+        return Container(
+          child: PlayerWidget(
+              url:
+                  "http://194-67-109-92.cloudvps.regruhosting.ru:29013/file/load/dzharo-hanza_-_viski-kola-koroleva-tancpola.mp3"),
+        );
+      },
       key: _chatViewKey,
       inverted: false,
       onSend: (ChatMessage message) {
@@ -392,8 +404,8 @@ class _MessagesState extends State<Messages> {
     messages.add(new ChatMessage(
         id: "",
         user: this.user,
-        video: MyApp.URL +
-            "/file/load?path=users/Novar/9f5ddb9f6baa1d237af1d3fae894f7",
+        image:
+            "https://194-67-109-92.cloudvps.regruhosting.ru:29013/file/load?path=users/Novar/9f5ddb9f6baa1d237af1d3fae894f7",
         text: ""));
   }
 

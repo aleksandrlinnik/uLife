@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/rendering.dart' show debugPaintSizeEnabled;
 import 'package:flutter/material.dart';
@@ -9,7 +8,7 @@ class MyHttpOverrides extends HttpOverrides {
   @override
   HttpClient createHttpClient(SecurityContext context) {
     return super.createHttpClient(context)
-    ..connectionTimeout = Duration(minutes: 1)
+      ..connectionTimeout = Duration(minutes: 1)
       ..badCertificateCallback =
           (X509Certificate cert, String host, int port) => true;
   }
@@ -17,7 +16,7 @@ class MyHttpOverrides extends HttpOverrides {
 
 void main() {
   debugPaintSizeEnabled = false;
-  AudioPlayer.logEnabled = true;
+  AudioPlayer.logEnabled = false;
   // return runApp(MyApp());
   HttpOverrides.global = new MyHttpOverrides();
   return runApp(new MyApp());

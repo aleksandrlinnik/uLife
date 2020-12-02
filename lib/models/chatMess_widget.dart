@@ -1,15 +1,17 @@
 import 'dart:async';
-import 'dart:math';
-
+import 'dart:io';
+import 'dart:convert';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:dash_chat/dash_chat.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:u_life/models/chat.dart';
-import 'package:u_life/models/chat_Input.dart';
 import 'package:u_life/models/user.dart';
 import 'package:u_life/models/message.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'dart:ui' as ui;
+import 'package:uuid/uuid.dart';
 import '../main.dart';
 import '../token.dart';
 import 'package:flutter/widgets.dart';
@@ -17,6 +19,8 @@ import 'package:audioplayers/audio_cache.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'player_widget.dart';
 import 'ulife_dash_chat.dart';
+import 'package:record/record.dart';
+import 'package:http_parser/src/media_type.dart';
 
 class ChatMess_Page extends StatefulWidget {
   final String id;
@@ -100,6 +104,7 @@ class _MessagesState extends State<Messages> {
   bool loadedNewMessages = false;
   Timer timer;
   DateTime lastDate;
+  String voice;
 
   void userExist(User user) {
     if (!Users.containsKey(user.uuid)) {
@@ -118,11 +123,27 @@ class _MessagesState extends State<Messages> {
     f1.whenComplete(() {
       for (var item in chat.messages) {
         userExist(item.from);
-        messages.add(new ChatMessage(
-            id: item.uuid,
-            text: item.text,
-            user: Users[item.from.uuid],
-            createdAt: item.creationDate.add(new Duration(hours: 3))));
+        ChatMessage m;
+        if (item.data.type != "text") {
+          m = new ChatMessage(
+              id: item.uuid,
+              text: "",
+              image: item.data.data,
+              customProperties: new Map<String, dynamic>()
+                ..["type"] = item.data.type,
+              user: Users[item.from.uuid],
+              createdAt: item.creationDate.add(new Duration(hours: 3)));
+        } else {
+          m = new ChatMessage(
+              id: item.uuid,
+              text: item.data.data,
+              customProperties: new Map<String, dynamic>()
+                ..["type"] = item.data.type,
+              user: Users[item.from.uuid],
+              createdAt: item.creationDate.add(new Duration(hours: 3)));
+        }
+
+        messages.add(m);
       }
       from += chat.messages.length;
       this.loadedOldMessages = true;
@@ -168,7 +189,7 @@ class _MessagesState extends State<Messages> {
             if (item.from.uuid == this.user.uid &&
                 this.sentMessages.length != 0) {
               for (var msg in this.sentMessages) {
-                if (msg.text == item.text) {
+                if (msg.text == item.data.data) {
                   this.messages.remove(msg);
                   rm.add(msg);
                 }
@@ -176,7 +197,9 @@ class _MessagesState extends State<Messages> {
             }
             m.add(new ChatMessage(
                 id: item.uuid,
-                text: item.text,
+                text: item.data.data,
+                customProperties: new Map<String, dynamic>()
+                  ..["type"] = item.data.type,
                 user: Users[item.from.uuid],
                 createdAt: item.creationDate.add(new Duration(hours: 3))));
           }
@@ -185,6 +208,10 @@ class _MessagesState extends State<Messages> {
           this.messages.removeWhere((element) => element.id == "");
           for (var item in m) {
             await Future.delayed(Duration(milliseconds: 6));
+            if (item.customProperties["type"] != "text") {
+              item.image = item.text;
+              item.text = '';
+            }
             setState(() {
               this.messages = [...this.messages, item];
             });
@@ -235,7 +262,7 @@ class _MessagesState extends State<Messages> {
     return UlifeDashChat(
       messageImageBuilder: (String url, [message]) {
         return Container(
-          child: PlayerWidget(url: url),
+          child: PlayerWidget(url: MyApp.URL + "/file/load/" + url),
         );
       },
       key: _chatViewKey,
@@ -245,6 +272,7 @@ class _MessagesState extends State<Messages> {
         setState(() {
           message.customProperties = new Map<String, dynamic>();
           message.customProperties["sent"] = true;
+          message.customProperties["type"] = "text";
           this.sentMessages.add(message);
           messages = [...messages, message];
         });
@@ -346,10 +374,67 @@ class _MessagesState extends State<Messages> {
                 print("snaiper");
               }),
           onLongPressStart: (LongPressStartDetails lpsd) async {
-            print("Start");
+            Directory appDocDirectory =
+                await getApplicationDocumentsDirectory();
+
+            var ex = await Directory(appDocDirectory.path + "/tmp").exists();
+
+            if (!ex) {
+              await Directory(appDocDirectory.path + '/tmp')
+                  .create()
+                  .then((Directory directory) {
+                print(directory.path);
+              });
+            }
+
+            bool result = await Record.hasPermission();
+            if (result) {
+              var uuid = Uuid().v1();
+              // Start recording
+              this.voice = appDocDirectory.path + '/tmp/' + uuid + '.m4a';
+              await Record.start(
+                path: this.voice, // required
+                encoder: AudioEncoder.AAC_HE, // by default
+                bitRate: 128000, // by default
+                samplingRate: 44100, // by default
+              );
+            }
           },
           onLongPressEnd: (LongPressEndDetails lped) async {
-            print("Stop");
+            // Stop recording
+            await Record.stop();
+
+            bool isRecording = await Record.isRecording();
+            
+
+            String token = await read_storage('token');
+
+            var formData = FormData.fromMap({
+              'file': await MultipartFile.fromFile(this.voice,
+                  filename: this.voice.split("/").last)
+            });
+
+            var dio = Dio();
+            dio.options.headers["user_token"] = token;
+
+            var response = new Response(); //Response from Dio
+            response =
+                await dio.put(MyApp.URL + "/file/upload", data: formData);
+
+            String path = response.data["path"];
+
+            Directory appDocDirectory =
+                await getApplicationDocumentsDirectory();
+            final dir = Directory(appDocDirectory.path + "/tmp");
+            dir.deleteSync(recursive: true);
+
+            ChatMessage message = new ChatMessage(
+                user: this.user,
+                text: path,
+                customProperties: new Map<String, dynamic>());
+            message.customProperties["type"] = "voice";
+
+            var f1 = _sendMessage(message);
           },
         ),
         IconButton(
@@ -366,13 +451,25 @@ class _MessagesState extends State<Messages> {
 
   Future<void> _sendMessage(ChatMessage message) async {
     String token = await read_storage('token');
+    String type = message.customProperties["type"];
+    if (message.customProperties != null) {
+      if (!message.customProperties.containsKey("type")) {
+        return;
+      }
+    } else {
+      return;
+    }
     var mes = await http.post(MyApp.URL + '/message/send',
-        body: jsonEncode(
-            <String, String>{"chat": this.chat.uuid, "text": message.text}),
+        body: jsonEncode(<String, String>{
+          "chat": this.chat.uuid,
+          "type": type,
+          "data": message.text
+        }),
         headers: <String, String>{
           'Content-Type': 'application/json; charset=UTF-8',
           'user_token': token
         });
+    //TODO можно добавить сообщение при удачной отправке
   }
 
   Future<void> _getFirstData(String dhatId) async {
@@ -413,12 +510,12 @@ class _MessagesState extends State<Messages> {
     this.user.name = b.name;
     this.user.avatar = b.userInfo.avatarUrl;
     this.Users[this.user.uid] = this.user;
-    messages.add(new ChatMessage(
-        id: "",
-        user: this.user,
-        image: MyApp.URL +
-            "/file/load/users/Novar/9f5ddb9f6baa1d237af1d3fae894f7.mp3",
-        text: ""));
+    // messages.add(new ChatMessage(
+    //     id: "",
+    //     user: this.user,
+    //     image: MyApp.URL +
+    //         "/file/load/users/Novar/f86e9f5d7473102a2875c27c507539.m4a",
+    //     text: ""));
   }
 
   Future<void> _scrollLoadMessages() async {
@@ -460,13 +557,19 @@ class _MessagesState extends State<Messages> {
       userExist(item.from);
       m.add(new ChatMessage(
           id: item.uuid,
-          text: item.text,
+          customProperties: new Map<String, dynamic>()
+            ..["type"] = item.data.type,
+          text: item.data.data,
           user: Users[item.from.uuid],
           createdAt: item.creationDate.add(new Duration(hours: 3))));
     }
 
     for (var item in m) {
       await Future.delayed(Duration(milliseconds: 60));
+      if (item.customProperties["type"] != "text") {
+        item.image = item.text;
+        item.text = '';
+      }
       setState(() {
         this.messages = [item, ...this.messages];
       });

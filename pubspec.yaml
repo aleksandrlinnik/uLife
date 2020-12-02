@@ -37,6 +37,10 @@ dependencies:
   intl:
   dash_chat: ^1.1.15
   audioplayers: ^0.17.0
+  record: ^1.0.2
+  uuid: ^2.2.2
+  path_provider: ^1.6.24
+  dio: ^3.0.10
 
 dev_dependencies:
   flutter_test:

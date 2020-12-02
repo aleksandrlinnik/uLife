@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:dash_chat/dash_chat.dart';
 import 'package:u_life/models/chat.dart';
+import 'package:u_life/models/chat_Input.dart';
 import 'package:u_life/models/user.dart';
 import 'package:u_life/models/message.dart';
 import 'dart:convert';
@@ -15,6 +16,7 @@ import 'package:flutter/widgets.dart';
 import 'package:audioplayers/audio_cache.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'player_widget.dart';
+import 'ulife_dash_chat.dart';
 
 class ChatMess_Page extends StatefulWidget {
   final String id;
@@ -230,12 +232,10 @@ class _MessagesState extends State<Messages> {
 
   @override
   Widget build(BuildContext context) {
-    return DashChat(
+    return UlifeDashChat(
       messageImageBuilder: (String url, [message]) {
         return Container(
-          child: PlayerWidget(
-              url:
-                  "http://194-67-109-92.cloudvps.regruhosting.ru:29013/file/load/dzharo-hanza_-_viski-kola-koroleva-tancpola.mp3"),
+          child: PlayerWidget(url: url),
         );
       },
       key: _chatViewKey,
@@ -270,17 +270,13 @@ class _MessagesState extends State<Messages> {
             color: isUser ? MyApp.Color_accent : MyApp.Color_block,
             borderRadius: new BorderRadius.circular(9));
       },
-      // messageBuilder: (ChatMessage msg) {
-      //   return Container();
-      // },
-      // inputFooterBuilder: (){
-      //   return Container();
-      // },
+
       sendOnEnter: true,
       textInputAction: TextInputAction.send,
       user: user,
-      inputDecoration:
-          InputDecoration.collapsed(hintText: "Начните вводить Ваше сообщение"),
+      inputDecoration: InputDecoration.collapsed(
+          hintText: "Начните вводить Ваше сообщение",
+          hintStyle: TextStyle(color: MyApp.Color_text60)),
       inputCursorColor: MyApp.Color_text,
       dateFormat: DateFormat('dd MMM yyyy'),
       timeFormat: DateFormat('HH:mm'),
@@ -340,6 +336,22 @@ class _MessagesState extends State<Messages> {
       shouldShowLoadEarlier: false,
       showTraillingBeforeSend: true,
       trailing: <Widget>[
+        GestureDetector(
+          child: IconButton(
+              icon: Icon(
+                Icons.mic,
+                color: MyApp.Color_text,
+              ),
+              onPressed: () async {
+                print("snaiper");
+              }),
+          onLongPressStart: (LongPressStartDetails lpsd) async {
+            print("Start");
+          },
+          onLongPressEnd: (LongPressEndDetails lped) async {
+            print("Stop");
+          },
+        ),
         IconButton(
             icon: Icon(
               Icons.photo,
@@ -404,8 +416,8 @@ class _MessagesState extends State<Messages> {
     messages.add(new ChatMessage(
         id: "",
         user: this.user,
-        image:
-            "https://194-67-109-92.cloudvps.regruhosting.ru:29013/file/load?path=users/Novar/9f5ddb9f6baa1d237af1d3fae894f7",
+        image: MyApp.URL +
+            "/file/load/users/Novar/9f5ddb9f6baa1d237af1d3fae894f7.mp3",
         text: ""));
   }
 

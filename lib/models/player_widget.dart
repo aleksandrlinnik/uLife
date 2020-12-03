@@ -81,21 +81,21 @@ class _PlayerWidgetState extends State<PlayerWidget> {
               onPressed: _isPlaying ? null : () => _play(),
               iconSize: 32.0,
               icon: Icon(Icons.play_arrow),
-              color: MyApp.Color_text_button,
+              color: MyApp.Color_text60,
             ),
             IconButton(
               key: Key('pause_button'),
               onPressed: _isPlaying ? () => _pause() : null,
               iconSize: 32.0,
               icon: Icon(Icons.pause),
-              color: MyApp.Color_text_button,
+              color: MyApp.Color_text60,
             ),
             IconButton(
               key: Key('stop_button'),
               onPressed: _isPlaying || _isPaused ? () => _stop() : null,
               iconSize: 32.0,
               icon: Icon(Icons.stop),
-              color: MyApp.Color_text_button,
+              color: MyApp.Color_text60,
             ),
             IconButton(
               onPressed: _earpieceOrSpeakersToggle,
@@ -103,7 +103,7 @@ class _PlayerWidgetState extends State<PlayerWidget> {
               icon: _isPlayingThroughEarpiece
                   ? Icon(Icons.volume_up)
                   : Icon(Icons.hearing),
-              color: MyApp.Color_text_button,
+              color: MyApp.Color_text60,
             ),
           ],
         ),
@@ -138,7 +138,7 @@ class _PlayerWidgetState extends State<PlayerWidget> {
                   : _duration != null
                       ? _durationText
                       : '',
-              style: TextStyle(fontSize: 24.0, color: MyApp.Color_text_button),
+              style: TextStyle(fontSize: 12.0, color: MyApp.Color_text_button),
             ),
           ],
         ),

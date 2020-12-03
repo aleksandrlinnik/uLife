@@ -1,8 +1,11 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:u_life/models/search_products.dart';
+import 'package:u_life/pages/home.dart';
 
 import '../main.dart';
 import '../token.dart';
@@ -16,13 +19,26 @@ class Product_Page extends StatefulWidget {
 }
 
 class _Product_PageState extends State<Product_Page> {
+  final TextEditingController _weight = new TextEditingController();
+
   var _value = '9';
-  static Product info_product;
+  Product info_product = Product(
+      title: "Загрузка...",
+      content: new Content(),
+      other: new Other(),
+      minerals: Minerals(),
+      vitamins: Vitamins());
+
+  Product etalon_product = Product(
+      title: "Загрузка...",
+      content: new Content(),
+      other: new Other(),
+      minerals: Minerals(),
+      vitamins: Vitamins());
 
   _Product_PageState(String id) {
     final f = getproduct_info(id);
     f.then((_) {
-      print('good');
       setState(() {});
     });
   }
@@ -99,8 +115,8 @@ class _Product_PageState extends State<Product_Page> {
           'user_token': token
         });
     print(g.body);
-    var f = productFromJson(g.body);
-    _Product_PageState.info_product = f;
+    this.info_product = productFromJson(g.body);
+    this.etalon_product = productFromJson(g.body);
   }
 
   Widget verification(bool i) {
@@ -148,7 +164,7 @@ class _Product_PageState extends State<Product_Page> {
                     Expanded(
                       flex: 10,
                       child: Text(
-                        info_product.title.toString(),
+                        this.info_product.title.toString(),
                         style: TextStyle(color: MyApp.Color_text, fontSize: 18),
                       ),
                     ),
@@ -182,7 +198,20 @@ class _Product_PageState extends State<Product_Page> {
               child: Column(
                 children: [
                   TextField(
-                    controller: null,
+                    onChanged: (String value) async {
+                      setState(() {
+                        var standart = this.info_product.standard;
+                        standart = double.parse(value) / standart;
+                        int fac = pow(10, 2);
+                        print(standart);
+                        this.info_product.other.cholesterol = double.parse(
+                            (this.etalon_product.other.cholesterol * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.content.mono =
+                            (this.etalon_product.content.mono * standart);
+                      });
+                    },
+                    controller: _weight,
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
                         labelText: 'Размер порции',
@@ -200,7 +229,7 @@ class _Product_PageState extends State<Product_Page> {
                         fontFamily: 'Open Sans',
                       ),
                       items: [
-                        DropdownMenuItem(
+                        /*DropdownMenuItem(
                           value: "1",
                           child: Text(
                             "супер-большая",
@@ -241,7 +270,7 @@ class _Product_PageState extends State<Product_Page> {
                           child: Text(
                             "ломтик",
                           ),
-                        ),
+                        ),*/
                         DropdownMenuItem(
                           value: "9",
                           child: Text(
@@ -273,9 +302,48 @@ class _Product_PageState extends State<Product_Page> {
                   ),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(18.0)),
-                  onPressed: () {
-                    _showErrorDialog('ОЙ...',
-                        'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+                  onPressed: () async {
+                    if (_weight.text.isEmpty ||
+                        double.parse(_weight.text) == 0) {
+                      _showErrorDialog('Обратите внимание',
+                          'Нельяз добавить продукт вес которого меньше или равен нулю единиц измерения.');
+                    } else {
+                      String token = await read_storage('token');
+                      var food_diary_create = await http.post(
+                          MyApp.URL + '/food_diary/create',
+                          headers: <String, String>{
+                            'Content-Type': 'application/json; charset=UTF-8',
+                            'user_token': token
+                          },
+                          body: productToJson(this.info_product));
+                      Map<String, dynamic> respons;
+                      try {
+                        respons = jsonDecode(food_diary_create.body);
+                      } catch (e) {
+                        print('Error jsonDecode: ' + e.toString());
+                      }
+                      try {
+                        if (food_diary_create.statusCode == 200) {
+                          if (respons["message"] ==
+                              "food diary has been created") {
+                            Navigator.pushAndRemoveUntil(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => HomePage(0)),
+                                ModalRoute.withName("/Home"));
+                          } else {
+                            _showErrorDialog('Возникла ошибка',
+                                'Странный какой то продук: он как бы есть, но его как бы нет. Мы пытались сохранить, но что-то пошло не по плану');
+                          }
+                        }
+                        if (food_diary_create.statusCode > 299 &&
+                            food_diary_create.statusCode < 600) {
+                          _showErrorDialog('Возникла ошибка', respons["error"]);
+                        }
+                      } catch (e) {
+                        print('Error server' + e.toString());
+                      }
+                    }
                   })),
           Container(
             margin: EdgeInsets.all(10.0),

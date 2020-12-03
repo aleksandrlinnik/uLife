@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:dash_chat/dash_chat.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:u_life/models/chat.dart';
 import 'package:u_life/models/user.dart';
@@ -20,7 +21,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'player_widget.dart';
 import 'ulife_dash_chat.dart';
 import 'package:record/record.dart';
-import 'package:http_parser/src/media_type.dart';
+import 'package:transparent_image/transparent_image.dart';
 
 class ChatMess_Page extends StatefulWidget {
   final String id;
@@ -260,10 +261,85 @@ class _MessagesState extends State<Messages> {
   @override
   Widget build(BuildContext context) {
     return UlifeDashChat(
-      messageImageBuilder: (String url, [message]) {
-        return Container(
-          child: PlayerWidget(url: MyApp.URL + "/file/load/" + url),
+      onLongPressMessage: (ChatMessage message) async {
+        showDialog<void>(
+          context: context,
+          barrierDismissible: false, // user must tap button!
+          builder: (BuildContext context) {
+            return AlertDialog(
+              backgroundColor: MyApp.Color_background,
+              title: Text(
+                'Сообщение',
+                style: TextStyle(
+                    color: MyApp.Color_text, fontWeight: FontWeight.bold),
+              ),
+              content: SingleChildScrollView(
+                child: ListBody(
+                  children: <Widget>[
+                    Text('Выберите нужное действие.',
+                        style: TextStyle(color: MyApp.Color_text)),
+                  ],
+                ),
+              ),
+              actions: <Widget>[
+                FlatButton(
+                  textColor: MyApp.Color_accent,
+                  onPressed: () {
+                    Navigator.of(context, rootNavigator: true).pop('dialog');
+                  },
+                  child: Text('Изменить'),
+                ),
+                FlatButton(
+                  textColor: MyApp.Color_accent,
+                  onPressed: () {
+                    Navigator.of(context, rootNavigator: true).pop('dialog');
+                  },
+                  child: Text('Удалить'),
+                ),
+                FlatButton(
+                  textColor: MyApp.Color_accent,
+                  onPressed: () {
+                    ChatMessage message = new ChatMessage(
+                        user: this.user,
+                        text: "",
+                        image:
+                            "https://avatars.mds.yandex.net/get-zen_doc/53963/pub_5accf5242394dfca464f088a_5accf77d57906afe5de7457e/scale_1200",
+                        customProperties: new Map<String, dynamic>());
+                    message.customProperties["type"] = "image";
+                    this.messages.add(message);
+                    Navigator.of(context, rootNavigator: true).pop('dialog');
+                  },
+                  child: Text('Закрыть'),
+                ),
+              ],
+            );
+          },
         );
+      },
+      messageImageBuilder: (String url, [message]) {
+        if (message.customProperties["type"] == "image") {
+          return Padding(
+            padding: EdgeInsets.only(top: 10.0, bottom: 10.0),
+            child: FadeInImage.memoryNetwork(
+              height: MediaQuery.of(context).size.height * 0.3,
+              width: MediaQuery.of(context).size.width * 0.7,
+              fit: BoxFit.contain,
+              placeholder: kTransparentImage,
+              image: message.image.split("/").first != "http" ||
+                      message.image.split("/").first != "https"
+                  ? MyApp.URL + "/file/load/" + message.image
+                  : message.image,
+            ),
+          );
+        }
+
+        if (message.customProperties["type"] == "voice") {
+          return Container(
+            child: PlayerWidget(url: MyApp.URL + "/file/load/" + url),
+          );
+        }
+
+        return Container(width: 0, height: 0);
       },
       key: _chatViewKey,
       inverted: false,
@@ -405,7 +481,6 @@ class _MessagesState extends State<Messages> {
             await Record.stop();
 
             bool isRecording = await Record.isRecording();
-            
 
             String token = await read_storage('token');
 
@@ -443,7 +518,36 @@ class _MessagesState extends State<Messages> {
               color: MyApp.Color_text,
             ),
             onPressed: () async {
-              print("snaiper");
+              PickedFile result = await new ImagePicker().getImage(
+                source: ImageSource.gallery,
+                imageQuality: 80,
+                maxHeight: 400,
+                maxWidth: 400,
+              );
+
+              String token = await read_storage('token');
+
+              var formData = FormData.fromMap({
+                'file': await MultipartFile.fromFile(result.path,
+                    filename: result.path.split("/").last)
+              });
+
+              var dio = Dio();
+              dio.options.headers["user_token"] = token;
+
+              var response = new Response(); //Response from Dio
+              response =
+                  await dio.put(MyApp.URL + "/file/upload", data: formData);
+
+              String path = response.data["path"];
+
+              ChatMessage message = new ChatMessage(
+                  user: this.user,
+                  text: path,
+                  customProperties: new Map<String, dynamic>());
+              message.customProperties["type"] = "image";
+
+              var f1 = _sendMessage(message);
             })
       ],
     );

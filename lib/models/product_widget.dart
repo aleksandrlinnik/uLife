@@ -14,20 +14,23 @@ import '../token.dart';
 
 class Product_Page extends StatefulWidget {
   final String id;
-  Product_Page(this.id, {Key key}) : super(key: key);
+  final String type;
+  Product_Page(this.id, this.type, {Key key}) : super(key: key);
 
   @override
-  _Product_PageState createState() => _Product_PageState(id);
+  _Product_PageState createState() => _Product_PageState(this.id, this.type);
 }
 
 class _Product_PageState extends State<Product_Page> {
   final TextEditingController _weight = new TextEditingController();
 
   var _value = '9';
-  String date;
+  DateTime date;
+  String type;
 
   Product info_product = Product(
       title: "Загрузка...",
+      standard: 100,
       content: new Content(),
       other: new Other(),
       minerals: Minerals(),
@@ -35,13 +38,16 @@ class _Product_PageState extends State<Product_Page> {
 
   Product etalon_product = Product(
       title: "Загрузка...",
+      standard: 100,
       content: new Content(),
       other: new Other(),
       minerals: Minerals(),
       vitamins: Vitamins());
 
-  _Product_PageState(String id) {
+  _Product_PageState(String id, String type) {
     final f = getproduct_info(id);
+    this.type = type;
+    this.date = new DateTime.now();
     f.then((_) {
       setState(() {});
     });
@@ -214,20 +220,21 @@ class _Product_PageState extends State<Product_Page> {
                     dateLabelText: 'Дата',
                     timeLabelText: "Время",
                     onChanged: (val) {
-                      date = val;
+                      date = DateTime.parse(val);
                     },
                     validator: (val) {
-                      date = val;
+                      //date = val;
                     },
-                    onSaved: (val) {
-                      date = val;
-                      print(val);
-                    },
+                    // onSaved: (val) {
+                    //   date = val;
+                    //   print(val);
+                    // },
                   ),
                   TextField(
                     onChanged: (String value) async {
                       setState(() {
-                        var standart = this.info_product.standard;
+                        var standart = this.etalon_product.standard;
+                        this.info_product.standard = double.parse(value);
                         standart = double.parse(value) / standart;
                         print(standart);
                         this.info_product.content.kcal =
@@ -347,6 +354,7 @@ class _Product_PageState extends State<Product_Page> {
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
                         labelText: 'Размер порции',
+                        helperText: this.info_product.standard.toString(),
                         labelStyle: TextStyle(color: MyApp.Color_text),
                         fillColor: MyApp.Color_text),
                     style: TextStyle(color: MyApp.Color_text),
@@ -447,9 +455,11 @@ class _Product_PageState extends State<Product_Page> {
                             'Content-Type': 'application/json; charset=UTF-8',
                             'user_token': token
                           },
-                          body: FoodDiary(
+                          body: foodDiaryToJson(FoodDiary(
+                              creationDate: this.date,
+                              foodType: new FoodType(name: this.type),
                               value: this
-                                  .info_product)); //, creationDate: this.date);
+                                  .info_product))); //, creationDate: this.date);
                       Map<String, dynamic> respons;
                       try {
                         respons = jsonDecode(food_diary_create.body);

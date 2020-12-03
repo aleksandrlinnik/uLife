@@ -496,7 +496,7 @@ class _MessagesState extends State<Messages> {
             response =
                 await dio.put(MyApp.URL + "/file/upload", data: formData);
 
-            String path = response.data["path"];
+            String path = response.data["ref"];
 
             Directory appDocDirectory =
                 await getApplicationDocumentsDirectory();
@@ -539,7 +539,7 @@ class _MessagesState extends State<Messages> {
               response =
                   await dio.put(MyApp.URL + "/file/upload", data: formData);
 
-              String path = response.data["path"];
+              String path = response.data["ref"];
 
               ChatMessage message = new ChatMessage(
                   user: this.user,

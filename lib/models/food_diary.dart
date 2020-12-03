@@ -34,7 +34,7 @@ class FoodDiary {
         "uuid": uuid,
         "food_type": foodType.toJson(),
         "value": value.toJson(),
-        "creation_date": creationDate.toIso8601String(),
+        "creation_date": creationDate.toUtc().toIso8601String(),
     };
 }
 

@@ -3,10 +3,15 @@ import 'package:http/http.dart' as http;
 import 'package:u_life/token.dart';
 import 'package:u_life/models/search_products.dart';
 import 'package:u_life/models/product_widget.dart';
-
 import '../main.dart';
 
 class Search extends StatelessWidget {
+  String type;
+
+  Search(String type) {
+    this.type = type;
+  }
+
   @override
   Widget build(BuildContext context) {
     return DefaultTabController(
@@ -51,7 +56,7 @@ class Search extends StatelessWidget {
           ),
         ),
         body: TabBarView(
-          children: [Favourites(), SearchList(), History()],
+          children: [Favourites(), SearchList(this.type), History()],
         ),
         backgroundColor: MyApp.Color_background,
       ),
@@ -62,11 +67,20 @@ class Search extends StatelessWidget {
 String search = '';
 
 class SearchList extends StatefulWidget {
+  String type;
+  SearchList(String type) {
+    this.type = type;
+  }
+
   @override
-  _SearchState createState() => _SearchState();
+  _SearchState createState() => _SearchState(type);
 }
 
 class _SearchState extends State<SearchList> {
+  String type;
+  _SearchState(String type) {
+    this.type = type;
+  }
   static bool search_true = false;
   static List<Product> product_list = List<Product>();
   int from = 0;
@@ -139,7 +153,7 @@ class _SearchState extends State<SearchList> {
                             context,
                             MaterialPageRoute(
                                 builder: (context) =>
-                                    Product_Page(product_list[index].uuid)));
+                                    Product_Page(product_list[index].uuid, this.type)));
                       },
                     ),
                   );
@@ -166,7 +180,7 @@ class _SearchState extends State<SearchList> {
                           context,
                           MaterialPageRoute(
                               builder: (context) =>
-                                  Product_Page(product_list[index].uuid)));
+                                  Product_Page(product_list[index].uuid, this.type)));
                     },
                   ),
                 );

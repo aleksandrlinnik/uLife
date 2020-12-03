@@ -528,7 +528,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                   Navigator.push(
                                       context,
                                       MaterialPageRoute(
-                                          builder: (context) => Search()));
+                                          builder: (context) =>
+                                              Search("breakfast")));
                                 }),
                           )
                         ],
@@ -681,7 +682,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                   Navigator.push(
                                       context,
                                       MaterialPageRoute(
-                                          builder: (context) => Search()));
+                                          builder: (context) =>
+                                              Search("first_snacks")));
                                 }),
                           )
                         ],
@@ -835,7 +837,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                   Navigator.push(
                                       context,
                                       MaterialPageRoute(
-                                          builder: (context) => Search()));
+                                          builder: (context) =>
+                                              Search("lunch")));
                                 }),
                           )
                         ],
@@ -988,7 +991,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                   Navigator.push(
                                       context,
                                       MaterialPageRoute(
-                                          builder: (context) => Search()));
+                                          builder: (context) =>
+                                              Search("second_snacks")));
                                 }),
                           )
                         ],
@@ -1143,7 +1147,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                   Navigator.push(
                                       context,
                                       MaterialPageRoute(
-                                          builder: (context) => Search()));
+                                          builder: (context) =>
+                                              Search("dinner")));
                                 }),
                           )
                         ],
@@ -1301,7 +1306,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                   Navigator.push(
                                       context,
                                       MaterialPageRoute(
-                                          builder: (context) => Search()));
+                                          builder: (context) =>
+                                              Search("additives")));
                                 }),
                           )
                         ],

@@ -28,6 +28,40 @@ class Diary_Widget extends StatefulWidget {
 
 class _Diary_WidgetState extends State<Diary_Widget> {
   List<FoodDiary> foodDiary = new List<FoodDiary>();
+  int breakfastCount = 0;
+  int firstSnacksCount = 0;
+  int lunchCount = 0;
+  int secondSnacksCount = 0;
+  int dinnerCount = 0;
+  int additivesCount = 0;
+
+  double breakfastProteins = 0;
+  double firstSnacksProteins = 0;
+  double lunchProteins = 0;
+  double secondSnacksProteins = 0;
+  double dinnerProteins = 0;
+  double additivesProteins = 0;
+
+  double breakfastFats = 0;
+  double firstSnacksFats = 0;
+  double lunchFats = 0;
+  double secondSnacksFats = 0;
+  double dinnerFats = 0;
+  double additivesFats = 0;
+
+  double breakfastCarbohydrates = 0;
+  double firstSnacksCarbohydrates = 0;
+  double lunchCarbohydrates = 0;
+  double secondSnacksCarbohydrates = 0;
+  double dinnerCarbohydrates = 0;
+  double additivesCarbohydrates = 0;
+
+  double breakfastKcal = 0;
+  double firstSnacksKcal = 0;
+  double lunchKcal = 0;
+  double secondSnackstKcal = 0;
+  double dinnerKcal = 0;
+  double additivestKcal = 0;
 
   String formattedDateD;
   String formattedDateM;
@@ -54,6 +88,47 @@ class _Diary_WidgetState extends State<Diary_Widget> {
     str +=
         '{"uuid":"dc96e8fa-3027-11eb-b41d-978a5786b26e","food_type":{"uuid":"c6a91cbc-3026-11eb-b41d-eb74779b88bf","name":"additives"},"value":{"uuid":"c768e164-2a77-11eb-8fa7-634c1c241190","user":{"uuid":"edf4a95e-28eb-11eb-86b1-23a49a225707","name":"ulife","user_info":{"uuid":"2494e960-28ec-11eb-86b1-5715fe76f81a","first_name":"ulife","last_name":"ulife","avatar_url":"http://default"},"creation_date":"2020-11-17T15:45:34Z","updated_date":"2020-11-17T15:45:34Z"},"title":"Гречка","verified":false,"content":{"kcal":343,"proteins":13.25,"fats":3.4,"mono":1.04,"poly":1.039,"saturated":0,"carbohydrates":71.5,"saccharide":0,"alimentary_fiber":0},"other":{"cellulose":10,"cholesterol":0,"alcohol":0,"water":0,"salt":0,"sodium":1},"minerals":{"Fe":0,"K":460,"Ca":0,"Mg":0,"Zn":0},"vitamins":{"A":0,"B":0,"B1":0,"B11":0,"B12":0,"B2":0,"B3":0,"B4":0,"B5":0,"B6":0,"B7":0,"C":0,"D":0,"E":0,"K":0},"serving_sizes":null,"is_helpful":false,"standard":100,"equivalent":"г.","creation_date":"2020-11-19T14:59:10Z","updated_date":"2020-11-19T15:06:38Z"},"creation_date":"2020-11-27T00:04:09Z"}]';
     this.foodDiary = foodsDiaryFromJson(str);
+
+    for (var item in this.foodDiary) {
+      if (item.foodType.name == "breakfast") {
+        this.breakfastCount++;
+        this.breakfastProteins += item.value.content.proteins;
+        this.breakfastFats += item.value.content.fats;
+        this.breakfastCarbohydrates += item.value.content.carbohydrates;
+        this.breakfastKcal += item.value.content.kcal;
+      }
+      if (item.foodType.name == "first_snacks") {
+        this.firstSnacksCount++;
+        this.firstSnacksProteins += item.value.content.proteins;
+        this.firstSnacksFats += item.value.content.fats;
+        this.firstSnacksCarbohydrates += item.value.content.carbohydrates;
+        this.firstSnacksKcal += item.value.content.kcal;
+      }
+      if (item.foodType.name == "lunch") {
+        this.lunchCount++;
+        this.lunchProteins += item.value.content.proteins;
+        this.lunchFats += item.value.content.fats;
+        this.lunchCarbohydrates += item.value.content.carbohydrates;
+        this.lunchKcal += item.value.content.kcal;
+      }
+      if (item.foodType.name == "second_snacks") {
+        this.secondSnacksCount++;
+        this.secondSnacksProteins += item.value.content.proteins;
+        this.secondSnacksFats += item.value.content.fats;
+        this.secondSnacksCarbohydrates += item.value.content.carbohydrates;
+        this.secondSnackstKcal += item.value.content.kcal;
+      }
+      if (item.foodType.name == "dinner") {
+        this.dinnerCount++;
+        this.dinnerProteins += item.value.content.proteins;
+        this.dinnerFats += item.value.content.fats;
+        this.dinnerCarbohydrates += item.value.content.carbohydrates;
+        this.dinnerKcal += item.value.content.kcal;
+      }
+      if (item.foodType.name == "additives") {
+        this.additivesCount++;
+      }
+    }
   }
 
   var size;
@@ -470,7 +545,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                '8 ед.',
+                                this.breakfastCount.toString() + ' ед.',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -482,7 +557,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                '2.7',
+                                this.breakfastProteins.toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -494,7 +569,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                '0.1',
+                                this.breakfastFats.toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -506,7 +581,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                '2.1',
+                                this.breakfastCarbohydrates.toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -518,7 +593,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                '36',
+                                this.breakfastKcal.toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -623,7 +698,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                '1 ед.',
+                                this.firstSnacksCount.toString() + ' ед.',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -635,7 +710,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                '2.7',
+                                this.firstSnacksProteins.toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -647,7 +722,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                '0.1',
+                                this.firstSnacksFats.toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -659,7 +734,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                '2.1',
+                                this.firstSnacksCarbohydrates.toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -671,7 +746,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                '36',
+                                this.firstSnacksKcal.toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -777,7 +852,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                '6 ед.',
+                                this.lunchCount.toString() + ' ед.',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -789,7 +864,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                '2.7',
+                                this.lunchProteins.toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -801,7 +876,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                '0.1',
+                                this.lunchFats.toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -813,7 +888,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                '2.1',
+                                this.lunchCarbohydrates.toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -825,7 +900,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                '36',
+                                this.lunchKcal.toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -930,7 +1005,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                '1 ед.',
+                                this.secondSnacksCount.toString() + ' ед.',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -942,7 +1017,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                '2.7',
+                                this.secondSnacksProteins.toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -954,7 +1029,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                '0.1',
+                                this.secondSnacksFats.toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -966,7 +1041,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                '2.1',
+                                this.secondSnacksCarbohydrates.toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -978,7 +1053,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                '36',
+                                this.secondSnackstKcal.toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1085,7 +1160,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                '4 ед.',
+                                this.dinnerCount.toString() + ' ед.',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1097,7 +1172,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                '2.7',
+                                this.dinnerProteins.toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1109,7 +1184,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                '0.1',
+                                this.dinnerFats.toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1121,7 +1196,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                '2.1',
+                                this.dinnerCarbohydrates.toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1133,7 +1208,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                '36',
+                                this.dinnerKcal.toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1243,7 +1318,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                '1 ед.',
+                                this.additivesCount.toString() + ' ед.',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1311,7 +1386,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                   physics: NeverScrollableScrollPhysics(),
                   itemBuilder: (BuildContext context, int index) {
                     if (this.foodDiary[index].foodType.name == "additives") {
-                      return printDiaryFood(this.foodDiary[index], additives);
+                      return printAdditives(this.foodDiary[index], additives);
                     }
                     return Container();
                   }),
@@ -1608,7 +1683,10 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- ККал',
+                            child: Text(
+                                (this.breakfastKcal + this.firstSnacksKcal)
+                                        .toString() +
+                                    ' ККал',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -2364,7 +2442,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
     }
   }
 
-  food(String size) {
+  Widget printAdditives(FoodDiary fd, String size) {
     if (size == "max" || size == null) {
       return Container(
         padding: const EdgeInsets.fromLTRB(0, 0, 0, 10),
@@ -2386,54 +2464,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                   'Гречка',
                   style: TextStyle(color: MyApp.Color_text),
                   textAlign: TextAlign.left,
-                )),
-            Container(
-              padding: const EdgeInsets.fromLTRB(0, 10, 0, 0),
-              child: Row(
-                children: [
-                  Expanded(
-                    flex: 1,
-                    child: Text(
-                      '100 гр.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 12, color: MyApp.Color_text60),
-                    ),
-                  ),
-                  Expanded(
-                    flex: 1,
-                    child: Text(
-                      '2.7',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 12, color: MyApp.Color_text60),
-                    ),
-                  ),
-                  Expanded(
-                    flex: 1,
-                    child: Text(
-                      '0.1',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 12, color: MyApp.Color_text60),
-                    ),
-                  ),
-                  Expanded(
-                    flex: 1,
-                    child: Text(
-                      '2.1',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 12, color: MyApp.Color_text60),
-                    ),
-                  ),
-                  Expanded(
-                    flex: 1,
-                    child: Text(
-                      '36',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 12, color: MyApp.Color_text60),
-                    ),
-                  ),
-                ],
-              ),
-            )
+                ))
           ],
         ),
       );

@@ -39,6 +39,21 @@ class _Diary_WidgetState extends State<Diary_Widget> {
     this.formattedDateM = DateFormat('MM').format(now);
     formattedDateM = months[formattedDateM];
     this.formattedDateY = DateFormat('yyyy').format(now);
+    var str =
+        '[{"uuid":"dc96e8fa-3027-11eb-b41d-978a5786b26e","food_type":{"uuid":"c6a91cbc-3026-11eb-b41d-eb74779b88bf","name":"breakfast"},"value":{"uuid":"c768e164-2a77-11eb-8fa7-634c1c241190","user":{"uuid":"edf4a95e-28eb-11eb-86b1-23a49a225707","name":"ulife","user_info":{"uuid":"2494e960-28ec-11eb-86b1-5715fe76f81a","first_name":"ulife","last_name":"ulife","avatar_url":"http://default"},"creation_date":"2020-11-17T15:45:34Z","updated_date":"2020-11-17T15:45:34Z"},"title":"Гречка","verified":false,"content":{"kcal":343,"proteins":13.25,"fats":3.4,"mono":1.04,"poly":1.039,"saturated":0,"carbohydrates":71.5,"saccharide":0,"alimentary_fiber":0},"other":{"cellulose":10,"cholesterol":0,"alcohol":0,"water":0,"salt":0,"sodium":1},"minerals":{"Fe":0,"K":460,"Ca":0,"Mg":0,"Zn":0},"vitamins":{"A":0,"B":0,"B1":0,"B11":0,"B12":0,"B2":0,"B3":0,"B4":0,"B5":0,"B6":0,"B7":0,"C":0,"D":0,"E":0,"K":0},"serving_sizes":null,"is_helpful":false,"standard":100,"equivalent":"г.","creation_date":"2020-11-19T14:59:10Z","updated_date":"2020-11-19T15:06:38Z"},"creation_date":"2020-11-27T00:04:09Z"},';
+    str +=
+        '{"uuid":"dc96e8fa-3027-11eb-b41d-978a5786b26e","food_type":{"uuid":"c6a91cbc-3026-11eb-b41d-eb74779b88bf","name":"first_snacks"},"value":{"uuid":"c768e164-2a77-11eb-8fa7-634c1c241190","user":{"uuid":"edf4a95e-28eb-11eb-86b1-23a49a225707","name":"ulife","user_info":{"uuid":"2494e960-28ec-11eb-86b1-5715fe76f81a","first_name":"ulife","last_name":"ulife","avatar_url":"http://default"},"creation_date":"2020-11-17T15:45:34Z","updated_date":"2020-11-17T15:45:34Z"},"title":"Гречка","verified":false,"content":{"kcal":343,"proteins":13.25,"fats":3.4,"mono":1.04,"poly":1.039,"saturated":0,"carbohydrates":71.5,"saccharide":0,"alimentary_fiber":0},"other":{"cellulose":10,"cholesterol":0,"alcohol":0,"water":0,"salt":0,"sodium":1},"minerals":{"Fe":0,"K":460,"Ca":0,"Mg":0,"Zn":0},"vitamins":{"A":0,"B":0,"B1":0,"B11":0,"B12":0,"B2":0,"B3":0,"B4":0,"B5":0,"B6":0,"B7":0,"C":0,"D":0,"E":0,"K":0},"serving_sizes":null,"is_helpful":false,"standard":100,"equivalent":"г.","creation_date":"2020-11-19T14:59:10Z","updated_date":"2020-11-19T15:06:38Z"},"creation_date":"2020-11-27T00:04:09Z"},';
+    str +=
+        '{"uuid":"dc96e8fa-3027-11eb-b41d-978a5786b26e","food_type":{"uuid":"c6a91cbc-3026-11eb-b41d-eb74779b88bf","name":"breakfast"},"value":{"uuid":"c768e164-2a77-11eb-8fa7-634c1c241190","user":{"uuid":"edf4a95e-28eb-11eb-86b1-23a49a225707","name":"ulife","user_info":{"uuid":"2494e960-28ec-11eb-86b1-5715fe76f81a","first_name":"ulife","last_name":"ulife","avatar_url":"http://default"},"creation_date":"2020-11-17T15:45:34Z","updated_date":"2020-11-17T15:45:34Z"},"title":"Гречка","verified":false,"content":{"kcal":343,"proteins":13.25,"fats":3.4,"mono":1.04,"poly":1.039,"saturated":0,"carbohydrates":71.5,"saccharide":0,"alimentary_fiber":0},"other":{"cellulose":10,"cholesterol":0,"alcohol":0,"water":0,"salt":0,"sodium":1},"minerals":{"Fe":0,"K":460,"Ca":0,"Mg":0,"Zn":0},"vitamins":{"A":0,"B":0,"B1":0,"B11":0,"B12":0,"B2":0,"B3":0,"B4":0,"B5":0,"B6":0,"B7":0,"C":0,"D":0,"E":0,"K":0},"serving_sizes":null,"is_helpful":false,"standard":100,"equivalent":"г.","creation_date":"2020-11-19T14:59:10Z","updated_date":"2020-11-19T15:06:38Z"},"creation_date":"2020-11-27T00:04:09Z"},';
+    str +=
+        '{"uuid":"dc96e8fa-3027-11eb-b41d-978a5786b26e","food_type":{"uuid":"c6a91cbc-3026-11eb-b41d-eb74779b88bf","name":"lunch"},"value":{"uuid":"c768e164-2a77-11eb-8fa7-634c1c241190","user":{"uuid":"edf4a95e-28eb-11eb-86b1-23a49a225707","name":"ulife","user_info":{"uuid":"2494e960-28ec-11eb-86b1-5715fe76f81a","first_name":"ulife","last_name":"ulife","avatar_url":"http://default"},"creation_date":"2020-11-17T15:45:34Z","updated_date":"2020-11-17T15:45:34Z"},"title":"Гречка","verified":false,"content":{"kcal":343,"proteins":13.25,"fats":3.4,"mono":1.04,"poly":1.039,"saturated":0,"carbohydrates":71.5,"saccharide":0,"alimentary_fiber":0},"other":{"cellulose":10,"cholesterol":0,"alcohol":0,"water":0,"salt":0,"sodium":1},"minerals":{"Fe":0,"K":460,"Ca":0,"Mg":0,"Zn":0},"vitamins":{"A":0,"B":0,"B1":0,"B11":0,"B12":0,"B2":0,"B3":0,"B4":0,"B5":0,"B6":0,"B7":0,"C":0,"D":0,"E":0,"K":0},"serving_sizes":null,"is_helpful":false,"standard":100,"equivalent":"г.","creation_date":"2020-11-19T14:59:10Z","updated_date":"2020-11-19T15:06:38Z"},"creation_date":"2020-11-27T00:04:09Z"},';
+    str +=
+        '{"uuid":"dc96e8fa-3027-11eb-b41d-978a5786b26e","food_type":{"uuid":"c6a91cbc-3026-11eb-b41d-eb74779b88bf","name":"second_snacks"},"value":{"uuid":"c768e164-2a77-11eb-8fa7-634c1c241190","user":{"uuid":"edf4a95e-28eb-11eb-86b1-23a49a225707","name":"ulife","user_info":{"uuid":"2494e960-28ec-11eb-86b1-5715fe76f81a","first_name":"ulife","last_name":"ulife","avatar_url":"http://default"},"creation_date":"2020-11-17T15:45:34Z","updated_date":"2020-11-17T15:45:34Z"},"title":"Гречка","verified":false,"content":{"kcal":343,"proteins":13.25,"fats":3.4,"mono":1.04,"poly":1.039,"saturated":0,"carbohydrates":71.5,"saccharide":0,"alimentary_fiber":0},"other":{"cellulose":10,"cholesterol":0,"alcohol":0,"water":0,"salt":0,"sodium":1},"minerals":{"Fe":0,"K":460,"Ca":0,"Mg":0,"Zn":0},"vitamins":{"A":0,"B":0,"B1":0,"B11":0,"B12":0,"B2":0,"B3":0,"B4":0,"B5":0,"B6":0,"B7":0,"C":0,"D":0,"E":0,"K":0},"serving_sizes":null,"is_helpful":false,"standard":100,"equivalent":"г.","creation_date":"2020-11-19T14:59:10Z","updated_date":"2020-11-19T15:06:38Z"},"creation_date":"2020-11-27T00:04:09Z"},';
+    str +=
+        '{"uuid":"dc96e8fa-3027-11eb-b41d-978a5786b26e","food_type":{"uuid":"c6a91cbc-3026-11eb-b41d-eb74779b88bf","name":"dinner"},"value":{"uuid":"c768e164-2a77-11eb-8fa7-634c1c241190","user":{"uuid":"edf4a95e-28eb-11eb-86b1-23a49a225707","name":"ulife","user_info":{"uuid":"2494e960-28ec-11eb-86b1-5715fe76f81a","first_name":"ulife","last_name":"ulife","avatar_url":"http://default"},"creation_date":"2020-11-17T15:45:34Z","updated_date":"2020-11-17T15:45:34Z"},"title":"Гречка","verified":false,"content":{"kcal":343,"proteins":13.25,"fats":3.4,"mono":1.04,"poly":1.039,"saturated":0,"carbohydrates":71.5,"saccharide":0,"alimentary_fiber":0},"other":{"cellulose":10,"cholesterol":0,"alcohol":0,"water":0,"salt":0,"sodium":1},"minerals":{"Fe":0,"K":460,"Ca":0,"Mg":0,"Zn":0},"vitamins":{"A":0,"B":0,"B1":0,"B11":0,"B12":0,"B2":0,"B3":0,"B4":0,"B5":0,"B6":0,"B7":0,"C":0,"D":0,"E":0,"K":0},"serving_sizes":null,"is_helpful":false,"standard":100,"equivalent":"г.","creation_date":"2020-11-19T14:59:10Z","updated_date":"2020-11-19T15:06:38Z"},"creation_date":"2020-11-27T00:04:09Z"},';
+    str +=
+        '{"uuid":"dc96e8fa-3027-11eb-b41d-978a5786b26e","food_type":{"uuid":"c6a91cbc-3026-11eb-b41d-eb74779b88bf","name":"additives"},"value":{"uuid":"c768e164-2a77-11eb-8fa7-634c1c241190","user":{"uuid":"edf4a95e-28eb-11eb-86b1-23a49a225707","name":"ulife","user_info":{"uuid":"2494e960-28ec-11eb-86b1-5715fe76f81a","first_name":"ulife","last_name":"ulife","avatar_url":"http://default"},"creation_date":"2020-11-17T15:45:34Z","updated_date":"2020-11-17T15:45:34Z"},"title":"Гречка","verified":false,"content":{"kcal":343,"proteins":13.25,"fats":3.4,"mono":1.04,"poly":1.039,"saturated":0,"carbohydrates":71.5,"saccharide":0,"alimentary_fiber":0},"other":{"cellulose":10,"cholesterol":0,"alcohol":0,"water":0,"salt":0,"sodium":1},"minerals":{"Fe":0,"K":460,"Ca":0,"Mg":0,"Zn":0},"vitamins":{"A":0,"B":0,"B1":0,"B11":0,"B12":0,"B2":0,"B3":0,"B4":0,"B5":0,"B6":0,"B7":0,"C":0,"D":0,"E":0,"K":0},"serving_sizes":null,"is_helpful":false,"standard":100,"equivalent":"г.","creation_date":"2020-11-19T14:59:10Z","updated_date":"2020-11-19T15:06:38Z"},"creation_date":"2020-11-27T00:04:09Z"}]';
+    this.foodDiary = foodsDiaryFromJson(str);
   }
 
   var size;
@@ -670,7 +685,17 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                       ),
                     ],
                   )),
-              food(snack1),
+              ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: this.foodDiary?.length ?? 0,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemBuilder: (BuildContext context, int index) {
+                    if (this.foodDiary[index].foodType.name == "first_snacks") {
+                      return printDiaryFood(this.foodDiary[index], snack1);
+                    }
+                    return Container();
+                  }),
+              // food(snack1),
               //Конец перекуса 1
               //Начало обеда
               Container(
@@ -814,14 +839,17 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                       ),
                     ],
                   )),
-              //за день
-              food(lunch),
-              food(lunch),
-              food(lunch),
-              food(lunch),
-              food(lunch),
-              food(lunch),
-              //Конец обеда
+              ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: this.foodDiary?.length ?? 0,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemBuilder: (BuildContext context, int index) {
+                    if (this.foodDiary[index].foodType.name == "lunch") {
+                      return printDiaryFood(this.foodDiary[index], lunch);
+                    }
+                    return Container();
+                  }),
+              // //Конец обеда
               //Начало перекуса 2
               Container(
                   margin: const EdgeInsets.fromLTRB(0, 20, 0, 0),
@@ -964,7 +992,18 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                       ),
                     ],
                   )),
-              food(snack2),
+              ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: this.foodDiary?.length ?? 0,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemBuilder: (BuildContext context, int index) {
+                    if (this.foodDiary[index].foodType.name ==
+                        "second_snacks") {
+                      return printDiaryFood(this.foodDiary[index], snack2);
+                    }
+                    return Container();
+                  }),
+              // food(snack2),
               //Конец перекуса 2
               //Начало ужина
               Container(
@@ -1108,11 +1147,21 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                       ),
                     ],
                   )),
-              //за день
-              food(supper),
-              food(supper),
-              food(supper),
-              food(supper),
+              ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: this.foodDiary?.length ?? 0,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemBuilder: (BuildContext context, int index) {
+                    if (this.foodDiary[index].foodType.name == "dinner") {
+                      return printDiaryFood(this.foodDiary[index], supper);
+                    }
+                    return Container();
+                  }),
+              // //за день
+              // food(supper),
+              // food(supper),
+              // food(supper),
+              // food(supper),
               //Конец ужина
               //Начало перекуса 1
               Container(
@@ -1256,8 +1305,16 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                       ),
                     ],
                   )),
-              food(additives),
-              //Конец перекуса 1
+              ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: this.foodDiary?.length ?? 0,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemBuilder: (BuildContext context, int index) {
+                    if (this.foodDiary[index].foodType.name == "additives") {
+                      return printDiaryFood(this.foodDiary[index], additives);
+                    }
+                    return Container();
+                  }),
             ],
           ));
     } else {
@@ -2307,7 +2364,83 @@ class _Diary_WidgetState extends State<Diary_Widget> {
     }
   }
 
-  food(String size) {}
+  food(String size) {
+    if (size == "max" || size == null) {
+      return Container(
+        padding: const EdgeInsets.fromLTRB(0, 0, 0, 10),
+        decoration: BoxDecoration(
+          border:
+              Border(bottom: BorderSide(color: MyApp.Color_text, width: 1.0)),
+        ),
+        child: Column(
+          children: [
+            Container(
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
+                decoration: BoxDecoration(
+                  border: Border(
+                      bottom:
+                          BorderSide(color: MyApp.Color_text60, width: 1.0)),
+                ),
+                child: Text(
+                  'Гречка',
+                  style: TextStyle(color: MyApp.Color_text),
+                  textAlign: TextAlign.left,
+                )),
+            Container(
+              padding: const EdgeInsets.fromLTRB(0, 10, 0, 0),
+              child: Row(
+                children: [
+                  Expanded(
+                    flex: 1,
+                    child: Text(
+                      '100 гр.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 12, color: MyApp.Color_text60),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 1,
+                    child: Text(
+                      '2.7',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 12, color: MyApp.Color_text60),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 1,
+                    child: Text(
+                      '0.1',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 12, color: MyApp.Color_text60),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 1,
+                    child: Text(
+                      '2.1',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 12, color: MyApp.Color_text60),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 1,
+                    child: Text(
+                      '36',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 12, color: MyApp.Color_text60),
+                    ),
+                  ),
+                ],
+              ),
+            )
+          ],
+        ),
+      );
+    } else {
+      return Container();
+    }
+  }
 
   Future<void> _showErrorDialog(String title, String text) async {
     return showDialog<void>(

@@ -4,6 +4,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:u_life/models/food_diary.dart';
 import 'package:u_life/models/search_products.dart';
 import 'package:date_time_picker/date_time_picker.dart';
 import 'package:u_life/pages/home.dart';
@@ -220,6 +221,7 @@ class _Product_PageState extends State<Product_Page> {
                     },
                     onSaved: (val) {
                       date = val;
+                      print(val);
                     },
                   ),
                   TextField(
@@ -445,7 +447,9 @@ class _Product_PageState extends State<Product_Page> {
                             'Content-Type': 'application/json; charset=UTF-8',
                             'user_token': token
                           },
-                          body: productToJson(this.info_product));
+                          body: FoodDiary(
+                              value: this
+                                  .info_product)); //, creationDate: this.date);
                       Map<String, dynamic> respons;
                       try {
                         respons = jsonDecode(food_diary_create.body);

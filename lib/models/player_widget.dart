@@ -116,7 +116,7 @@ class _PlayerWidgetState extends State<PlayerWidget> {
                 children: [
                   Slider(
                     inactiveColor: MyApp.Color_text60,
-                    activeColor: MyApp.Color_text_button,
+                    activeColor: MyApp.Color_text,
                     onChanged: (v) {
                       final Position = v * _duration.inMilliseconds;
                       _audioPlayer

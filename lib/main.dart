@@ -3,6 +3,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/rendering.dart' show debugPaintSizeEnabled;
 import 'package:flutter/material.dart';
 import 'package:u_life/pages/loading.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 class MyHttpOverrides extends HttpOverrides {
   @override
@@ -99,6 +100,15 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     loading_info(null);
     return MaterialApp(
+      localizationsDelegates: [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: [
+        const Locale('en', ''), // English, no country code
+        const Locale('ru', ''),
+      ],
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
           primarySwatch: Colors.green,

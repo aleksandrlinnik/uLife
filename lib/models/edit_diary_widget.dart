@@ -31,17 +31,6 @@ class _EditDiaryState extends State<EditDiary> {
           'Управление элементами главного экрана',
           style: TextStyle(color: MyApp.Color_text),
         ),
-        leading: FlatButton(
-            child: Icon(
-              Icons.arrow_back,
-              color: MyApp.Color_text,
-            ),
-            onPressed: () {
-              Navigator.pushAndRemoveUntil(
-                  context,
-                  MaterialPageRoute(builder: (context) => HomePage(0)),
-                  ModalRoute.withName("/Home"));
-            }),
         actions: [
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
@@ -51,7 +40,29 @@ class _EditDiaryState extends State<EditDiary> {
         elevation: 0.0,
       ),
       body: ListView(
-        children: [editDiary(), editList()],
+        children: [
+          editDiary(),
+          editList(),
+          Container(
+              margin: const EdgeInsets.all(10.0),
+              child: RaisedButton(
+                color: MyApp.Color_accent,
+                textColor: MyApp.Color_text_button,
+                padding: const EdgeInsets.symmetric(horizontal: 15.0),
+                child: new Text(
+                  'Сохранить',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(18.0)),
+                onPressed: () {
+                  Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute(builder: (context) => HomePage(0)),
+                      ModalRoute.withName("/Home"));
+                },
+              ))
+        ],
       ),
       backgroundColor: MyApp.Color_background,
     );

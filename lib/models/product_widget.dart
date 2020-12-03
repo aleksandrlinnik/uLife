@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:u_life/models/search_products.dart';
+import 'package:date_time_picker/date_time_picker.dart';
 import 'package:u_life/pages/home.dart';
 
 import '../main.dart';
@@ -22,6 +23,8 @@ class _Product_PageState extends State<Product_Page> {
   final TextEditingController _weight = new TextEditingController();
 
   var _value = '9';
+  String date;
+
   Product info_product = Product(
       title: "Загрузка...",
       content: new Content(),
@@ -197,18 +200,145 @@ class _Product_PageState extends State<Product_Page> {
               ),
               child: Column(
                 children: [
+                  DateTimePicker(
+                    type: DateTimePickerType.dateTimeSeparate,
+                    dateMask: 'd.M.yyyy г.',
+                    initialValue: DateTime.now().toString(),
+                    firstDate: DateTime(2020),
+                    lastDate: DateTime(2050),
+                    /*icon: Icon(
+                      Icons.event,
+                      color: MyApp.Color_text,
+                    ),*/
+                    dateLabelText: 'Дата',
+                    timeLabelText: "Время",
+                    onChanged: (val) {
+                      date = val;
+                    },
+                    validator: (val) {
+                      date = val;
+                    },
+                    onSaved: (val) {
+                      date = val;
+                    },
+                  ),
                   TextField(
                     onChanged: (String value) async {
                       setState(() {
                         var standart = this.info_product.standard;
                         standart = double.parse(value) / standart;
-                        int fac = pow(10, 2);
                         print(standart);
+                        this.info_product.content.kcal =
+                            (this.etalon_product.content.kcal * standart)
+                                .toInt();
+                        this.info_product.content.proteins = double.parse(
+                            (this.etalon_product.content.proteins * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.content.fats = double.parse(
+                            (this.etalon_product.content.fats * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.content.mono = double.parse(
+                            (this.etalon_product.content.mono * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.content.poly = double.parse(
+                            (this.etalon_product.content.poly * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.content.saturated = double.parse(
+                            (this.etalon_product.content.saturated * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.content.saccharide = double.parse(
+                            (this.etalon_product.content.saccharide * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.content.carbohydrates = double.parse(
+                            (this.etalon_product.content.carbohydrates *
+                                    standart)
+                                .toStringAsFixed(3));
+                        this.info_product.content.alimentaryFiber =
+                            double.parse(
+                                (this.etalon_product.content.alimentaryFiber *
+                                        standart)
+                                    .toStringAsFixed(3));
+
+                        this.info_product.minerals.iron = double.parse(
+                            (this.etalon_product.minerals.iron * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.minerals.potassium = double.parse(
+                            (this.etalon_product.minerals.potassium * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.minerals.calcium = double.parse(
+                            (this.etalon_product.minerals.calcium * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.minerals.magnesium = double.parse(
+                            (this.etalon_product.minerals.magnesium * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.minerals.zinc = double.parse(
+                            (this.etalon_product.minerals.zinc * standart)
+                                .toStringAsFixed(3));
+
+                        this.info_product.other.cellulose = double.parse(
+                            (this.etalon_product.other.cellulose * standart)
+                                .toStringAsFixed(3));
                         this.info_product.other.cholesterol = double.parse(
                             (this.etalon_product.other.cholesterol * standart)
                                 .toStringAsFixed(3));
-                        this.info_product.content.mono =
-                            (this.etalon_product.content.mono * standart);
+                        this.info_product.other.alcohol = double.parse(
+                            (this.etalon_product.other.alcohol * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.other.water = double.parse(
+                            (this.etalon_product.other.water * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.other.salt = double.parse(
+                            (this.etalon_product.other.salt * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.other.sodium = double.parse(
+                            (this.etalon_product.other.sodium * standart)
+                                .toStringAsFixed(3));
+
+                        this.info_product.vitamins.a = double.parse(
+                            (this.etalon_product.vitamins.a * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.vitamins.b = double.parse(
+                            (this.etalon_product.vitamins.b * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.vitamins.b1 = double.parse(
+                            (this.etalon_product.vitamins.b1 * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.vitamins.b11 = double.parse(
+                            (this.etalon_product.vitamins.b11 * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.vitamins.b12 = double.parse(
+                            (this.etalon_product.vitamins.b12 * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.vitamins.b2 = double.parse(
+                            (this.etalon_product.vitamins.b2 * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.vitamins.b3 = double.parse(
+                            (this.etalon_product.vitamins.b3 * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.vitamins.b4 = double.parse(
+                            (this.etalon_product.vitamins.b4 * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.vitamins.b5 = double.parse(
+                            (this.etalon_product.vitamins.b5 * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.vitamins.b6 = double.parse(
+                            (this.etalon_product.vitamins.b6 * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.vitamins.b7 = double.parse(
+                            (this.etalon_product.vitamins.b7 * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.vitamins.c = double.parse(
+                            (this.etalon_product.vitamins.c * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.vitamins.d = double.parse(
+                            (this.etalon_product.vitamins.d * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.vitamins.e = double.parse(
+                            (this.etalon_product.vitamins.e * standart)
+                                .toStringAsFixed(3));
+                        this.info_product.vitamins.k = double.parse(
+                            (this.etalon_product.vitamins.k * standart)
+                                .toStringAsFixed(3));
                       });
                     },
                     controller: _weight,
@@ -333,7 +463,7 @@ class _Product_PageState extends State<Product_Page> {
                                 ModalRoute.withName("/Home"));
                           } else {
                             _showErrorDialog('Возникла ошибка',
-                                'Странный какой то продук: он как бы есть, но его как бы нет. Мы пытались сохранить, но что-то пошло не по плану');
+                                'Странный какой то продук: он как бы есть, но его как бы нет. Мы пытались сохранить, но что-то пошло не по плану...');
                           }
                         }
                         if (food_diary_create.statusCode > 299 &&
@@ -705,6 +835,135 @@ class _Product_PageState extends State<Product_Page> {
                       flex: 1,
                       child: Text(
                         info_product.content.proteins.toString() + ' гр.',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(color: MyApp.Color_text),
+                      ),
+                    )
+                  ],
+                ),
+                Container(
+                  margin: const EdgeInsets.all(5),
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        'Минералы',
+                        style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        '',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(color: MyApp.Color_text),
+                      ),
+                    )
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        'Железо (Fe)',
+                        style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontStyle: FontStyle.italic),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        info_product.minerals.iron.toString() + ' гр.',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(color: MyApp.Color_text),
+                      ),
+                    )
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        'Калий (K)',
+                        style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontStyle: FontStyle.italic),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        info_product.minerals.potassium.toString() + ' гр.',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(color: MyApp.Color_text),
+                      ),
+                    )
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        'Кальций (Ca)',
+                        style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontStyle: FontStyle.italic),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        info_product.minerals.calcium.toString() + ' гр.',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(color: MyApp.Color_text),
+                      ),
+                    )
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        'Магний (Mg)',
+                        style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontStyle: FontStyle.italic),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        info_product.minerals.magnesium.toString() + ' гр.',
+                        textAlign: TextAlign.right,
+                        style: TextStyle(color: MyApp.Color_text),
+                      ),
+                    )
+                  ],
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      flex: 2,
+                      child: Text(
+                        'Цинк (Zn)',
+                        style: TextStyle(
+                            color: MyApp.Color_text,
+                            fontStyle: FontStyle.italic),
+                      ),
+                    ),
+                    Expanded(
+                      flex: 1,
+                      child: Text(
+                        info_product.minerals.zinc.toString() + ' гр.',
                         textAlign: TextAlign.right,
                         style: TextStyle(color: MyApp.Color_text),
                       ),

@@ -853,7 +853,7 @@ class _Product_PageState extends State<Product_Page> {
                     Expanded(
                       flex: 2,
                       child: Text(
-                        'Минералы',
+                        'Минеральные вещества',
                         style: TextStyle(
                             color: MyApp.Color_text,
                             fontWeight: FontWeight.bold),

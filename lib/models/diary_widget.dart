@@ -40,28 +40,174 @@ class _Diary_WidgetState extends State<Diary_Widget> {
   double lunchProteins = 0;
   double secondSnacksProteins = 0;
   double dinnerProteins = 0;
-  double additivesProteins = 0;
 
   double breakfastFats = 0;
   double firstSnacksFats = 0;
   double lunchFats = 0;
   double secondSnacksFats = 0;
   double dinnerFats = 0;
-  double additivesFats = 0;
 
   double breakfastCarbohydrates = 0;
   double firstSnacksCarbohydrates = 0;
   double lunchCarbohydrates = 0;
   double secondSnacksCarbohydrates = 0;
   double dinnerCarbohydrates = 0;
-  double additivesCarbohydrates = 0;
 
   double breakfastKcal = 0;
   double firstSnacksKcal = 0;
   double lunchKcal = 0;
   double secondSnackstKcal = 0;
   double dinnerKcal = 0;
-  double additivestKcal = 0;
+
+  double breakfastAlimentaryFiber = 0;
+  double firstSnacksAlimentaryFiber = 0;
+  double lunchAlimentaryFiber = 0;
+  double secondSnackstAlimentaryFiber = 0;
+  double dinnerAlimentaryFiber = 0;
+
+  double breakfastSaccharide = 0;
+  double firstSnacksSaccharide = 0;
+  double lunchSaccharide = 0;
+  double secondSnackstSaccharide = 0;
+  double dinnerSaccharide = 0;
+
+  double breakfastCholesterol = 0;
+  double firstSnacksCholesterol = 0;
+  double lunchCholesterol = 0;
+  double secondSnackstCholesterol = 0;
+  double dinnerCholesterol = 0;
+
+  double breakfastMono = 0;
+  double firstSnacksMono = 0;
+  double lunchMono = 0;
+  double secondSnackstMono = 0;
+  double dinnerMono = 0;
+
+  double breakfastPoly = 0;
+  double firstSnacksPoly = 0;
+  double lunchPoly = 0;
+  double secondSnackstPoly = 0;
+  double dinnerPoly = 0;
+
+  double breakfastIron = 0;
+  double firstSnacksIron = 0;
+  double lunchIron = 0;
+  double secondSnackstIron = 0;
+  double dinnerIron = 0;
+
+  double breakfastPotassium = 0;
+  double firstSnacksPotassium = 0;
+  double lunchPotassium = 0;
+  double secondSnackstPotassium = 0;
+  double dinnerPotassium = 0;
+
+  double breakfastCalcium = 0;
+  double firstSnacksCalcium = 0;
+  double lunchCalcium = 0;
+  double secondSnackstCalcium = 0;
+  double dinnerCalcium = 0;
+
+  double breakfastMagnesium = 0;
+  double firstSnacksMagnesium = 0;
+  double lunchMagnesium = 0;
+  double secondSnackstMagnesium = 0;
+  double dinnerMagnesium = 0;
+
+  double breakfastZinc = 0;
+  double firstSnacksZinc = 0;
+  double lunchZinc = 0;
+  double secondSnackstZinc = 0;
+  double dinnerZinc = 0;
+
+  double breakfastA = 0;
+  double firstSnacksA = 0;
+  double lunchA = 0;
+  double secondSnackstA = 0;
+  double dinnerA = 0;
+
+  double breakfastB = 0;
+  double firstSnacksB = 0;
+  double lunchB = 0;
+  double secondSnackstB = 0;
+  double dinnerB = 0;
+
+  double breakfastB1 = 0;
+  double firstSnacksB1 = 0;
+  double lunchB1 = 0;
+  double secondSnackstB1 = 0;
+  double dinnerB1 = 0;
+
+  double breakfastB11 = 0;
+  double firstSnacksB11 = 0;
+  double lunchB11 = 0;
+  double secondSnackstB11 = 0;
+  double dinnerB11 = 0;
+
+  double breakfastB12 = 0;
+  double firstSnacksB12 = 0;
+  double lunchB12 = 0;
+  double secondSnackstB12 = 0;
+  double dinnerB12 = 0;
+
+  double breakfastB2 = 0;
+  double firstSnacksB2 = 0;
+  double lunchB2 = 0;
+  double secondSnackstB2 = 0;
+  double dinnerB2 = 0;
+
+  double breakfastB3 = 0;
+  double firstSnacksB3 = 0;
+  double lunchB3 = 0;
+  double secondSnackstB3 = 0;
+  double dinnerB3 = 0;
+
+  double breakfastB4 = 0;
+  double firstSnacksB4 = 0;
+  double lunchB4 = 0;
+  double secondSnackstB4 = 0;
+  double dinnerB4 = 0;
+
+  double breakfastB5 = 0;
+  double firstSnacksB5 = 0;
+  double lunchB5 = 0;
+  double secondSnackstB5 = 0;
+  double dinnerB5 = 0;
+
+  double breakfastB6 = 0;
+  double firstSnacksB6 = 0;
+  double lunchB6 = 0;
+  double secondSnackstB6 = 0;
+  double dinnerB6 = 0;
+
+  double breakfastB7 = 0;
+  double firstSnacksB7 = 0;
+  double lunchB7 = 0;
+  double secondSnackstB7 = 0;
+  double dinnerB7 = 0;
+
+  double breakfastC = 0;
+  double firstSnacksC = 0;
+  double lunchC = 0;
+  double secondSnackstC = 0;
+  double dinnerC = 0;
+
+  double breakfastD = 0;
+  double firstSnacksD = 0;
+  double lunchD = 0;
+  double secondSnackstD = 0;
+  double dinnerD = 0;
+
+  double breakfastE = 0;
+  double firstSnacksE = 0;
+  double lunchE = 0;
+  double secondSnackstE = 0;
+  double dinnerE = 0;
+
+  double breakfastK = 0;
+  double firstSnacksK = 0;
+  double lunchK = 0;
+  double secondSnackstK = 0;
+  double dinnerK = 0;
 
   String formattedDateD;
   String formattedDateM;
@@ -96,6 +242,31 @@ class _Diary_WidgetState extends State<Diary_Widget> {
         this.breakfastFats += item.value.content.fats;
         this.breakfastCarbohydrates += item.value.content.carbohydrates;
         this.breakfastKcal += item.value.content.kcal;
+        this.breakfastAlimentaryFiber += item.value.content.alimentaryFiber;
+        this.breakfastSaccharide += item.value.content.saccharide;
+        this.breakfastCholesterol += item.value.other.cholesterol;
+        this.breakfastMono += item.value.content.mono;
+        this.breakfastPoly += item.value.content.poly;
+        this.breakfastIron += item.value.minerals.iron;
+        this.breakfastPotassium += item.value.minerals.potassium;
+        this.breakfastCalcium += item.value.minerals.calcium;
+        this.breakfastMagnesium += item.value.minerals.magnesium;
+        this.breakfastZinc += item.value.minerals.zinc;
+        this.breakfastA += item.value.vitamins.a;
+        this.breakfastB += item.value.vitamins.b;
+        this.breakfastB1 += item.value.vitamins.b1;
+        this.breakfastB11 += item.value.vitamins.b11;
+        this.breakfastB12 += item.value.vitamins.b12;
+        this.breakfastB2 += item.value.vitamins.b2;
+        this.breakfastB3 += item.value.vitamins.b3;
+        this.breakfastB4 += item.value.vitamins.b4;
+        this.breakfastB5 += item.value.vitamins.b5;
+        this.breakfastB6 += item.value.vitamins.b6;
+        this.breakfastB7 += item.value.vitamins.b7;
+        this.breakfastC += item.value.vitamins.c;
+        this.breakfastD += item.value.vitamins.d;
+        this.breakfastE += item.value.vitamins.e;
+        this.breakfastK += item.value.vitamins.k;
       }
       if (item.foodType.name == "first_snacks") {
         this.firstSnacksCount++;
@@ -103,6 +274,31 @@ class _Diary_WidgetState extends State<Diary_Widget> {
         this.firstSnacksFats += item.value.content.fats;
         this.firstSnacksCarbohydrates += item.value.content.carbohydrates;
         this.firstSnacksKcal += item.value.content.kcal;
+        this.firstSnacksAlimentaryFiber += item.value.content.alimentaryFiber;
+        this.firstSnacksSaccharide += item.value.content.saccharide;
+        this.firstSnacksCholesterol += item.value.other.cholesterol;
+        this.firstSnacksMono += item.value.content.mono;
+        this.firstSnacksPoly += item.value.content.poly;
+        this.firstSnacksIron += item.value.minerals.iron;
+        this.firstSnacksPotassium += item.value.minerals.potassium;
+        this.firstSnacksCalcium += item.value.minerals.calcium;
+        this.firstSnacksMagnesium += item.value.minerals.magnesium;
+        this.firstSnacksZinc += item.value.minerals.zinc;
+        this.firstSnacksA += item.value.vitamins.a;
+        this.firstSnacksB += item.value.vitamins.b;
+        this.firstSnacksB1 += item.value.vitamins.b1;
+        this.firstSnacksB11 += item.value.vitamins.b11;
+        this.firstSnacksB12 += item.value.vitamins.b12;
+        this.firstSnacksB2 += item.value.vitamins.b2;
+        this.firstSnacksB3 += item.value.vitamins.b3;
+        this.firstSnacksB4 += item.value.vitamins.b4;
+        this.firstSnacksB5 += item.value.vitamins.b5;
+        this.firstSnacksB6 += item.value.vitamins.b6;
+        this.firstSnacksB7 += item.value.vitamins.b7;
+        this.firstSnacksC += item.value.vitamins.c;
+        this.firstSnacksD += item.value.vitamins.d;
+        this.firstSnacksE += item.value.vitamins.e;
+        this.firstSnacksK += item.value.vitamins.k;
       }
       if (item.foodType.name == "lunch") {
         this.lunchCount++;
@@ -110,6 +306,31 @@ class _Diary_WidgetState extends State<Diary_Widget> {
         this.lunchFats += item.value.content.fats;
         this.lunchCarbohydrates += item.value.content.carbohydrates;
         this.lunchKcal += item.value.content.kcal;
+        this.lunchAlimentaryFiber += item.value.content.alimentaryFiber;
+        this.lunchSaccharide += item.value.content.saccharide;
+        this.lunchCholesterol += item.value.other.cholesterol;
+        this.lunchMono += item.value.content.mono;
+        this.lunchPoly += item.value.content.poly;
+        this.lunchIron += item.value.minerals.iron;
+        this.lunchPotassium += item.value.minerals.potassium;
+        this.lunchCalcium += item.value.minerals.calcium;
+        this.lunchMagnesium += item.value.minerals.magnesium;
+        this.lunchZinc += item.value.minerals.zinc;
+        this.lunchA += item.value.vitamins.a;
+        this.lunchB += item.value.vitamins.b;
+        this.lunchB1 += item.value.vitamins.b1;
+        this.lunchB11 += item.value.vitamins.b11;
+        this.lunchB12 += item.value.vitamins.b12;
+        this.lunchB2 += item.value.vitamins.b2;
+        this.lunchB3 += item.value.vitamins.b3;
+        this.lunchB4 += item.value.vitamins.b4;
+        this.lunchB5 += item.value.vitamins.b5;
+        this.lunchB6 += item.value.vitamins.b6;
+        this.lunchB7 += item.value.vitamins.b7;
+        this.lunchC += item.value.vitamins.c;
+        this.lunchD += item.value.vitamins.d;
+        this.lunchE += item.value.vitamins.e;
+        this.lunchK += item.value.vitamins.k;
       }
       if (item.foodType.name == "second_snacks") {
         this.secondSnacksCount++;
@@ -117,6 +338,31 @@ class _Diary_WidgetState extends State<Diary_Widget> {
         this.secondSnacksFats += item.value.content.fats;
         this.secondSnacksCarbohydrates += item.value.content.carbohydrates;
         this.secondSnackstKcal += item.value.content.kcal;
+        this.secondSnackstAlimentaryFiber += item.value.content.alimentaryFiber;
+        this.secondSnackstSaccharide += item.value.content.saccharide;
+        this.secondSnackstCholesterol += item.value.other.cholesterol;
+        this.secondSnackstMono += item.value.content.mono;
+        this.secondSnackstPoly += item.value.content.poly;
+        this.secondSnackstIron += item.value.minerals.iron;
+        this.secondSnackstPotassium += item.value.minerals.potassium;
+        this.secondSnackstCalcium += item.value.minerals.calcium;
+        this.secondSnackstMagnesium += item.value.minerals.magnesium;
+        this.secondSnackstZinc += item.value.minerals.zinc;
+        this.secondSnackstA += item.value.vitamins.a;
+        this.secondSnackstB += item.value.vitamins.b;
+        this.secondSnackstB1 += item.value.vitamins.b1;
+        this.secondSnackstB11 += item.value.vitamins.b11;
+        this.secondSnackstB12 += item.value.vitamins.b12;
+        this.secondSnackstB2 += item.value.vitamins.b2;
+        this.secondSnackstB3 += item.value.vitamins.b3;
+        this.secondSnackstB4 += item.value.vitamins.b4;
+        this.secondSnackstB5 += item.value.vitamins.b5;
+        this.secondSnackstB6 += item.value.vitamins.b6;
+        this.secondSnackstB7 += item.value.vitamins.b7;
+        this.secondSnackstC += item.value.vitamins.c;
+        this.secondSnackstD += item.value.vitamins.d;
+        this.secondSnackstE += item.value.vitamins.e;
+        this.secondSnackstK += item.value.vitamins.k;
       }
       if (item.foodType.name == "dinner") {
         this.dinnerCount++;
@@ -124,6 +370,31 @@ class _Diary_WidgetState extends State<Diary_Widget> {
         this.dinnerFats += item.value.content.fats;
         this.dinnerCarbohydrates += item.value.content.carbohydrates;
         this.dinnerKcal += item.value.content.kcal;
+        this.dinnerAlimentaryFiber += item.value.content.alimentaryFiber;
+        this.dinnerSaccharide += item.value.content.saccharide;
+        this.dinnerCholesterol += item.value.other.cholesterol;
+        this.dinnerMono += item.value.content.mono;
+        this.dinnerPoly += item.value.content.poly;
+        this.dinnerIron += item.value.minerals.iron;
+        this.dinnerPotassium += item.value.minerals.potassium;
+        this.dinnerCalcium += item.value.minerals.calcium;
+        this.dinnerMagnesium += item.value.minerals.magnesium;
+        this.dinnerZinc += item.value.minerals.zinc;
+        this.dinnerA += item.value.vitamins.a;
+        this.dinnerB += item.value.vitamins.b;
+        this.dinnerB1 += item.value.vitamins.b1;
+        this.dinnerB11 += item.value.vitamins.b11;
+        this.dinnerB12 += item.value.vitamins.b12;
+        this.dinnerB2 += item.value.vitamins.b2;
+        this.dinnerB3 += item.value.vitamins.b3;
+        this.dinnerB4 += item.value.vitamins.b4;
+        this.dinnerB5 += item.value.vitamins.b5;
+        this.dinnerB6 += item.value.vitamins.b6;
+        this.dinnerB7 += item.value.vitamins.b7;
+        this.dinnerC += item.value.vitamins.c;
+        this.dinnerD += item.value.vitamins.d;
+        this.dinnerE += item.value.vitamins.e;
+        this.dinnerK += item.value.vitamins.k;
       }
       if (item.foodType.name == "additives") {
         this.additivesCount++;
@@ -1684,7 +1955,11 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           Expanded(
                             flex: 1,
                             child: Text(
-                                (this.breakfastKcal + this.firstSnacksKcal)
+                                (this.breakfastKcal +
+                                            this.firstSnacksKcal +
+                                            this.lunchKcal +
+                                            this.secondSnackstKcal +
+                                            this.dinnerKcal)
                                         .toString() +
                                     ' ККал',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -1709,7 +1984,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastProteins +
+                                            this.firstSnacksProteins +
+                                            this.lunchProteins +
+                                            this.secondSnacksProteins +
+                                            this.dinnerProteins)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -1732,7 +2014,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastCarbohydrates +
+                                            this.firstSnacksCarbohydrates +
+                                            this.lunchCarbohydrates +
+                                            this.secondSnacksCarbohydrates +
+                                            this.dinnerCarbohydrates)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -1750,7 +2039,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastAlimentaryFiber +
+                                            this.firstSnacksAlimentaryFiber +
+                                            this.lunchAlimentaryFiber +
+                                            this.secondSnackstAlimentaryFiber +
+                                            this.dinnerAlimentaryFiber)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -1768,7 +2064,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastSaccharide +
+                                            this.firstSnacksSaccharide +
+                                            this.lunchSaccharide +
+                                            this.secondSnackstSaccharide +
+                                            this.dinnerSaccharide)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -1791,7 +2094,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastFats +
+                                            this.firstSnacksFats +
+                                            this.lunchFats +
+                                            this.secondSnacksFats +
+                                            this.dinnerFats)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -1809,7 +2119,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastCholesterol +
+                                            this.firstSnacksCholesterol +
+                                            this.lunchCholesterol +
+                                            this.secondSnackstCholesterol +
+                                            this.dinnerCholesterol)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -1827,7 +2144,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastMono +
+                                            this.firstSnacksMono +
+                                            this.lunchMono +
+                                            this.secondSnackstMono +
+                                            this.dinnerMono)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -1845,7 +2169,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastPoly +
+                                            this.firstSnacksPoly +
+                                            this.lunchPoly +
+                                            this.secondSnackstPoly +
+                                            this.dinnerPoly)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -1859,7 +2190,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           Expanded(
                             flex: 2,
                             child: Text(
-                              'Другое',
+                              'Минеральные вещества',
                               style: TextStyle(
                                   color: MyApp.Color_text,
                                   fontWeight: FontWeight.bold),
@@ -1874,14 +2205,21 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           Expanded(
                             flex: 2,
                             child: Text(
-                              'Холестерин',
+                              'Железо (Fe)',
                               style: TextStyle(color: MyApp.Color_text),
                               textAlign: TextAlign.left,
                             ),
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastIron +
+                                            this.firstSnacksIron +
+                                            this.lunchIron +
+                                            this.secondSnackstIron +
+                                            this.dinnerIron)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -1892,14 +2230,21 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           Expanded(
                             flex: 2,
                             child: Text(
-                              'Натрий',
+                              'Калий (K)',
                               style: TextStyle(color: MyApp.Color_text),
                               textAlign: TextAlign.left,
                             ),
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastPotassium +
+                                            this.firstSnacksPotassium +
+                                            this.lunchPotassium +
+                                            this.secondSnackstPotassium +
+                                            this.dinnerPotassium)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -1910,14 +2255,21 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           Expanded(
                             flex: 2,
                             child: Text(
-                              'Соль',
+                              'Кальций (Ca)',
                               style: TextStyle(color: MyApp.Color_text),
                               textAlign: TextAlign.left,
                             ),
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastCalcium +
+                                            this.firstSnacksCalcium +
+                                            this.lunchCalcium +
+                                            this.secondSnackstCalcium +
+                                            this.dinnerCalcium)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -1928,14 +2280,21 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           Expanded(
                             flex: 2,
                             child: Text(
-                              'Вода',
+                              'Магний (Mg)',
                               style: TextStyle(color: MyApp.Color_text),
                               textAlign: TextAlign.left,
                             ),
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastMagnesium +
+                                            this.firstSnacksMagnesium +
+                                            this.lunchMagnesium +
+                                            this.secondSnackstMagnesium +
+                                            this.dinnerMagnesium)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -1946,14 +2305,21 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           Expanded(
                             flex: 2,
                             child: Text(
-                              'Алкоголь',
+                              'Цинк (Zn)',
                               style: TextStyle(color: MyApp.Color_text),
                               textAlign: TextAlign.left,
                             ),
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastZinc +
+                                            this.firstSnacksZinc +
+                                            this.lunchZinc +
+                                            this.secondSnackstZinc +
+                                            this.dinnerZinc)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -1989,7 +2355,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastA +
+                                            this.firstSnacksA +
+                                            this.lunchA +
+                                            this.secondSnackstA +
+                                            this.dinnerA)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -2007,7 +2380,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastB +
+                                            this.firstSnacksB +
+                                            this.lunchB +
+                                            this.secondSnackstB +
+                                            this.dinnerB)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -2025,7 +2405,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastB1 +
+                                            this.firstSnacksB1 +
+                                            this.lunchB1 +
+                                            this.secondSnackstB1 +
+                                            this.dinnerB1)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -2043,7 +2430,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastB11 +
+                                            this.firstSnacksB11 +
+                                            this.lunchB11 +
+                                            this.secondSnackstB11 +
+                                            this.dinnerB11)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -2061,7 +2455,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastB12 +
+                                            this.firstSnacksB12 +
+                                            this.lunchB12 +
+                                            this.secondSnackstB12 +
+                                            this.dinnerB12)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -2079,7 +2480,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastB2 +
+                                            this.firstSnacksB2 +
+                                            this.lunchB2 +
+                                            this.secondSnackstB2 +
+                                            this.dinnerB2)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -2097,7 +2505,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastB3 +
+                                            this.firstSnacksB3 +
+                                            this.lunchB3 +
+                                            this.secondSnackstB3 +
+                                            this.dinnerB3)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -2115,7 +2530,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastB4 +
+                                            this.firstSnacksB4 +
+                                            this.lunchB4 +
+                                            this.secondSnackstB4 +
+                                            this.dinnerB4)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -2133,7 +2555,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastB5 +
+                                            this.firstSnacksB5 +
+                                            this.lunchB5 +
+                                            this.secondSnackstB5 +
+                                            this.dinnerB5)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -2151,7 +2580,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastB6 +
+                                            this.firstSnacksB6 +
+                                            this.lunchB6 +
+                                            this.secondSnackstB6 +
+                                            this.dinnerB6)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -2169,7 +2605,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastB7 +
+                                            this.firstSnacksB7 +
+                                            this.lunchB7 +
+                                            this.secondSnackstB7 +
+                                            this.dinnerB7)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -2187,7 +2630,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastC +
+                                            this.firstSnacksC +
+                                            this.lunchC +
+                                            this.secondSnackstC +
+                                            this.dinnerC)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -2205,7 +2655,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastD +
+                                            this.firstSnacksD +
+                                            this.lunchD +
+                                            this.secondSnackstD +
+                                            this.dinnerD)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -2223,7 +2680,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
+                            child: Text(
+                                (this.breakfastE +
+                                            this.firstSnacksE +
+                                            this.lunchE +
+                                            this.secondSnackstE +
+                                            this.dinnerE)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -2241,115 +2705,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           ),
                           Expanded(
                             flex: 1,
-                            child: Text('-- г.',
-                                style: TextStyle(color: MyApp.Color_text),
-                                textAlign: TextAlign.right),
-                          ),
-                        ],
-                      ),
-                      Container(
-                        height: 10,
-                      ),
-                      Row(
-                        children: [
-                          Expanded(
-                            flex: 2,
                             child: Text(
-                              'Минеральные вещества',
-                              style: TextStyle(
-                                  color: MyApp.Color_text,
-                                  fontWeight: FontWeight.bold),
-                              textAlign: TextAlign.left,
-                            ),
-                          ),
-                          Expanded(flex: 1, child: Container()),
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          Expanded(
-                            flex: 2,
-                            child: Text(
-                              'Железо',
-                              style: TextStyle(color: MyApp.Color_text),
-                              textAlign: TextAlign.left,
-                            ),
-                          ),
-                          Expanded(
-                            flex: 1,
-                            child: Text('-- г.',
-                                style: TextStyle(color: MyApp.Color_text),
-                                textAlign: TextAlign.right),
-                          ),
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          Expanded(
-                            flex: 2,
-                            child: Text(
-                              'Калий',
-                              style: TextStyle(color: MyApp.Color_text),
-                              textAlign: TextAlign.left,
-                            ),
-                          ),
-                          Expanded(
-                            flex: 1,
-                            child: Text('-- г.',
-                                style: TextStyle(color: MyApp.Color_text),
-                                textAlign: TextAlign.right),
-                          ),
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          Expanded(
-                            flex: 2,
-                            child: Text(
-                              'Кальций',
-                              style: TextStyle(color: MyApp.Color_text),
-                              textAlign: TextAlign.left,
-                            ),
-                          ),
-                          Expanded(
-                            flex: 1,
-                            child: Text('-- г.',
-                                style: TextStyle(color: MyApp.Color_text),
-                                textAlign: TextAlign.right),
-                          ),
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          Expanded(
-                            flex: 2,
-                            child: Text(
-                              'Магний',
-                              style: TextStyle(color: MyApp.Color_text),
-                              textAlign: TextAlign.left,
-                            ),
-                          ),
-                          Expanded(
-                            flex: 1,
-                            child: Text('-- г.',
-                                style: TextStyle(color: MyApp.Color_text),
-                                textAlign: TextAlign.right),
-                          ),
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          Expanded(
-                            flex: 2,
-                            child: Text(
-                              'Цинк',
-                              style: TextStyle(color: MyApp.Color_text),
-                              textAlign: TextAlign.left,
-                            ),
-                          ),
-                          Expanded(
-                            flex: 1,
-                            child: Text('-- г.',
+                                (this.breakfastK +
+                                            this.firstSnacksK +
+                                            this.lunchK +
+                                            this.secondSnackstK +
+                                            this.dinnerK)
+                                        .toString() +
+                                    ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
                                 textAlign: TextAlign.right),
                           ),
@@ -2445,7 +2808,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
   Widget printAdditives(FoodDiary fd, String size) {
     if (size == "max" || size == null) {
       return Container(
-        padding: const EdgeInsets.fromLTRB(0, 0, 0, 10),
+        //padding: const EdgeInsets.fromLTRB(0, 0, 0, 10),
         decoration: BoxDecoration(
           border:
               Border(bottom: BorderSide(color: MyApp.Color_text, width: 1.0)),
@@ -2455,11 +2818,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
             Container(
                 width: double.infinity,
                 padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
-                decoration: BoxDecoration(
-                  border: Border(
-                      bottom:
-                          BorderSide(color: MyApp.Color_text60, width: 1.0)),
-                ),
+                decoration: BoxDecoration(),
                 child: Text(
                   'Гречка',
                   style: TextStyle(color: MyApp.Color_text),

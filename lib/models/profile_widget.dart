@@ -116,6 +116,28 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                     Container(
                         margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
                         child: Icon(
+                          Icons.flag, //science
+                          color: MyApp.Color_accent,
+                        )),
+                    Container(
+                        child: Text(
+                      'Мои цели',
+                      textAlign: TextAlign.left,
+                      style: TextStyle(color: MyApp.Color_text),
+                    )),
+                  ],
+                ),
+                onPressed: () {
+                  _showErrorDialog('ОЙ...',
+                      'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+                },
+              ),
+              FlatButton(
+                child: Row(
+                  children: [
+                    Container(
+                        margin: const EdgeInsets.fromLTRB(0, 0, 10, 0),
+                        child: Icon(
                           Icons.science, //science
                           color: MyApp.Color_accent,
                         )),

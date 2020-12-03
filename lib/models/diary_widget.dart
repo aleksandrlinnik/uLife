@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:u_life/models/food_diary.dart';
 import 'package:u_life/models/search_widget.dart';
 
 import '../main.dart';
@@ -26,18 +27,18 @@ class Diary_Widget extends StatefulWidget {
 }
 
 class _Diary_WidgetState extends State<Diary_Widget> {
+  List<FoodDiary> foodDiary = new List<FoodDiary>();
+
   String formattedDateD;
   String formattedDateM;
   String formattedDateY;
-  
+
   _Diary_WidgetState() {
     DateTime now = DateTime.now();
     this.formattedDateD = DateFormat('dd').format(now);
     this.formattedDateM = DateFormat('MM').format(now);
     formattedDateM = months[formattedDateM];
     this.formattedDateY = DateFormat('yyyy').format(now);
-
-
   }
 
   var size;
@@ -516,14 +517,16 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                       ),
                     ],
                   )),
-              food(breakfast),
-              food(breakfast),
-              food(breakfast),
-              food(breakfast),
-              food(breakfast),
-              food(breakfast),
-              food(breakfast),
-              food(breakfast),
+              ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: this.foodDiary?.length ?? 0,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemBuilder: (BuildContext context, int index) {
+                    if (this.foodDiary[index].foodType.name == "breakfast") {
+                      return printDiaryFood(this.foodDiary[index], breakfast);
+                    }
+                    return Container();
+                  }),
               //Конец завтрака
               //Начало перекуса 1
               Container(
@@ -2226,7 +2229,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
     }
   }
 
-  food(String size) {
+  Widget printDiaryFood(FoodDiary fd, String size) {
     if (size == "max" || size == null) {
       return Container(
         padding: const EdgeInsets.fromLTRB(0, 0, 0, 10),
@@ -2245,7 +2248,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                           BorderSide(color: MyApp.Color_text60, width: 1.0)),
                 ),
                 child: Text(
-                  'Гречка',
+                  fd.value.title,
                   style: TextStyle(color: MyApp.Color_text),
                   textAlign: TextAlign.left,
                 )),
@@ -2256,7 +2259,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                   Expanded(
                     flex: 1,
                     child: Text(
-                      '100 гр.',
+                      fd.value.standard.toString() + " " + fd.value.equivalent,
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 12, color: MyApp.Color_text60),
                     ),
@@ -2264,7 +2267,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                   Expanded(
                     flex: 1,
                     child: Text(
-                      '2.7',
+                      fd.value.content.proteins.toString(),
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 12, color: MyApp.Color_text60),
                     ),
@@ -2272,7 +2275,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                   Expanded(
                     flex: 1,
                     child: Text(
-                      '0.1',
+                      fd.value.content.fats.toString(),
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 12, color: MyApp.Color_text60),
                     ),
@@ -2280,7 +2283,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                   Expanded(
                     flex: 1,
                     child: Text(
-                      '2.1',
+                      fd.value.content.carbohydrates.toString(),
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 12, color: MyApp.Color_text60),
                     ),
@@ -2288,7 +2291,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                   Expanded(
                     flex: 1,
                     child: Text(
-                      '36',
+                      fd.value.content.kcal.toString(),
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 12, color: MyApp.Color_text60),
                     ),
@@ -2303,6 +2306,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
       return Container();
     }
   }
+
+  food(String size) {}
 
   Future<void> _showErrorDialog(String title, String text) async {
     return showDialog<void>(

@@ -29,13 +29,15 @@ class _Diary_WidgetState extends State<Diary_Widget> {
   String formattedDateD;
   String formattedDateM;
   String formattedDateY;
-
+  
   _Diary_WidgetState() {
     DateTime now = DateTime.now();
     this.formattedDateD = DateFormat('dd').format(now);
     this.formattedDateM = DateFormat('MM').format(now);
     formattedDateM = months[formattedDateM];
     this.formattedDateY = DateFormat('yyyy').format(now);
+
+
   }
 
   var size;

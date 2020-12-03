@@ -208,6 +208,8 @@ class _Product_PageState extends State<Product_Page> {
               child: Column(
                 children: [
                   DateTimePicker(
+                    style: TextStyle(
+                        color: MyApp.Color_text),
                     type: DateTimePickerType.dateTimeSeparate,
                     dateMask: 'd.M.yyyy г.',
                     initialValue: DateTime.now().toString(),
@@ -354,7 +356,7 @@ class _Product_PageState extends State<Product_Page> {
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
                         labelText: 'Размер порции',
-                        helperText: this.info_product.standard.toString(),
+                        //hintText: this.info_product.standard.toString(),
                         labelStyle: TextStyle(color: MyApp.Color_text),
                         fillColor: MyApp.Color_text),
                     style: TextStyle(color: MyApp.Color_text),

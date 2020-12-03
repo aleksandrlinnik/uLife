@@ -525,6 +525,10 @@ class _MessagesState extends State<Messages> {
                 maxWidth: 400,
               );
 
+              if (result == null) {
+                return;
+              }
+
               String token = await read_storage('token');
 
               var formData = FormData.fromMap({

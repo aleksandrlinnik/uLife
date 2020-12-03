@@ -1,9 +1,13 @@
+import 'dart:convert';
+
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:u_life/models/food_diary.dart';
 import 'package:u_life/models/search_widget.dart';
 
 import '../main.dart';
+import '../token.dart';
 import 'edit_diary_widget.dart';
 
 Map<String, String> months = {
@@ -28,6 +32,7 @@ class Diary_Widget extends StatefulWidget {
 
 class _Diary_WidgetState extends State<Diary_Widget> {
   List<FoodDiary> foodDiary = new List<FoodDiary>();
+  DateTime dateTime;
   int breakfastCount = 0;
   int firstSnacksCount = 0;
   int lunchCount = 0;
@@ -213,27 +218,215 @@ class _Diary_WidgetState extends State<Diary_Widget> {
   String formattedDateM;
   String formattedDateY;
 
-  _Diary_WidgetState() {
-    DateTime now = DateTime.now();
-    this.formattedDateD = DateFormat('dd').format(now);
-    this.formattedDateM = DateFormat('MM').format(now);
-    formattedDateM = months[formattedDateM];
-    this.formattedDateY = DateFormat('yyyy').format(now);
-    var str =
-        '[{"uuid":"dc96e8fa-3027-11eb-b41d-978a5786b26e","food_type":{"uuid":"c6a91cbc-3026-11eb-b41d-eb74779b88bf","name":"breakfast"},"value":{"uuid":"c768e164-2a77-11eb-8fa7-634c1c241190","user":{"uuid":"edf4a95e-28eb-11eb-86b1-23a49a225707","name":"ulife","user_info":{"uuid":"2494e960-28ec-11eb-86b1-5715fe76f81a","first_name":"ulife","last_name":"ulife","avatar_url":"http://default"},"creation_date":"2020-11-17T15:45:34Z","updated_date":"2020-11-17T15:45:34Z"},"title":"Гречка","verified":false,"content":{"kcal":343,"proteins":13.25,"fats":3.4,"mono":1.04,"poly":1.039,"saturated":0,"carbohydrates":71.5,"saccharide":0,"alimentary_fiber":0},"other":{"cellulose":10,"cholesterol":0,"alcohol":0,"water":0,"salt":0,"sodium":1},"minerals":{"Fe":0,"K":460,"Ca":0,"Mg":0,"Zn":0},"vitamins":{"A":0,"B":0,"B1":0,"B11":0,"B12":0,"B2":0,"B3":0,"B4":0,"B5":0,"B6":0,"B7":0,"C":0,"D":0,"E":0,"K":0},"serving_sizes":null,"is_helpful":false,"standard":100,"equivalent":"г.","creation_date":"2020-11-19T14:59:10Z","updated_date":"2020-11-19T15:06:38Z"},"creation_date":"2020-11-27T00:04:09Z"},';
-    str +=
-        '{"uuid":"dc96e8fa-3027-11eb-b41d-978a5786b26e","food_type":{"uuid":"c6a91cbc-3026-11eb-b41d-eb74779b88bf","name":"first_snacks"},"value":{"uuid":"c768e164-2a77-11eb-8fa7-634c1c241190","user":{"uuid":"edf4a95e-28eb-11eb-86b1-23a49a225707","name":"ulife","user_info":{"uuid":"2494e960-28ec-11eb-86b1-5715fe76f81a","first_name":"ulife","last_name":"ulife","avatar_url":"http://default"},"creation_date":"2020-11-17T15:45:34Z","updated_date":"2020-11-17T15:45:34Z"},"title":"Гречка","verified":false,"content":{"kcal":343,"proteins":13.25,"fats":3.4,"mono":1.04,"poly":1.039,"saturated":0,"carbohydrates":71.5,"saccharide":0,"alimentary_fiber":0},"other":{"cellulose":10,"cholesterol":0,"alcohol":0,"water":0,"salt":0,"sodium":1},"minerals":{"Fe":0,"K":460,"Ca":0,"Mg":0,"Zn":0},"vitamins":{"A":0,"B":0,"B1":0,"B11":0,"B12":0,"B2":0,"B3":0,"B4":0,"B5":0,"B6":0,"B7":0,"C":0,"D":0,"E":0,"K":0},"serving_sizes":null,"is_helpful":false,"standard":100,"equivalent":"г.","creation_date":"2020-11-19T14:59:10Z","updated_date":"2020-11-19T15:06:38Z"},"creation_date":"2020-11-27T00:04:09Z"},';
-    str +=
-        '{"uuid":"dc96e8fa-3027-11eb-b41d-978a5786b26e","food_type":{"uuid":"c6a91cbc-3026-11eb-b41d-eb74779b88bf","name":"breakfast"},"value":{"uuid":"c768e164-2a77-11eb-8fa7-634c1c241190","user":{"uuid":"edf4a95e-28eb-11eb-86b1-23a49a225707","name":"ulife","user_info":{"uuid":"2494e960-28ec-11eb-86b1-5715fe76f81a","first_name":"ulife","last_name":"ulife","avatar_url":"http://default"},"creation_date":"2020-11-17T15:45:34Z","updated_date":"2020-11-17T15:45:34Z"},"title":"Гречка","verified":false,"content":{"kcal":343,"proteins":13.25,"fats":3.4,"mono":1.04,"poly":1.039,"saturated":0,"carbohydrates":71.5,"saccharide":0,"alimentary_fiber":0},"other":{"cellulose":10,"cholesterol":0,"alcohol":0,"water":0,"salt":0,"sodium":1},"minerals":{"Fe":0,"K":460,"Ca":0,"Mg":0,"Zn":0},"vitamins":{"A":0,"B":0,"B1":0,"B11":0,"B12":0,"B2":0,"B3":0,"B4":0,"B5":0,"B6":0,"B7":0,"C":0,"D":0,"E":0,"K":0},"serving_sizes":null,"is_helpful":false,"standard":100,"equivalent":"г.","creation_date":"2020-11-19T14:59:10Z","updated_date":"2020-11-19T15:06:38Z"},"creation_date":"2020-11-27T00:04:09Z"},';
-    str +=
-        '{"uuid":"dc96e8fa-3027-11eb-b41d-978a5786b26e","food_type":{"uuid":"c6a91cbc-3026-11eb-b41d-eb74779b88bf","name":"lunch"},"value":{"uuid":"c768e164-2a77-11eb-8fa7-634c1c241190","user":{"uuid":"edf4a95e-28eb-11eb-86b1-23a49a225707","name":"ulife","user_info":{"uuid":"2494e960-28ec-11eb-86b1-5715fe76f81a","first_name":"ulife","last_name":"ulife","avatar_url":"http://default"},"creation_date":"2020-11-17T15:45:34Z","updated_date":"2020-11-17T15:45:34Z"},"title":"Гречка","verified":false,"content":{"kcal":343,"proteins":13.25,"fats":3.4,"mono":1.04,"poly":1.039,"saturated":0,"carbohydrates":71.5,"saccharide":0,"alimentary_fiber":0},"other":{"cellulose":10,"cholesterol":0,"alcohol":0,"water":0,"salt":0,"sodium":1},"minerals":{"Fe":0,"K":460,"Ca":0,"Mg":0,"Zn":0},"vitamins":{"A":0,"B":0,"B1":0,"B11":0,"B12":0,"B2":0,"B3":0,"B4":0,"B5":0,"B6":0,"B7":0,"C":0,"D":0,"E":0,"K":0},"serving_sizes":null,"is_helpful":false,"standard":100,"equivalent":"г.","creation_date":"2020-11-19T14:59:10Z","updated_date":"2020-11-19T15:06:38Z"},"creation_date":"2020-11-27T00:04:09Z"},';
-    str +=
-        '{"uuid":"dc96e8fa-3027-11eb-b41d-978a5786b26e","food_type":{"uuid":"c6a91cbc-3026-11eb-b41d-eb74779b88bf","name":"second_snacks"},"value":{"uuid":"c768e164-2a77-11eb-8fa7-634c1c241190","user":{"uuid":"edf4a95e-28eb-11eb-86b1-23a49a225707","name":"ulife","user_info":{"uuid":"2494e960-28ec-11eb-86b1-5715fe76f81a","first_name":"ulife","last_name":"ulife","avatar_url":"http://default"},"creation_date":"2020-11-17T15:45:34Z","updated_date":"2020-11-17T15:45:34Z"},"title":"Гречка","verified":false,"content":{"kcal":343,"proteins":13.25,"fats":3.4,"mono":1.04,"poly":1.039,"saturated":0,"carbohydrates":71.5,"saccharide":0,"alimentary_fiber":0},"other":{"cellulose":10,"cholesterol":0,"alcohol":0,"water":0,"salt":0,"sodium":1},"minerals":{"Fe":0,"K":460,"Ca":0,"Mg":0,"Zn":0},"vitamins":{"A":0,"B":0,"B1":0,"B11":0,"B12":0,"B2":0,"B3":0,"B4":0,"B5":0,"B6":0,"B7":0,"C":0,"D":0,"E":0,"K":0},"serving_sizes":null,"is_helpful":false,"standard":100,"equivalent":"г.","creation_date":"2020-11-19T14:59:10Z","updated_date":"2020-11-19T15:06:38Z"},"creation_date":"2020-11-27T00:04:09Z"},';
-    str +=
-        '{"uuid":"dc96e8fa-3027-11eb-b41d-978a5786b26e","food_type":{"uuid":"c6a91cbc-3026-11eb-b41d-eb74779b88bf","name":"dinner"},"value":{"uuid":"c768e164-2a77-11eb-8fa7-634c1c241190","user":{"uuid":"edf4a95e-28eb-11eb-86b1-23a49a225707","name":"ulife","user_info":{"uuid":"2494e960-28ec-11eb-86b1-5715fe76f81a","first_name":"ulife","last_name":"ulife","avatar_url":"http://default"},"creation_date":"2020-11-17T15:45:34Z","updated_date":"2020-11-17T15:45:34Z"},"title":"Гречка","verified":false,"content":{"kcal":343,"proteins":13.25,"fats":3.4,"mono":1.04,"poly":1.039,"saturated":0,"carbohydrates":71.5,"saccharide":0,"alimentary_fiber":0},"other":{"cellulose":10,"cholesterol":0,"alcohol":0,"water":0,"salt":0,"sodium":1},"minerals":{"Fe":0,"K":460,"Ca":0,"Mg":0,"Zn":0},"vitamins":{"A":0,"B":0,"B1":0,"B11":0,"B12":0,"B2":0,"B3":0,"B4":0,"B5":0,"B6":0,"B7":0,"C":0,"D":0,"E":0,"K":0},"serving_sizes":null,"is_helpful":false,"standard":100,"equivalent":"г.","creation_date":"2020-11-19T14:59:10Z","updated_date":"2020-11-19T15:06:38Z"},"creation_date":"2020-11-27T00:04:09Z"},';
-    str +=
-        '{"uuid":"dc96e8fa-3027-11eb-b41d-978a5786b26e","food_type":{"uuid":"c6a91cbc-3026-11eb-b41d-eb74779b88bf","name":"additives"},"value":{"uuid":"c768e164-2a77-11eb-8fa7-634c1c241190","user":{"uuid":"edf4a95e-28eb-11eb-86b1-23a49a225707","name":"ulife","user_info":{"uuid":"2494e960-28ec-11eb-86b1-5715fe76f81a","first_name":"ulife","last_name":"ulife","avatar_url":"http://default"},"creation_date":"2020-11-17T15:45:34Z","updated_date":"2020-11-17T15:45:34Z"},"title":"Гречка","verified":false,"content":{"kcal":343,"proteins":13.25,"fats":3.4,"mono":1.04,"poly":1.039,"saturated":0,"carbohydrates":71.5,"saccharide":0,"alimentary_fiber":0},"other":{"cellulose":10,"cholesterol":0,"alcohol":0,"water":0,"salt":0,"sodium":1},"minerals":{"Fe":0,"K":460,"Ca":0,"Mg":0,"Zn":0},"vitamins":{"A":0,"B":0,"B1":0,"B11":0,"B12":0,"B2":0,"B3":0,"B4":0,"B5":0,"B6":0,"B7":0,"C":0,"D":0,"E":0,"K":0},"serving_sizes":null,"is_helpful":false,"standard":100,"equivalent":"г.","creation_date":"2020-11-19T14:59:10Z","updated_date":"2020-11-19T15:06:38Z"},"creation_date":"2020-11-27T00:04:09Z"}]';
-    this.foodDiary = foodsDiaryFromJson(str);
+  Future<void> getData() async {
+    String token = await read_storage('token');
+    var response = await new Dio().get(MyApp.URL + '/food_diary/by_date',
+        queryParameters: <String, dynamic>{
+          "date": this.dateTime.toUtc().toIso8601String()
+        },
+        options: Options(headers: <String, dynamic>{"user_token": token}));
+
+    this.foodDiary.clear();
+    this.breakfastCount = 0;
+    this.firstSnacksCount = 0;
+    this.lunchCount = 0;
+    this.secondSnacksCount = 0;
+    this.dinnerCount = 0;
+    this.additivesCount = 0;
+
+    this.breakfastProteins = 0;
+    this.firstSnacksProteins = 0;
+    this.lunchProteins = 0;
+    this.secondSnacksProteins = 0;
+    this.dinnerProteins = 0;
+
+    this.breakfastFats = 0;
+    this.firstSnacksFats = 0;
+    this.lunchFats = 0;
+    this.secondSnacksFats = 0;
+    this.dinnerFats = 0;
+
+    this.breakfastCarbohydrates = 0;
+    this.firstSnacksCarbohydrates = 0;
+    this.lunchCarbohydrates = 0;
+    this.secondSnacksCarbohydrates = 0;
+    this.dinnerCarbohydrates = 0;
+
+    this.breakfastKcal = 0;
+    this.firstSnacksKcal = 0;
+    this.lunchKcal = 0;
+    this.secondSnackstKcal = 0;
+    this.dinnerKcal = 0;
+
+    this.breakfastAlimentaryFiber = 0;
+    this.firstSnacksAlimentaryFiber = 0;
+    this.lunchAlimentaryFiber = 0;
+    this.secondSnackstAlimentaryFiber = 0;
+    this.dinnerAlimentaryFiber = 0;
+
+    this.breakfastSaccharide = 0;
+    this.firstSnacksSaccharide = 0;
+    this.lunchSaccharide = 0;
+    this.secondSnackstSaccharide = 0;
+    this.dinnerSaccharide = 0;
+
+    this.breakfastCholesterol = 0;
+    this.firstSnacksCholesterol = 0;
+    this.lunchCholesterol = 0;
+    this.secondSnackstCholesterol = 0;
+    this.dinnerCholesterol = 0;
+
+    this.breakfastMono = 0;
+    this.firstSnacksMono = 0;
+    this.lunchMono = 0;
+    this.secondSnackstMono = 0;
+    this.dinnerMono = 0;
+
+    this.breakfastPoly = 0;
+    this.firstSnacksPoly = 0;
+    this.lunchPoly = 0;
+    this.secondSnackstPoly = 0;
+    this.dinnerPoly = 0;
+
+    this.breakfastIron = 0;
+    this.firstSnacksIron = 0;
+    this.lunchIron = 0;
+    this.secondSnackstIron = 0;
+    this.dinnerIron = 0;
+
+    this.breakfastPotassium = 0;
+    this.firstSnacksPotassium = 0;
+    this.lunchPotassium = 0;
+    this.secondSnackstPotassium = 0;
+    this.dinnerPotassium = 0;
+
+    this.breakfastCalcium = 0;
+    this.firstSnacksCalcium = 0;
+    this.lunchCalcium = 0;
+    this.secondSnackstCalcium = 0;
+    this.dinnerCalcium = 0;
+
+    this.breakfastMagnesium = 0;
+    this.firstSnacksMagnesium = 0;
+    this.lunchMagnesium = 0;
+    this.secondSnackstMagnesium = 0;
+    this.dinnerMagnesium = 0;
+
+    this.breakfastZinc = 0;
+    this.firstSnacksZinc = 0;
+    this.lunchZinc = 0;
+    this.secondSnackstZinc = 0;
+    this.dinnerZinc = 0;
+
+    this.breakfastA = 0;
+    this.firstSnacksA = 0;
+    this.lunchA = 0;
+    this.secondSnackstA = 0;
+    this.dinnerA = 0;
+
+    this.breakfastB = 0;
+    this.firstSnacksB = 0;
+    this.lunchB = 0;
+    this.secondSnackstB = 0;
+    this.dinnerB = 0;
+
+    this.breakfastB1 = 0;
+    this.firstSnacksB1 = 0;
+    this.lunchB1 = 0;
+    this.secondSnackstB1 = 0;
+    this.dinnerB1 = 0;
+
+    this.breakfastB11 = 0;
+    this.firstSnacksB11 = 0;
+    this.lunchB11 = 0;
+    this.secondSnackstB11 = 0;
+    this.dinnerB11 = 0;
+
+    this.breakfastB12 = 0;
+    this.firstSnacksB12 = 0;
+    this.lunchB12 = 0;
+    this.secondSnackstB12 = 0;
+    this.dinnerB12 = 0;
+
+    this.breakfastB2 = 0;
+    this.firstSnacksB2 = 0;
+    this.lunchB2 = 0;
+    this.secondSnackstB2 = 0;
+    this.dinnerB2 = 0;
+
+    this.breakfastB3 = 0;
+    this.firstSnacksB3 = 0;
+    this.lunchB3 = 0;
+    this.secondSnackstB3 = 0;
+    this.dinnerB3 = 0;
+
+    this.breakfastB4 = 0;
+    this.firstSnacksB4 = 0;
+    this.lunchB4 = 0;
+    this.secondSnackstB4 = 0;
+    this.dinnerB4 = 0;
+
+    this.breakfastB5 = 0;
+    this.firstSnacksB5 = 0;
+    this.lunchB5 = 0;
+    this.secondSnackstB5 = 0;
+    this.dinnerB5 = 0;
+
+    this.breakfastB6 = 0;
+    this.firstSnacksB6 = 0;
+    this.lunchB6 = 0;
+    this.secondSnackstB6 = 0;
+    this.dinnerB6 = 0;
+
+    this.breakfastB7 = 0;
+    this.firstSnacksB7 = 0;
+    this.lunchB7 = 0;
+    this.secondSnackstB7 = 0;
+    this.dinnerB7 = 0;
+
+    this.breakfastC = 0;
+    this.firstSnacksC = 0;
+    this.lunchC = 0;
+    this.secondSnackstC = 0;
+    this.dinnerC = 0;
+
+    this.breakfastD = 0;
+    this.firstSnacksD = 0;
+    this.lunchD = 0;
+    this.secondSnackstD = 0;
+    this.dinnerD = 0;
+
+    this.breakfastE = 0;
+    this.firstSnacksE = 0;
+    this.lunchE = 0;
+    this.secondSnackstE = 0;
+    this.dinnerE = 0;
+
+    this.breakfastK = 0;
+    this.firstSnacksK = 0;
+    this.lunchK = 0;
+    this.secondSnackstK = 0;
+    this.dinnerK = 0;
+
+    // print();
+
+    // var str =
+    //     '[{"uuid":"dc96e8fa-3027-11eb-b41d-978a5786b26e","food_type":{"uuid":"c6a91cbc-3026-11eb-b41d-eb74779b88bf","name":"breakfast"},"value":{"uuid":"c768e164-2a77-11eb-8fa7-634c1c241190","user":{"uuid":"edf4a95e-28eb-11eb-86b1-23a49a225707","name":"ulife","user_info":{"uuid":"2494e960-28ec-11eb-86b1-5715fe76f81a","first_name":"ulife","last_name":"ulife","avatar_url":"http://default"},"creation_date":"2020-11-17T15:45:34Z","updated_date":"2020-11-17T15:45:34Z"},"title":"Гречка","verified":false,"content":{"kcal":343,"proteins":13.25,"fats":3.4,"mono":1.04,"poly":1.039,"saturated":0,"carbohydrates":71.5,"saccharide":0,"alimentary_fiber":0},"other":{"cellulose":10,"cholesterol":0,"alcohol":0,"water":0,"salt":0,"sodium":1},"minerals":{"Fe":0,"K":460,"Ca":0,"Mg":0,"Zn":0},"vitamins":{"A":0,"B":0,"B1":0,"B11":0,"B12":0,"B2":0,"B3":0,"B4":0,"B5":0,"B6":0,"B7":0,"C":0,"D":0,"E":0,"K":0},"serving_sizes":null,"is_helpful":false,"standard":100,"equivalent":"г.","creation_date":"2020-11-19T14:59:10Z","updated_date":"2020-11-19T15:06:38Z"},"creation_date":"2020-11-27T00:04:09Z"},';
+    // str +=
+    //     '{"uuid":"dc96e8fa-3027-11eb-b41d-978a5786b26e","food_type":{"uuid":"c6a91cbc-3026-11eb-b41d-eb74779b88bf","name":"first_snacks"},"value":{"uuid":"c768e164-2a77-11eb-8fa7-634c1c241190","user":{"uuid":"edf4a95e-28eb-11eb-86b1-23a49a225707","name":"ulife","user_info":{"uuid":"2494e960-28ec-11eb-86b1-5715fe76f81a","first_name":"ulife","last_name":"ulife","avatar_url":"http://default"},"creation_date":"2020-11-17T15:45:34Z","updated_date":"2020-11-17T15:45:34Z"},"title":"Гречка","verified":false,"content":{"kcal":343,"proteins":13.25,"fats":3.4,"mono":1.04,"poly":1.039,"saturated":0,"carbohydrates":71.5,"saccharide":0,"alimentary_fiber":0},"other":{"cellulose":10,"cholesterol":0,"alcohol":0,"water":0,"salt":0,"sodium":1},"minerals":{"Fe":0,"K":460,"Ca":0,"Mg":0,"Zn":0},"vitamins":{"A":0,"B":0,"B1":0,"B11":0,"B12":0,"B2":0,"B3":0,"B4":0,"B5":0,"B6":0,"B7":0,"C":0,"D":0,"E":0,"K":0},"serving_sizes":null,"is_helpful":false,"standard":100,"equivalent":"г.","creation_date":"2020-11-19T14:59:10Z","updated_date":"2020-11-19T15:06:38Z"},"creation_date":"2020-11-27T00:04:09Z"},';
+    // str +=
+    //     '{"uuid":"dc96e8fa-3027-11eb-b41d-978a5786b26e","food_type":{"uuid":"c6a91cbc-3026-11eb-b41d-eb74779b88bf","name":"breakfast"},"value":{"uuid":"c768e164-2a77-11eb-8fa7-634c1c241190","user":{"uuid":"edf4a95e-28eb-11eb-86b1-23a49a225707","name":"ulife","user_info":{"uuid":"2494e960-28ec-11eb-86b1-5715fe76f81a","first_name":"ulife","last_name":"ulife","avatar_url":"http://default"},"creation_date":"2020-11-17T15:45:34Z","updated_date":"2020-11-17T15:45:34Z"},"title":"Гречка","verified":false,"content":{"kcal":343,"proteins":13.25,"fats":3.4,"mono":1.04,"poly":1.039,"saturated":0,"carbohydrates":71.5,"saccharide":0,"alimentary_fiber":0},"other":{"cellulose":10,"cholesterol":0,"alcohol":0,"water":0,"salt":0,"sodium":1},"minerals":{"Fe":0,"K":460,"Ca":0,"Mg":0,"Zn":0},"vitamins":{"A":0,"B":0,"B1":0,"B11":0,"B12":0,"B2":0,"B3":0,"B4":0,"B5":0,"B6":0,"B7":0,"C":0,"D":0,"E":0,"K":0},"serving_sizes":null,"is_helpful":false,"standard":100,"equivalent":"г.","creation_date":"2020-11-19T14:59:10Z","updated_date":"2020-11-19T15:06:38Z"},"creation_date":"2020-11-27T00:04:09Z"},';
+    // str +=
+    //     '{"uuid":"dc96e8fa-3027-11eb-b41d-978a5786b26e","food_type":{"uuid":"c6a91cbc-3026-11eb-b41d-eb74779b88bf","name":"lunch"},"value":{"uuid":"c768e164-2a77-11eb-8fa7-634c1c241190","user":{"uuid":"edf4a95e-28eb-11eb-86b1-23a49a225707","name":"ulife","user_info":{"uuid":"2494e960-28ec-11eb-86b1-5715fe76f81a","first_name":"ulife","last_name":"ulife","avatar_url":"http://default"},"creation_date":"2020-11-17T15:45:34Z","updated_date":"2020-11-17T15:45:34Z"},"title":"Гречка","verified":false,"content":{"kcal":343,"proteins":13.25,"fats":3.4,"mono":1.04,"poly":1.039,"saturated":0,"carbohydrates":71.5,"saccharide":0,"alimentary_fiber":0},"other":{"cellulose":10,"cholesterol":0,"alcohol":0,"water":0,"salt":0,"sodium":1},"minerals":{"Fe":0,"K":460,"Ca":0,"Mg":0,"Zn":0},"vitamins":{"A":0,"B":0,"B1":0,"B11":0,"B12":0,"B2":0,"B3":0,"B4":0,"B5":0,"B6":0,"B7":0,"C":0,"D":0,"E":0,"K":0},"serving_sizes":null,"is_helpful":false,"standard":100,"equivalent":"г.","creation_date":"2020-11-19T14:59:10Z","updated_date":"2020-11-19T15:06:38Z"},"creation_date":"2020-11-27T00:04:09Z"},';
+    // str +=
+    //     '{"uuid":"dc96e8fa-3027-11eb-b41d-978a5786b26e","food_type":{"uuid":"c6a91cbc-3026-11eb-b41d-eb74779b88bf","name":"second_snacks"},"value":{"uuid":"c768e164-2a77-11eb-8fa7-634c1c241190","user":{"uuid":"edf4a95e-28eb-11eb-86b1-23a49a225707","name":"ulife","user_info":{"uuid":"2494e960-28ec-11eb-86b1-5715fe76f81a","first_name":"ulife","last_name":"ulife","avatar_url":"http://default"},"creation_date":"2020-11-17T15:45:34Z","updated_date":"2020-11-17T15:45:34Z"},"title":"Гречка","verified":false,"content":{"kcal":343,"proteins":13.25,"fats":3.4,"mono":1.04,"poly":1.039,"saturated":0,"carbohydrates":71.5,"saccharide":0,"alimentary_fiber":0},"other":{"cellulose":10,"cholesterol":0,"alcohol":0,"water":0,"salt":0,"sodium":1},"minerals":{"Fe":0,"K":460,"Ca":0,"Mg":0,"Zn":0},"vitamins":{"A":0,"B":0,"B1":0,"B11":0,"B12":0,"B2":0,"B3":0,"B4":0,"B5":0,"B6":0,"B7":0,"C":0,"D":0,"E":0,"K":0},"serving_sizes":null,"is_helpful":false,"standard":100,"equivalent":"г.","creation_date":"2020-11-19T14:59:10Z","updated_date":"2020-11-19T15:06:38Z"},"creation_date":"2020-11-27T00:04:09Z"},';
+    // str +=
+    //     '{"uuid":"dc96e8fa-3027-11eb-b41d-978a5786b26e","food_type":{"uuid":"c6a91cbc-3026-11eb-b41d-eb74779b88bf","name":"dinner"},"value":{"uuid":"c768e164-2a77-11eb-8fa7-634c1c241190","user":{"uuid":"edf4a95e-28eb-11eb-86b1-23a49a225707","name":"ulife","user_info":{"uuid":"2494e960-28ec-11eb-86b1-5715fe76f81a","first_name":"ulife","last_name":"ulife","avatar_url":"http://default"},"creation_date":"2020-11-17T15:45:34Z","updated_date":"2020-11-17T15:45:34Z"},"title":"Гречка","verified":false,"content":{"kcal":343,"proteins":13.25,"fats":3.4,"mono":1.04,"poly":1.039,"saturated":0,"carbohydrates":71.5,"saccharide":0,"alimentary_fiber":0},"other":{"cellulose":10,"cholesterol":0,"alcohol":0,"water":0,"salt":0,"sodium":1},"minerals":{"Fe":0,"K":460,"Ca":0,"Mg":0,"Zn":0},"vitamins":{"A":0,"B":0,"B1":0,"B11":0,"B12":0,"B2":0,"B3":0,"B4":0,"B5":0,"B6":0,"B7":0,"C":0,"D":0,"E":0,"K":0},"serving_sizes":null,"is_helpful":false,"standard":100,"equivalent":"г.","creation_date":"2020-11-19T14:59:10Z","updated_date":"2020-11-19T15:06:38Z"},"creation_date":"2020-11-27T00:04:09Z"},';
+    // str +=
+    //     '{"uuid":"dc96e8fa-3027-11eb-b41d-978a5786b26e","food_type":{"uuid":"c6a91cbc-3026-11eb-b41d-eb74779b88bf","name":"dinner"},"value":{"uuid":"c768e164-2a77-11eb-8fa7-634c1c241190","user":{"uuid":"edf4a95e-28eb-11eb-86b1-23a49a225707","name":"ulife","user_info":{"uuid":"2494e960-28ec-11eb-86b1-5715fe76f81a","first_name":"ulife","last_name":"ulife","avatar_url":"http://default"},"creation_date":"2020-11-17T15:45:34Z","updated_date":"2020-11-17T15:45:34Z"},"title":"Гречка","verified":false,"content":{"kcal":343,"proteins":13.25,"fats":3.4,"mono":1.04,"poly":1.039,"saturated":0,"carbohydrates":71.5,"saccharide":0,"alimentary_fiber":0},"other":{"cellulose":10,"cholesterol":0,"alcohol":0,"water":0,"salt":0,"sodium":1},"minerals":{"Fe":0,"K":460,"Ca":0,"Mg":0,"Zn":0},"vitamins":{"A":0,"B":0,"B1":0,"B11":0,"B12":0,"B2":0,"B3":0,"B4":0,"B5":0,"B6":0,"B7":0,"C":0,"D":0,"E":0,"K":0},"serving_sizes":null,"is_helpful":false,"standard":100,"equivalent":"г.","creation_date":"2020-11-19T14:59:10Z","updated_date":"2020-11-19T15:06:38Z"},"creation_date":"2020-11-27T00:04:09Z"},';
+    // str +=
+    //     '{"uuid":"dc96e8fa-3027-11eb-b41d-978a5786b26e","food_type":{"uuid":"c6a91cbc-3026-11eb-b41d-eb74779b88bf","name":"additives"},"value":{"uuid":"c768e164-2a77-11eb-8fa7-634c1c241190","user":{"uuid":"edf4a95e-28eb-11eb-86b1-23a49a225707","name":"ulife","user_info":{"uuid":"2494e960-28ec-11eb-86b1-5715fe76f81a","first_name":"ulife","last_name":"ulife","avatar_url":"http://default"},"creation_date":"2020-11-17T15:45:34Z","updated_date":"2020-11-17T15:45:34Z"},"title":"Гречка","verified":false,"content":{"kcal":343,"proteins":13.25,"fats":3.4,"mono":1.04,"poly":1.039,"saturated":0,"carbohydrates":71.5,"saccharide":0,"alimentary_fiber":0},"other":{"cellulose":10,"cholesterol":0,"alcohol":0,"water":0,"salt":0,"sodium":1},"minerals":{"Fe":0,"K":460,"Ca":0,"Mg":0,"Zn":0},"vitamins":{"A":0,"B":0,"B1":0,"B11":0,"B12":0,"B2":0,"B3":0,"B4":0,"B5":0,"B6":0,"B7":0,"C":0,"D":0,"E":0,"K":0},"serving_sizes":null,"is_helpful":false,"standard":100,"equivalent":"г.","creation_date":"2020-11-19T14:59:10Z","updated_date":"2020-11-19T15:06:38Z"},"creation_date":"2020-11-27T00:04:09Z"}]';
+    this.foodDiary = foodsDiaryFromJson(json.encoder.convert(response.data));
 
     for (var item in this.foodDiary) {
       if (item.foodType.name == "breakfast") {
@@ -400,6 +593,16 @@ class _Diary_WidgetState extends State<Diary_Widget> {
         this.additivesCount++;
       }
     }
+    setState(() {});
+  }
+
+  _Diary_WidgetState() {
+    this.dateTime = DateTime.now();
+    this.formattedDateD = DateFormat('dd').format(this.dateTime);
+    this.formattedDateM = DateFormat('MM').format(this.dateTime);
+    formattedDateM = months[formattedDateM];
+    this.formattedDateY = DateFormat('yyyy').format(this.dateTime);
+    getData();
   }
 
   var size;
@@ -454,8 +657,12 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                   ),
                   padding: const EdgeInsets.all(0),
                   onPressed: () {
-                    _showErrorDialog('ОЙ...',
-                        'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+                    this.dateTime = this.dateTime.subtract(Duration(days: 1));
+                    this.formattedDateD = DateFormat('dd').format(this.dateTime);
+                    this.formattedDateM = DateFormat('MM').format(this.dateTime);
+                    formattedDateM = months[formattedDateM];
+                    this.formattedDateY = DateFormat('yyyy').format(this.dateTime);
+                    getData();
                   }),
             ),
             Expanded(
@@ -476,8 +683,12 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                   ),
                   padding: const EdgeInsets.all(0),
                   onPressed: () {
-                    _showErrorDialog('ОЙ...',
-                        'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+                    this.dateTime = this.dateTime.add(Duration(days: 1));
+                    this.formattedDateD = DateFormat('dd').format(this.dateTime);
+                    this.formattedDateM = DateFormat('MM').format(this.dateTime);
+                    formattedDateM = months[formattedDateM];
+                    this.formattedDateY = DateFormat('yyyy').format(this.dateTime);
+                    getData();
                   }),
             ),
           ],

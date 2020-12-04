@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:u_life/models/user.dart';
+
 List<Product> productsFromJson(String str) =>
     List<Product>.from(json.decode(str).map((x) => Product.fromJson(x)));
 
@@ -45,7 +47,7 @@ class Product {
 
   factory Product.fromJson(Map<String, dynamic> json) => Product(
         uuid: json["uuid"],
-        user: User.fromJson(json["user"]),
+        user: User.fromJsonWithOutAccessGroup(json["user"]),
         title: json["title"],
         verified: json["verified"],
         content: Content.fromJson(json["content"]),
@@ -62,7 +64,7 @@ class Product {
 
   Map<String, dynamic> toJson() => {
         "uuid": uuid,
-        "user": user.toJson(),
+        "user": user.toJsonWithOutAccessGroup(),
         "title": title,
         "verified": verified,
         "content": content.toJson(),
@@ -194,65 +196,65 @@ class Other {
       };
 }
 
-class User {
-  User({
-    this.uuid,
-    this.name,
-    this.userInfo,
-    this.creationDate,
-    this.updatedDate,
-  });
+// class User {
+//   User({
+//     this.uuid,
+//     this.name,
+//     this.userInfo,
+//     this.creationDate,
+//     this.updatedDate,
+//   });
 
-  String uuid;
-  String name;
-  UserInfo userInfo;
-  DateTime creationDate;
-  DateTime updatedDate;
+//   String uuid;
+//   String name;
+//   UserInfo userInfo;
+//   DateTime creationDate;
+//   DateTime updatedDate;
 
-  factory User.fromJson(Map<String, dynamic> json) => User(
-        uuid: json["uuid"],
-        name: json["name"],
-        userInfo: UserInfo.fromJson(json["user_info"]),
-        creationDate: DateTime.parse(json["creation_date"]),
-        updatedDate: DateTime.parse(json["updated_date"]),
-      );
+//   factory User.fromJson(Map<String, dynamic> json) => User(
+//         uuid: json["uuid"],
+//         name: json["name"],
+//         userInfo: UserInfo.fromJson(json["user_info"]),
+//         creationDate: DateTime.parse(json["creation_date"]),
+//         updatedDate: DateTime.parse(json["updated_date"]),
+//       );
 
-  Map<String, dynamic> toJson() => {
-        "uuid": uuid,
-        "name": name,
-        "user_info": userInfo.toJson(),
-        "creation_date": creationDate.toIso8601String(),
-        "updated_date": updatedDate.toIso8601String(),
-      };
-}
+//   Map<String, dynamic> toJson() => {
+//         "uuid": uuid,
+//         "name": name,
+//         "user_info": userInfo.toJson(),
+//         "creation_date": creationDate.toIso8601String(),
+//         "updated_date": updatedDate.toIso8601String(),
+//       };
+// }
 
-class UserInfo {
-  UserInfo({
-    this.uuid,
-    this.firstName,
-    this.lastName,
-    this.avatarUrl,
-  });
+// class UserInfo {
+//   UserInfo({
+//     this.uuid,
+//     this.firstName,
+//     this.lastName,
+//     this.avatarUrl,
+//   });
 
-  String uuid;
-  String firstName;
-  String lastName;
-  String avatarUrl;
+//   String uuid;
+//   String firstName;
+//   String lastName;
+//   String avatarUrl;
 
-  factory UserInfo.fromJson(Map<String, dynamic> json) => UserInfo(
-        uuid: json["uuid"],
-        firstName: json["first_name"],
-        lastName: json["last_name"],
-        avatarUrl: json["avatar_url"],
-      );
+//   factory UserInfo.fromJson(Map<String, dynamic> json) => UserInfo(
+//         uuid: json["uuid"],
+//         firstName: json["first_name"],
+//         lastName: json["last_name"],
+//         avatarUrl: json["avatar_url"],
+//       );
 
-  Map<String, dynamic> toJson() => {
-        "uuid": uuid,
-        "first_name": firstName,
-        "last_name": lastName,
-        "avatar_url": avatarUrl,
-      };
-}
+//   Map<String, dynamic> toJson() => {
+//         "uuid": uuid,
+//         "first_name": firstName,
+//         "last_name": lastName,
+//         "avatar_url": avatarUrl,
+//       };
+// }
 
 class Vitamins {
   Vitamins({

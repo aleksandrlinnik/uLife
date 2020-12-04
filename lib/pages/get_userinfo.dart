@@ -1,6 +1,11 @@
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:date_time_picker/date_time_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+import 'package:u_life/models/search_products.dart';
+import 'package:u_life/models/user.dart';
 
 import '../main.dart';
 import '../token.dart';
@@ -144,13 +149,20 @@ class _GetUserInfoState extends State<GetUserInfo> {
                       fillColor: MyApp.Color_text),
                   style: TextStyle(color: MyApp.Color_text),
                 ),
-                TextField(
-                  keyboardType: TextInputType.datetime,
-                  decoration: InputDecoration(
-                      labelText: 'Дата рождения',
-                      labelStyle: TextStyle(color: MyApp.Color_text),
-                      fillColor: MyApp.Color_text),
+                DateTimePicker(
                   style: TextStyle(color: MyApp.Color_text),
+                  type: DateTimePickerType.date,
+                  dateMask: 'd.M.yyyy г.',
+                  initialValue: DateTime.now().toString(),
+                  firstDate: DateTime(1900),
+                  lastDate: DateTime(2050),
+                  dateLabelText: 'Дата рождения',
+                  onChanged: (val) {
+                    this.birthday = DateTime.parse(val);
+                  },
+                  /*onSaved: (val) {
+                    birthday = DateTime.parse(val);
+                  },*/
                 ),
                 Theme(
                   data: Theme.of(context).copyWith(
@@ -473,16 +485,89 @@ class _GetUserInfoState extends State<GetUserInfo> {
                   ),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(18.0)),
-                  onPressed: () {
-                    Navigator.pushAndRemoveUntil(
-                        context,
-                        MaterialPageRoute(builder: (context) => HomePage(0)),
-                        ModalRoute.withName("/Home"));
+                  onPressed: () async {
+                    String token = await read_storage('token');
+                    // print('test: ' +
+                    //     birthday.toUtc().toIso8601String() +
+                    //     "/" +
+                    //     int.parse(base_weight).toString());
+
+                    var data = userInfoToJson(new UserInfo(
+                        firstName: first_name,
+                        lastName: last_name,
+                        birthday: DateTime.now(),
+                        baseWeight: int.parse(base_weight),
+                        country: country,
+                        phone: phone,
+                        sex: sex,
+                        avatarUrl: avatar_url));
+                    var getuser_info = await http.post(
+                      MyApp.URL + '/user/info/insert',
+                      headers: <String, String>{
+                        'Content-Type': 'application/json; charset=UTF-8',
+                        'user_token': token
+                      },
+                      body: data,
+                    );
+                    Map<String, dynamic> respons;
+                    try {
+                      respons = jsonDecode(getuser_info.body);
+                    } catch (e) {
+                      print('Error jsonDecode: ' + e.toString());
+                    }
+                    try {
+                      if (getuser_info.statusCode == 200) {
+                        Navigator.pushAndRemoveUntil(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => HomePage(0)),
+                            ModalRoute.withName("/Home"));
+                      }
+                      if (getuser_info.statusCode > 299 &&
+                          getuser_info.statusCode < 600) {
+                        _showErrorDialog('Возникла ошибка', respons["error"]);
+                      }
+                    } catch (e) {
+                      print('Error server' + e.toString());
+                    }
                   }),
             ),
           ],
         ),
       );
     }
+  }
+
+  Future<void> _showErrorDialog(String title, String text) async {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false, // user must tap button!
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: MyApp.Color_background,
+          title: Text(
+            title,
+            style:
+                TextStyle(color: MyApp.Color_text, fontWeight: FontWeight.bold),
+          ),
+          content: SingleChildScrollView(
+            child: ListBody(
+              children: <Widget>[
+                Text(text, style: TextStyle(color: MyApp.Color_text)),
+              ],
+            ),
+          ),
+          actions: <Widget>[
+            FlatButton(
+              textColor: MyApp.Color_accent,
+              onPressed: () {
+                Navigator.of(context, rootNavigator: true).pop('dialog');
+              },
+              child: Text('Закрыть'),
+            ),
+          ],
+        );
+      },
+    );
   }
 }

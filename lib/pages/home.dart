@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import 'package:u_life/models/diary_widget.dart';
-import 'package:u_life/models/news_widget.dart';
-import 'package:u_life/models/chatList_widget.dart';
-import 'package:u_life/models/profile_widget.dart';
-import 'package:u_life/models/noPage_widget.dart';
+import 'package:u_life/widgets/diary_widget.dart';
+import 'package:u_life/widgets/news_widget.dart';
+import 'package:u_life/widgets/chatList_widget.dart';
+import 'package:u_life/widgets/profile_widget.dart';
+import 'package:u_life/widgets/noPage_widget.dart';
 
 import '../main.dart';
 

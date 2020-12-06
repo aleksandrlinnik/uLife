@@ -1,0 +1,336 @@
+import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
+import 'package:u_life/token.dart';
+import 'package:u_life/models/search_products.dart';
+import 'package:u_life/widgets/product_widget.dart';
+import '../main.dart';
+
+class Search extends StatelessWidget {
+  String type;
+
+  Search(String type) {
+    this.type = type;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return DefaultTabController(
+      length: 3,
+      initialIndex: 1,
+      child: Scaffold(
+        appBar: AppBar(
+          iconTheme: IconThemeData(
+            color: MyApp.Color_text,
+          ),
+          backgroundColor: MyApp.Color_background,
+          title: Text(
+            'Добавить продукт',
+            style: TextStyle(color: MyApp.Color_text),
+          ),
+          actions: [
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+            ),
+          ],
+          //bottomOpacity: 0.0,
+          elevation: 0.0,
+          bottom: TabBar(
+            tabs: [
+              Tab(
+                child: Text(
+                  'Избранное',
+                  style: TextStyle(color: MyApp.Color_text),
+                ),
+              ),
+              Tab(
+                  child: Text(
+                'Поиск',
+                style: TextStyle(color: MyApp.Color_text),
+              )),
+              Tab(
+                  child: Text(
+                'История',
+                style: TextStyle(color: MyApp.Color_text),
+              )),
+            ],
+          ),
+        ),
+        body: TabBarView(
+          children: [Favourites(), SearchList(this.type), History()],
+        ),
+        backgroundColor: MyApp.Color_background,
+      ),
+    );
+  }
+}
+
+String search = '';
+
+class SearchList extends StatefulWidget {
+  String type;
+  SearchList(String type) {
+    this.type = type;
+  }
+
+  @override
+  _SearchState createState() => _SearchState(type);
+}
+
+class _SearchState extends State<SearchList> {
+  String type;
+  _SearchState(String type) {
+    this.type = type;
+  }
+  static bool search_true = false;
+  static List<Product> product_list = List<Product>();
+  int from = 0;
+  int to = 50;
+
+  final TextEditingController _search = new TextEditingController();
+
+  Widget foo() {
+    if (product_list.length == 0 || search == '') {
+      return Container(
+        child: Column(
+          children: [
+            Container(
+              margin: const EdgeInsets.symmetric(vertical: 30.0),
+              padding: const EdgeInsets.symmetric(horizontal: 20.0),
+              child: Icon(
+                Icons.search,
+                color: MyApp.Color_accent,
+                size: 120,
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 20.0),
+              child: Text(
+                'Начните вводить название продукта для того, чтобы увидеть полный список.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: MyApp.Color_text,
+                  fontSize: 21,
+                ),
+              ),
+            )
+          ],
+        ),
+      );
+    } else {
+      return Container(
+        margin: EdgeInsets.all(10.0),
+        padding: EdgeInsets.all(20.0),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          color: MyApp.Color_block,
+        ),
+        child: ListView.builder(
+            shrinkWrap: true,
+            itemCount: product_list?.length ?? 0,
+            physics: NeverScrollableScrollPhysics(),
+            itemBuilder: (BuildContext context, int index) {
+              if (search_true == true) {
+                if (product_list[index].verified == search_true) {
+                  return Container(
+                    padding: const EdgeInsets.symmetric(vertical: 2.0),
+                    decoration: BoxDecoration(
+                      border: Border(
+                          bottom: BorderSide(
+                              color: MyApp.Color_text60, width: 1.0)),
+                    ),
+                    child: FlatButton(
+                      child: Container(
+                        width: double.infinity,
+                        child: Text(
+                          '${product_list[index].title}',
+                          style:
+                              TextStyle(fontSize: 14, color: MyApp.Color_text),
+                          textAlign: TextAlign.left,
+                        ),
+                      ),
+                      onPressed: () {
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) =>
+                                    Product_Page(product_list[index].uuid, this.type)));
+                      },
+                    ),
+                  );
+                }
+              } else {
+                return Container(
+                  padding: const EdgeInsets.symmetric(vertical: 2.0),
+                  decoration: BoxDecoration(
+                    border: Border(
+                        bottom:
+                            BorderSide(color: MyApp.Color_text60, width: 1.0)),
+                  ),
+                  child: FlatButton(
+                    child: Container(
+                      width: double.infinity,
+                      child: Text(
+                        '${product_list[index].title}',
+                        style: TextStyle(fontSize: 14, color: MyApp.Color_text),
+                        textAlign: TextAlign.left,
+                      ),
+                    ),
+                    onPressed: () {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) =>
+                                  Product_Page(product_list[index].uuid, this.type)));
+                    },
+                  ),
+                );
+              }
+            }),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      children: [
+        /*начало поля для ввода*/
+        Container(
+          margin: EdgeInsets.all(10.0),
+          padding: EdgeInsets.fromLTRB(20, 10, 20, 20),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: MyApp.Color_block,
+          ),
+          child: Column(
+            children: [
+              TextField(
+                controller: _search,
+                onChanged: getsearch_info,
+                decoration: InputDecoration(
+                    labelText: 'Введите название продукта',
+                    labelStyle: TextStyle(color: MyApp.Color_text),
+                    fillColor: MyApp.Color_text),
+                style: TextStyle(color: MyApp.Color_text),
+              ),
+              Row(
+                children: [
+                  Switch(
+                      value: search_true,
+                      onChanged: (bool _search_true) {
+                        setState(() {
+                          search_true = _search_true;
+                          //getsearch_info(search);
+                        });
+                      }),
+                  Expanded(
+                      child: Text(
+                    'Только проверенные продукты',
+                    style: TextStyle(color: MyApp.Color_text),
+                  )),
+                ],
+              ),
+            ],
+          ),
+        ),
+        /*конец поля для ввода*/
+        /*начало списка*/
+        foo()
+        /*конец списка*/
+      ],
+    );
+  }
+
+  Future<void> getsearch_info(String value) async {
+    String token = await read_storage('token');
+    from = 0;
+    to = 10;
+    if (_search.text.isEmpty) {
+      search = "";
+    } else {
+      search = _search.text;
+    }
+    var g = await http.get(
+        MyApp.URL +
+            '/products/search' +
+            Uri(queryParameters: <String, String>{
+              'q': value,
+              'from': from.toString(),
+              'to': to.toString()
+            }).toString(),
+        headers: <String, String>{
+          'Content-Type': 'application/json; charset=UTF-8',
+          'user_token': token
+        });
+
+    if (g.body == "null") {
+      return;
+    }
+
+    var f = productsFromJson(g.body);
+    from += f.length;
+    to += f.length;
+
+    setState(() {
+      _SearchState.product_list = f;
+    });
+  }
+}
+
+Widget Favourites() {
+  return Container(
+    child: Column(
+      children: [
+        Container(
+          margin: const EdgeInsets.symmetric(vertical: 30.0),
+          padding: const EdgeInsets.symmetric(horizontal: 20.0),
+          child: Icon(
+            Icons.star_border,
+            color: MyApp.Color_accent,
+            size: 120,
+          ),
+        ),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 20.0),
+          child: Text(
+            'Тут будут собраны все продукты, которые Вы отметили как Избранные.',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: MyApp.Color_text,
+              fontSize: 21,
+            ),
+          ),
+        )
+      ],
+    ),
+  );
+}
+
+Widget History() {
+  return Container(
+    child: Column(
+      children: [
+        Container(
+          margin: const EdgeInsets.symmetric(vertical: 30.0),
+          padding: const EdgeInsets.symmetric(horizontal: 20.0),
+          child: Icon(
+            Icons.history,
+            color: MyApp.Color_accent,
+            size: 120,
+          ),
+        ),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 20.0),
+          child: Text(
+            'Тут будут собраны продукты, которые Вы недавно искали.',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: MyApp.Color_text,
+              fontSize: 21,
+            ),
+          ),
+        )
+      ],
+    ),
+  );
+}

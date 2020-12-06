@@ -56,7 +56,7 @@ class User {
       };
 
   factory User.fromJsonWithOutUserInfo(Map<String, dynamic> json) =>
-      User(uuid: json["uuid"], name: json["name"]);
+      User(uuid: json["uuid"]);
 
   Map<String, dynamic> toJson() => {
         "uuid": uuid,

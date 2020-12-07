@@ -521,8 +521,8 @@ class _MessagesState extends State<Messages> {
               PickedFile result = await new ImagePicker().getImage(
                 source: ImageSource.gallery,
                 imageQuality: 80,
-                maxHeight: 400,
-                maxWidth: 400,
+                maxHeight: 1080,
+                maxWidth: 1920,
               );
 
               if (result == null) {

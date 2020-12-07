@@ -8,6 +8,7 @@ import 'package:u_life/models/food_diary.dart';
 import 'package:u_life/models/search_products.dart';
 import 'package:date_time_picker/date_time_picker.dart';
 import 'package:u_life/pages/home.dart';
+import 'package:u_life/widgets/diary_widget.dart';
 import 'package:u_life/widgets/search_widget.dart';
 
 import '../main.dart';
@@ -472,8 +473,7 @@ class _Product_PageState extends State<Product_Page> {
                         if (food_diary_create.statusCode == 200) {
                           if (respons["message"] ==
                               "food diary has been created") {
-                            Navigator.pop(
-                                context);
+                            Navigator.pop(context);
                           } else {
                             _showErrorDialog('Возникла ошибка',
                                 'Странный какой то продук: он как бы есть, но его как бы нет. Мы пытались сохранить, но что-то пошло не по плану...');

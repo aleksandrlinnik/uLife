@@ -1013,11 +1013,12 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                 shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(18.0)),
                                 onPressed: () {
-                                  Navigator.push(
+                                  Navigator.pushAndRemoveUntil(
                                       context,
                                       MaterialPageRoute(
                                           builder: (context) =>
-                                              Search("breakfast")));
+                                              Search("breakfast")),
+                                      ModalRoute.withName("/Home"));
                                 }),
                           )
                         ],
@@ -1183,11 +1184,12 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                 shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(18.0)),
                                 onPressed: () {
-                                  Navigator.push(
+                                  Navigator.pushAndRemoveUntil(
                                       context,
                                       MaterialPageRoute(
                                           builder: (context) =>
-                                              Search("first_snacks")));
+                                              Search("first_snacks")),
+                                      ModalRoute.withName("/Home"));
                                 }),
                           )
                         ],
@@ -1354,11 +1356,12 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                 shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(18.0)),
                                 onPressed: () {
-                                  Navigator.push(
+                                  Navigator.pushAndRemoveUntil(
                                       context,
                                       MaterialPageRoute(
                                           builder: (context) =>
-                                              Search("lunch")));
+                                              Search("lunch")),
+                                      ModalRoute.withName("/Home"));
                                 }),
                           )
                         ],
@@ -1515,11 +1518,12 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                 shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(18.0)),
                                 onPressed: () {
-                                  Navigator.push(
+                                  Navigator.pushAndRemoveUntil(
                                       context,
                                       MaterialPageRoute(
                                           builder: (context) =>
-                                              Search("second_snacks")));
+                                              Search("second_snacks")),
+                                      ModalRoute.withName("/Home"));
                                 }),
                           )
                         ],
@@ -1687,11 +1691,12 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                 shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(18.0)),
                                 onPressed: () {
-                                  Navigator.push(
+                                  Navigator.pushAndRemoveUntil(
                                       context,
                                       MaterialPageRoute(
                                           builder: (context) =>
-                                              Search("dinner")));
+                                              Search("dinner")),
+                                      ModalRoute.withName("/Home"));
                                 }),
                           )
                         ],
@@ -1853,11 +1858,12 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                 shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(18.0)),
                                 onPressed: () {
-                                  Navigator.push(
+                                  Navigator.pushAndRemoveUntil(
                                       context,
                                       MaterialPageRoute(
                                           builder: (context) =>
-                                              Search("additives")));
+                                              Search("additives")),
+                                      ModalRoute.withName("/Home"));
                                 }),
                           )
                         ],

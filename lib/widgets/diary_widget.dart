@@ -658,10 +658,13 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                   padding: const EdgeInsets.all(0),
                   onPressed: () {
                     this.dateTime = this.dateTime.subtract(Duration(days: 1));
-                    this.formattedDateD = DateFormat('dd').format(this.dateTime);
-                    this.formattedDateM = DateFormat('MM').format(this.dateTime);
+                    this.formattedDateD =
+                        DateFormat('dd').format(this.dateTime);
+                    this.formattedDateM =
+                        DateFormat('MM').format(this.dateTime);
                     formattedDateM = months[formattedDateM];
-                    this.formattedDateY = DateFormat('yyyy').format(this.dateTime);
+                    this.formattedDateY =
+                        DateFormat('yyyy').format(this.dateTime);
                     getData();
                   }),
             ),
@@ -684,10 +687,13 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                   padding: const EdgeInsets.all(0),
                   onPressed: () {
                     this.dateTime = this.dateTime.add(Duration(days: 1));
-                    this.formattedDateD = DateFormat('dd').format(this.dateTime);
-                    this.formattedDateM = DateFormat('MM').format(this.dateTime);
+                    this.formattedDateD =
+                        DateFormat('dd').format(this.dateTime);
+                    this.formattedDateM =
+                        DateFormat('MM').format(this.dateTime);
                     formattedDateM = months[formattedDateM];
-                    this.formattedDateY = DateFormat('yyyy').format(this.dateTime);
+                    this.formattedDateY =
+                        DateFormat('yyyy').format(this.dateTime);
                     getData();
                   }),
             ),
@@ -1028,7 +1034,11 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                this.breakfastCount.toString() + ' ед.',
+                                this
+                                        .breakfastCount
+                                        .toStringAsFixed(0)
+                                        .toString() +
+                                    ' ед.',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1040,7 +1050,10 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                this.breakfastProteins.toString(),
+                                this
+                                    .breakfastProteins
+                                    .toStringAsFixed(2)
+                                    .toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1052,7 +1065,10 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                this.breakfastFats.toString(),
+                                this
+                                    .breakfastFats
+                                    .toStringAsFixed(2)
+                                    .toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1064,7 +1080,10 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                this.breakfastCarbohydrates.toString(),
+                                this
+                                    .breakfastCarbohydrates
+                                    .toStringAsFixed(2)
+                                    .toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1076,7 +1095,10 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                this.breakfastKcal.toString(),
+                                this
+                                    .breakfastKcal
+                                    .toStringAsFixed(2)
+                                    .toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1182,7 +1204,11 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                this.firstSnacksCount.toString() + ' ед.',
+                                this
+                                        .firstSnacksCount
+                                        .toStringAsFixed(0)
+                                        .toString() +
+                                    ' ед.',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1194,7 +1220,10 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                this.firstSnacksProteins.toString(),
+                                this
+                                    .firstSnacksProteins
+                                    .toStringAsFixed(2)
+                                    .toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1206,7 +1235,10 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                this.firstSnacksFats.toString(),
+                                this
+                                    .firstSnacksFats
+                                    .toStringAsFixed(2)
+                                    .toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1218,7 +1250,10 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                this.firstSnacksCarbohydrates.toString(),
+                                this
+                                    .firstSnacksCarbohydrates
+                                    .toStringAsFixed(2)
+                                    .toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1230,7 +1265,10 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                this.firstSnacksKcal.toString(),
+                                this
+                                    .firstSnacksKcal
+                                    .toStringAsFixed(2)
+                                    .toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1337,7 +1375,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                this.lunchCount.toString() + ' ед.',
+                                this.lunchCount.toStringAsFixed(0).toString() +
+                                    ' ед.',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1349,7 +1388,10 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                this.lunchProteins.toString(),
+                                this
+                                    .lunchProteins
+                                    .toStringAsFixed(2)
+                                    .toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1361,7 +1403,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                this.lunchFats.toString(),
+                                this.lunchFats.toStringAsFixed(2).toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1373,7 +1415,10 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                this.lunchCarbohydrates.toString(),
+                                this
+                                    .lunchCarbohydrates
+                                    .toStringAsFixed(2)
+                                    .toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1385,7 +1430,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                this.lunchKcal.toString(),
+                                this.lunchKcal.toStringAsFixed(2).toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1491,7 +1536,11 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                this.secondSnacksCount.toString() + ' ед.',
+                                this
+                                        .secondSnacksCount
+                                        .toStringAsFixed(0)
+                                        .toString() +
+                                    ' ед.',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1503,7 +1552,10 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                this.secondSnacksProteins.toString(),
+                                this
+                                    .secondSnacksProteins
+                                    .toStringAsFixed(2)
+                                    .toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1515,7 +1567,10 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                this.secondSnacksFats.toString(),
+                                this
+                                    .secondSnacksFats
+                                    .toStringAsFixed(2)
+                                    .toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1527,7 +1582,10 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                this.secondSnacksCarbohydrates.toString(),
+                                this
+                                    .secondSnacksCarbohydrates
+                                    .toStringAsFixed(2)
+                                    .toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1539,7 +1597,10 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                this.secondSnackstKcal.toString(),
+                                this
+                                    .secondSnackstKcal
+                                    .toStringAsFixed(2)
+                                    .toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1647,7 +1708,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                this.dinnerCount.toString() + ' ед.',
+                                this.dinnerCount.toStringAsFixed(0).toString() +
+                                    ' ед.',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1659,7 +1721,10 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                this.dinnerProteins.toString(),
+                                this
+                                    .dinnerProteins
+                                    .toStringAsFixed(2)
+                                    .toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1671,7 +1736,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                this.dinnerFats.toString(),
+                                this.dinnerFats.toStringAsFixed(2).toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1683,7 +1748,10 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                this.dinnerCarbohydrates.toString(),
+                                this
+                                    .dinnerCarbohydrates
+                                    .toStringAsFixed(2)
+                                    .toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1695,7 +1763,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                this.dinnerKcal.toString(),
+                                this.dinnerKcal.toStringAsFixed(2).toString(),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -1806,7 +1874,11 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             Expanded(
                               flex: 1,
                               child: Text(
-                                this.additivesCount.toString() + ' ед.',
+                                this
+                                        .additivesCount
+                                        .toStringAsFixed(0)
+                                        .toString() +
+                                    ' ед.',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 12,
@@ -2177,6 +2249,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchKcal +
                                             this.secondSnackstKcal +
                                             this.dinnerKcal)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' ККал',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2207,6 +2280,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchProteins +
                                             this.secondSnacksProteins +
                                             this.dinnerProteins)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2237,6 +2311,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchCarbohydrates +
                                             this.secondSnacksCarbohydrates +
                                             this.dinnerCarbohydrates)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2262,6 +2337,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchAlimentaryFiber +
                                             this.secondSnackstAlimentaryFiber +
                                             this.dinnerAlimentaryFiber)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2287,6 +2363,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchSaccharide +
                                             this.secondSnackstSaccharide +
                                             this.dinnerSaccharide)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2317,6 +2394,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchFats +
                                             this.secondSnacksFats +
                                             this.dinnerFats)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2342,6 +2420,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchCholesterol +
                                             this.secondSnackstCholesterol +
                                             this.dinnerCholesterol)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2367,6 +2446,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchMono +
                                             this.secondSnackstMono +
                                             this.dinnerMono)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2392,6 +2472,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchPoly +
                                             this.secondSnackstPoly +
                                             this.dinnerPoly)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2435,6 +2516,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchIron +
                                             this.secondSnackstIron +
                                             this.dinnerIron)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2460,6 +2542,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchPotassium +
                                             this.secondSnackstPotassium +
                                             this.dinnerPotassium)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2485,6 +2568,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchCalcium +
                                             this.secondSnackstCalcium +
                                             this.dinnerCalcium)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2510,6 +2594,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchMagnesium +
                                             this.secondSnackstMagnesium +
                                             this.dinnerMagnesium)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2535,6 +2620,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchZinc +
                                             this.secondSnackstZinc +
                                             this.dinnerZinc)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2578,6 +2664,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchA +
                                             this.secondSnackstA +
                                             this.dinnerA)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2603,6 +2690,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchB +
                                             this.secondSnackstB +
                                             this.dinnerB)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2628,6 +2716,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchB1 +
                                             this.secondSnackstB1 +
                                             this.dinnerB1)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2653,6 +2742,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchB11 +
                                             this.secondSnackstB11 +
                                             this.dinnerB11)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2678,6 +2768,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchB12 +
                                             this.secondSnackstB12 +
                                             this.dinnerB12)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2703,6 +2794,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchB2 +
                                             this.secondSnackstB2 +
                                             this.dinnerB2)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2728,6 +2820,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchB3 +
                                             this.secondSnackstB3 +
                                             this.dinnerB3)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2753,6 +2846,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchB4 +
                                             this.secondSnackstB4 +
                                             this.dinnerB4)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2778,6 +2872,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchB5 +
                                             this.secondSnackstB5 +
                                             this.dinnerB5)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2803,6 +2898,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchB6 +
                                             this.secondSnackstB6 +
                                             this.dinnerB6)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2828,6 +2924,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchB7 +
                                             this.secondSnackstB7 +
                                             this.dinnerB7)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2853,6 +2950,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchC +
                                             this.secondSnackstC +
                                             this.dinnerC)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2878,6 +2976,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchD +
                                             this.secondSnackstD +
                                             this.dinnerD)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2903,6 +3002,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchE +
                                             this.secondSnackstE +
                                             this.dinnerE)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),
@@ -2928,6 +3028,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                             this.lunchK +
                                             this.secondSnackstK +
                                             this.dinnerK)
+                                        .toStringAsFixed(2)
                                         .toString() +
                                     ' г.',
                                 style: TextStyle(color: MyApp.Color_text),

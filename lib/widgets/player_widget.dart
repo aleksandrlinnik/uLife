@@ -78,7 +78,17 @@ class _PlayerWidgetState extends State<PlayerWidget> {
       color: MyApp.Color_text60,
     );
 
-    this._button = _playButton;
+    if (!(this.url.contains("http://") || this.url.contains("https://"))) {
+      this._button = IconButton(
+        key: Key('play_button'),
+        onPressed: null,
+        iconSize: 32.0,
+        icon: Icon(Icons.play_arrow),
+        color: MyApp.Color_text60,
+      );
+    } else {
+      this._button = _playButton;
+    }
   }
 
   @override

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:u_life/pages/home.dart';
 import 'package:u_life/token.dart';
 import 'package:u_life/models/search_products.dart';
-import 'package:u_life/models/product_widget.dart';
+import 'package:u_life/widgets/product_widget.dart';
 import '../main.dart';
 
 class Search extends StatelessWidget {
@@ -19,6 +20,7 @@ class Search extends StatelessWidget {
       initialIndex: 1,
       child: Scaffold(
         appBar: AppBar(
+          automaticallyImplyLeading: false,
           iconTheme: IconThemeData(
             color: MyApp.Color_text,
           ),
@@ -28,8 +30,17 @@ class Search extends StatelessWidget {
             style: TextStyle(color: MyApp.Color_text),
           ),
           actions: [
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16),
+            FlatButton(
+              child: Icon(
+                Icons.check,
+                color: MyApp.Color_text,
+              ),
+              onPressed: () {
+                Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(builder: (context) => HomePage(0)),
+                    ModalRoute.withName("/Home"));
+              },
             ),
           ],
           //bottomOpacity: 0.0,
@@ -152,8 +163,8 @@ class _SearchState extends State<SearchList> {
                         Navigator.push(
                             context,
                             MaterialPageRoute(
-                                builder: (context) =>
-                                    Product_Page(product_list[index].uuid, this.type)));
+                                builder: (context) => Product_Page(
+                                    product_list[index].uuid, this.type)));
                       },
                     ),
                   );
@@ -179,8 +190,8 @@ class _SearchState extends State<SearchList> {
                       Navigator.push(
                           context,
                           MaterialPageRoute(
-                              builder: (context) =>
-                                  Product_Page(product_list[index].uuid, this.type)));
+                              builder: (context) => Product_Page(
+                                  product_list[index].uuid, this.type)));
                     },
                   ),
                 );

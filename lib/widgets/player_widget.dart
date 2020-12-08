@@ -4,6 +4,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:u_life/main.dart';
+import 'package:u_life/models/search_products.dart';
 
 enum PlayerState { stopped, playing, paused }
 enum PlayingRouteState { speakers, earpiece }
@@ -25,6 +26,9 @@ class PlayerWidget extends StatefulWidget {
 class _PlayerWidgetState extends State<PlayerWidget> {
   String url;
   PlayerMode mode;
+  Widget _button;
+  Widget _playButton;
+  Widget _stopButton;
 
   AudioPlayer _audioPlayer;
   AudioPlayerState _audioPlayerState;
@@ -48,7 +52,44 @@ class _PlayerWidgetState extends State<PlayerWidget> {
   get _isPlayingThroughEarpiece =>
       _playingRouteState == PlayingRouteState.earpiece;
 
-  _PlayerWidgetState(this.url, this.mode);
+  _PlayerWidgetState(String url, PlayerMode mode) {
+    this.url = url;
+    this.mode = mode;
+
+    this._stopButton = IconButton(
+      key: Key('pause_button'),
+      onPressed: () {
+        _pause();
+      },
+      iconSize: 32.0,
+      icon: Icon(Icons.pause),
+      color: MyApp.Color_text60,
+    );
+
+    this._playButton = IconButton(
+      key: Key('play_button'),
+      onPressed: _isPlaying
+          ? null
+          : () {
+              _play();
+            },
+      iconSize: 32.0,
+      icon: Icon(Icons.play_arrow),
+      color: MyApp.Color_text60,
+    );
+
+    if (!(this.url.contains("http://") || this.url.contains("https://"))) {
+      this._button = IconButton(
+        key: Key('play_button'),
+        onPressed: null,
+        iconSize: 32.0,
+        icon: Icon(Icons.play_arrow),
+        color: MyApp.Color_text60,
+      );
+    } else {
+      this._button = _playButton;
+    }
+  }
 
   @override
   void initState() {
@@ -76,27 +117,30 @@ class _PlayerWidgetState extends State<PlayerWidget> {
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
+            this._button,
+            /*
             IconButton(
               key: Key('play_button'),
               onPressed: _isPlaying ? null : () => _play(),
               iconSize: 32.0,
               icon: Icon(Icons.play_arrow),
               color: MyApp.Color_text60,
-            ),
-            IconButton(
-              key: Key('pause_button'),
-              onPressed: _isPlaying ? () => _pause() : null,
-              iconSize: 32.0,
-              icon: Icon(Icons.pause),
-              color: MyApp.Color_text60,
-            ),
-            IconButton(
+            ),*/
+            //this._stopButton,
+            // IconButton(
+            //   //key: Key('pause_button'),
+            //   onPressed: _isPlaying ? () => _pause() : null,
+            //   iconSize: 32.0,
+            //   icon: Icon(Icons.pause),
+            //   color: MyApp.Color_text60,
+            // ),
+            /*IconButton(
               key: Key('stop_button'),
               onPressed: _isPlaying || _isPaused ? () => _stop() : null,
               iconSize: 32.0,
               icon: Icon(Icons.stop),
               color: MyApp.Color_text60,
-            ),
+            ),*/
             IconButton(
               onPressed: _earpieceOrSpeakersToggle,
               iconSize: 32.0,
@@ -105,43 +149,60 @@ class _PlayerWidgetState extends State<PlayerWidget> {
                   : Icon(Icons.hearing),
               color: MyApp.Color_text60,
             ),
-          ],
-        ),
-        Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Padding(
-              padding: EdgeInsets.all(0),
-              child: Stack(
-                children: [
-                  Slider(
-                    inactiveColor: MyApp.Color_text60,
-                    activeColor: MyApp.Color_text,
-                    onChanged: (v) {
-                      final Position = v * _duration.inMilliseconds;
-                      _audioPlayer
-                          .seek(Duration(milliseconds: Position.round()));
-                    },
-                    value: (_position != null &&
-                            _duration != null &&
-                            _position.inMilliseconds > 0 &&
-                            _position.inMilliseconds < _duration.inMilliseconds)
-                        ? _position.inMilliseconds / _duration.inMilliseconds
-                        : 0.0,
-                  ),
-                ],
+            Container(
+              width: 128,
+              child: Slider(
+                inactiveColor: MyApp.Color_text60,
+                activeColor: MyApp.Color_text,
+                onChanged: (v) {
+                  final Position = v * _duration.inMilliseconds;
+                  _audioPlayer.seek(Duration(milliseconds: Position.round()));
+                },
+                value: (_position != null &&
+                        _duration != null &&
+                        _position.inMilliseconds > 0 &&
+                        _position.inMilliseconds < _duration.inMilliseconds)
+                    ? _position.inMilliseconds / _duration.inMilliseconds
+                    : 0.0,
               ),
-            ),
-            Text(
-              _position != null
-                  ? '${_positionText ?? ''} / ${_durationText ?? ''}'
-                  : _duration != null
-                      ? _durationText
-                      : '',
-              style: TextStyle(fontSize: 12.0, color: MyApp.Color_text_button),
-            ),
+            )
           ],
         ),
+        // Column(
+        //   mainAxisSize: MainAxisSize.min,
+        //   children: [
+        //     Padding(
+        //       padding: EdgeInsets.all(0),
+        //       child: Stack(
+        //         children: [
+        //           Slider(
+        //             inactiveColor: MyApp.Color_text60,
+        //             activeColor: MyApp.Color_text,
+        //             onChanged: (v) {
+        //               final Position = v * _duration.inMilliseconds;
+        //               _audioPlayer
+        //                   .seek(Duration(milliseconds: Position.round()));
+        //             },
+        //             value: (_position != null &&
+        //                     _duration != null &&
+        //                     _position.inMilliseconds > 0 &&
+        //                     _position.inMilliseconds < _duration.inMilliseconds)
+        //                 ? _position.inMilliseconds / _duration.inMilliseconds
+        //                 : 0.0,
+        //           ),
+        //         ],
+        //       ),
+        //     ),
+        //     Text(
+        //       _position != null
+        //           ? '${_positionText ?? ''} / ${_durationText ?? ''}'
+        //           : _duration != null
+        //               ? _durationText
+        //               : '',
+        //       style: TextStyle(fontSize: 12.0, color: MyApp.Color_text_button),
+        //     ),
+        //   ],
+        // ),
         //Text('State: $_audioPlayerState')
       ],
     );
@@ -217,6 +278,7 @@ class _PlayerWidgetState extends State<PlayerWidget> {
   }
 
   Future<int> _play() async {
+    this._button = this._stopButton;
     final playPosition = (_position != null &&
             _duration != null &&
             _position.inMilliseconds > 0 &&
@@ -225,7 +287,7 @@ class _PlayerWidgetState extends State<PlayerWidget> {
         : null;
     final result = await _audioPlayer.play(url, position: playPosition);
     if (result == 1) setState(() => _playerState = PlayerState.playing);
-
+    //this._button = this._playButton;
     // default playback rate is 1.0
     // this should be called after _audioPlayer.play() or _audioPlayer.resume()
     // this can also be called everytime the user wants to change playback rate in the UI
@@ -237,6 +299,7 @@ class _PlayerWidgetState extends State<PlayerWidget> {
   Future<int> _pause() async {
     final result = await _audioPlayer.pause();
     if (result == 1) setState(() => _playerState = PlayerState.paused);
+    this._button = this._playButton;
     return result;
   }
 
@@ -262,6 +325,7 @@ class _PlayerWidgetState extends State<PlayerWidget> {
   }
 
   void _onComplete() {
+    this._button = this._playButton;
     setState(() => _playerState = PlayerState.stopped);
   }
 }

@@ -1,12 +1,12 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:u_life/models/chatMess_widget.dart';
+import 'package:u_life/widgets/chatMess_widget.dart';
 import 'package:http/http.dart' as http;
 import 'package:u_life/pages/home.dart';
 import '../main.dart';
 import '../token.dart';
-import 'chat.dart';
+import '../models/chat.dart';
 
 class ChatList_Page extends StatefulWidget {
   @override
@@ -63,7 +63,7 @@ class _ChatList_PageState extends State<ChatList_Page> {
                 ),
               ),
             ),
-            Container(
+            /*Container(
               margin: const EdgeInsets.symmetric(vertical: 10.0),
               child: RaisedButton(
                   color: MyApp.Color_accent,
@@ -79,7 +79,7 @@ class _ChatList_PageState extends State<ChatList_Page> {
                     nameChat = '';
                     _showDialogNewMess();
                   }),
-            ),
+            ),*/
           ],
         ),
       );
@@ -148,7 +148,8 @@ class _ChatList_PageState extends State<ChatList_Page> {
                           Navigator.push(
                               context,
                               MaterialPageRoute(
-                                  builder: (context) => ChatMess_Page(Chats[index].uuid, Chats[index].name)));
+                                  builder: (context) => ChatMess_Page(
+                                      Chats[index].uuid, Chats[index].name)));
                         },
                       ),
                     );
@@ -156,7 +157,7 @@ class _ChatList_PageState extends State<ChatList_Page> {
             ],
           ),
         ),
-        Container(
+        /*Container(
           margin: EdgeInsets.all(10.0),
           padding: EdgeInsets.all(20.0),
           decoration: BoxDecoration(
@@ -189,7 +190,7 @@ class _ChatList_PageState extends State<ChatList_Page> {
               ),
             ],
           ),
-        )
+        )*/
       ],
     );
   }

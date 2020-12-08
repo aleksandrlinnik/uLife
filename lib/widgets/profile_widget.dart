@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
 import 'package:u_life/token.dart';
-import 'package:u_life/models/profile_edit_widget.dart';
+import 'package:u_life/widgets/profile_edit_widget.dart';
 import 'package:u_life/pages/login.dart';
 import 'package:u_life/pages/premium.dart';
-import 'package:u_life/models/edit_diary_widget.dart';
+import 'package:u_life/widgets/edit_diary_widget.dart';
 import 'package:u_life/pages/home.dart';
 
 import '../main.dart';

@@ -18,7 +18,7 @@ class _LoadingPageState extends State<LoadingPage> {
     var sys_theme = WidgetsBinding.instance.window.platformBrightness;
     if (sys_theme.toString() == 'Brightness.light') {
       Color_background = Color.fromRGBO(230, 230, 230, 1);
-      Color_text = Colors.green;
+      Color_text = Colors.green[300];
     } else {
       if (sys_theme.toString() == 'Brightness.dark') {
         Color_background = Colors.black;
@@ -26,7 +26,7 @@ class _LoadingPageState extends State<LoadingPage> {
       } else {
         //не получилось определить
         Color_background = Color.fromRGBO(230, 230, 230, 1);
-        Color_text = Colors.green;
+        Color_text = Colors.green[300];
       }
     }
     return Container(

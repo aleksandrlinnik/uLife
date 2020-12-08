@@ -427,7 +427,7 @@ class _MessagesState extends State<Messages> {
       messages: messages,
       showUserAvatar: true,
       showAvatarForEveryMessage: false,
-      scrollToBottom: false,
+      scrollToBottom: true,
       onPressAvatar: (ChatUser user) {
         print("OnPressAvatar: ${user.name}");
       },

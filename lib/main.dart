@@ -53,7 +53,7 @@ class MyApp extends StatelessWidget {
     if (theme == 'null' || theme == null || theme == '0') {
       var sys_theme = WidgetsBinding.instance.window.platformBrightness;
       if (sys_theme.toString() == 'Brightness.light') {
-        Color_accent = Colors.green;
+        Color_accent = Colors.green[300];
         Color_background = Color.fromRGBO(230, 230, 230, 1);
         Color_block = Colors.white;
         Color_text = Colors.black;
@@ -61,7 +61,7 @@ class MyApp extends StatelessWidget {
         Color_text_button = Colors.white;
       } else {
         if (sys_theme.toString() == 'Brightness.dark') {
-          Color_accent = Colors.green;
+          Color_accent = Colors.green[300];
           Color_background = Colors.black;
           Color_block = Color.fromRGBO(37, 37, 37, 1);
           Color_text = Colors.white;
@@ -69,7 +69,7 @@ class MyApp extends StatelessWidget {
           Color_text_button = Colors.white;
         } else {
           //не получилось определить
-          Color_accent = Colors.green;
+          Color_accent = Colors.green[300];
           Color_background = Color.fromRGBO(230, 230, 230, 1);
           Color_block = Colors.white;
           Color_text = Colors.black;
@@ -79,7 +79,7 @@ class MyApp extends StatelessWidget {
       }
     }
     if (theme == '1') {
-      Color_accent = Colors.green;
+      Color_accent = Colors.green[300];
       Color_background = Color.fromRGBO(230, 230, 230, 1);
       Color_block = Colors.white;
       Color_text = Colors.black;
@@ -87,7 +87,7 @@ class MyApp extends StatelessWidget {
       Color_text_button = Colors.white;
     }
     if (theme == '2') {
-      Color_accent = Colors.green;
+      Color_accent = Colors.green[300];
       Color_background = Colors.black;
       Color_block = Color.fromRGBO(37, 37, 37, 1);
       Color_text = Colors.white;
@@ -113,10 +113,10 @@ class MyApp extends StatelessWidget {
           primarySwatch: Colors.green,
           visualDensity: VisualDensity.adaptivePlatformDensity,
           fontFamily: 'Open Sans',
-          accentColor: Colors.green,
-          primaryColor: Colors.green,
+          accentColor: Colors.green[300],
+          primaryColor: Colors.green[300],
           //brightness: Brightness.dark,
-          unselectedWidgetColor: Colors.green),
+          unselectedWidgetColor: Colors.green[300]),
       home: LoadingPage(),
     );
   }

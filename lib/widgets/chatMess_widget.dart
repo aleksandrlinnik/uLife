@@ -146,27 +146,24 @@ class _MessagesState extends State<Messages> {
               createdAt: item.creationDate.add(new Duration(hours: 3)));
         }
 
-        mess = [m, ...mess];
+        mess = [...mess, m];
       }
       this.messages = mess;
-       setState(() {});
-       this._chatViewKey.currentState.scrollController.jumpTo(1500000000000);
+      setState(() {});
+      this._chatViewKey.currentState.scrollController.jumpTo(1500000000000);
       // setState(() {});
 
       // print(this
       //     ._chatViewKey
       //     .currentState
       //     .scrollController
-      //     .position
+      //     .positionR
       //     .maxScrollExtent);
       from += chat.messages.length;
       this.loadedOldMessages = true;
       this.lastDate = this.messages.length == 0
           ? this.chat.creationDate
-          : this
-              .messages[messages.length - 1]
-              .createdAt
-              .add(Duration(hours: -3));
+          : this.messages.last.createdAt.add(new Duration(hours: -3));
 
       Timer.periodic(Duration(seconds: 5), (timer) async {
         this.timer = timer;
@@ -368,11 +365,12 @@ class _MessagesState extends State<Messages> {
         }
 
         if (message.customProperties["type"] == "voice") {
-          if (message.customProperties.containsKey("sent")) {
-            return Container(
-              child: PlayerWidget(url: "null"),
-            );
-          }
+          // if (message.customProperties.containsKey("sent")) {
+          //   return Container(
+          //     child: PlayerWidget(url: "null"),
+          //   );
+          // }
+          print(url);
           return Container(
             child: PlayerWidget(url: MyApp.URL + "/file/load/" + url),
           );

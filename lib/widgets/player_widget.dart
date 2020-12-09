@@ -10,11 +10,10 @@ enum PlayerState { stopped, playing, paused }
 enum PlayingRouteState { speakers, earpiece }
 
 class PlayerWidget extends StatefulWidget {
-  final String url;
+  List<String> url;
   final PlayerMode mode;
 
-  PlayerWidget(
-      {Key key, @required this.url, this.mode = PlayerMode.MEDIA_PLAYER})
+  PlayerWidget({Key key, this.url, this.mode = PlayerMode.MEDIA_PLAYER})
       : super(key: key);
 
   @override
@@ -24,7 +23,7 @@ class PlayerWidget extends StatefulWidget {
 }
 
 class _PlayerWidgetState extends State<PlayerWidget> {
-  String url;
+  List<String> url;
   PlayerMode mode;
   Widget _button;
   Widget _playButton;
@@ -52,8 +51,7 @@ class _PlayerWidgetState extends State<PlayerWidget> {
   get _isPlayingThroughEarpiece =>
       _playingRouteState == PlayingRouteState.earpiece;
 
-  _PlayerWidgetState(String url, PlayerMode mode) {
-    this.url = url;
+  _PlayerWidgetState(this.url, PlayerMode mode) {
     this.mode = mode;
 
     this._stopButton = IconButton(
@@ -68,27 +66,14 @@ class _PlayerWidgetState extends State<PlayerWidget> {
 
     this._playButton = IconButton(
       key: Key('play_button'),
-      onPressed: _isPlaying
-          ? null
-          : () {
+      onPressed: () {
               _play();
             },
       iconSize: 32.0,
       icon: Icon(Icons.play_arrow),
       color: MyApp.Color_text60,
     );
-
-    if (!(this.url.contains("http://") || this.url.contains("https://"))) {
-      this._button = IconButton(
-        key: Key('play_button'),
-        onPressed: null,
-        iconSize: 32.0,
-        icon: Icon(Icons.play_arrow),
-        color: MyApp.Color_text60,
-      );
-    } else {
-      this._button = _playButton;
-    }
+    this._button = _playButton;
   }
 
   @override
@@ -278,6 +263,7 @@ class _PlayerWidgetState extends State<PlayerWidget> {
   }
 
   Future<int> _play() async {
+    print("tut: " + this.url.first);
     this._button = this._stopButton;
     final playPosition = (_position != null &&
             _duration != null &&
@@ -285,7 +271,7 @@ class _PlayerWidgetState extends State<PlayerWidget> {
             _position.inMilliseconds < _duration.inMilliseconds)
         ? _position
         : null;
-    final result = await _audioPlayer.play(url, position: playPosition);
+    final result = await _audioPlayer.play(url.first, position: playPosition);
     if (result == 1) setState(() => _playerState = PlayerState.playing);
     //this._button = this._playButton;
     // default playback rate is 1.0

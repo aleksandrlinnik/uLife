@@ -23,6 +23,12 @@ import '../models/ulife_dash_chat.dart';
 import 'package:record/record.dart';
 import 'package:transparent_image/transparent_image.dart';
 
+class Include {
+  ChatMessage message;
+  List<String> sl;
+  Include(this.message, this.sl);
+}
+
 class ChatMess_Page extends StatefulWidget {
   final String id;
   final String name;
@@ -98,6 +104,7 @@ class _MessagesState extends State<Messages> {
   List<ChatMessage> messages = List<ChatMessage>();
   var m = List<ChatMessage>();
   var sentMessages = List<ChatMessage>();
+  var sentMessagesURL = List<Include>();
   var i = 0;
 
   int from = 0;
@@ -107,6 +114,11 @@ class _MessagesState extends State<Messages> {
   Timer timer;
   DateTime lastDate;
   String voice;
+  final int currentSeconds = 0;
+  int timerMaxSeconds = 0;
+  Timer timerVoice;
+  String get timerText =>
+      '${((timerMaxSeconds - currentSeconds) ~/ 60).toString().padLeft(2, '0')}: ${((timerMaxSeconds - currentSeconds) % 60).toString().padLeft(2, '0')}';
 
   void userExist(User user) {
     if (!Users.containsKey(user.uuid)) {
@@ -123,7 +135,7 @@ class _MessagesState extends State<Messages> {
   _MessagesState(String id) {
     var f1 = _getFirstData(id);
     List<ChatMessage> mess = new List<ChatMessage>();
-    f1.whenComplete(() {
+    f1.whenComplete(() async {
       for (var item in chat.messages) {
         userExist(item.from);
         ChatMessage m;
@@ -150,7 +162,7 @@ class _MessagesState extends State<Messages> {
       }
       this.messages = mess;
       setState(() {});
-      this._chatViewKey.currentState.scrollController.jumpTo(1500000000000);
+      //this._chatViewKey.currentState.scrollController.jumpTo(1500000000000);
       // setState(() {});
 
       // print(this
@@ -164,6 +176,11 @@ class _MessagesState extends State<Messages> {
       this.lastDate = this.messages.length == 0
           ? this.chat.creationDate
           : this.messages.last.createdAt.add(new Duration(hours: -3));
+      await Future.delayed(Duration(milliseconds: 300));
+      this.oldPosition =
+          _chatViewKey.currentState.scrollController.position.maxScrollExtent;
+      _chatViewKey.currentState.scrollController.position
+          .jumpTo(this.oldPosition);
 
       Timer.periodic(Duration(seconds: 5), (timer) async {
         this.timer = timer;
@@ -202,13 +219,12 @@ class _MessagesState extends State<Messages> {
             if (item.from.uuid == this.user.uid &&
                 this.sentMessages.length != 0) {
               for (var msg in this.sentMessages) {
-                if (msg.text == item.data.data) {
+                if (msg.text == item.data.data || msg.image == item.data.data) {
                   rm.add(msg);
                   setState(() {
+                    var cp = new Map<String, dynamic>()
+                      ..["type"] = item.data.type;
                     if (item.data.type == "text") {
-                      var cp = new Map<String, dynamic>()
-                        ..["type"] = item.data.type;
-
                       this.messages[this.messages.indexOf(msg)]
                         ..id = item.uuid
                         ..customProperties = cp
@@ -216,18 +232,41 @@ class _MessagesState extends State<Messages> {
                         ..user = Users[item.from.uuid]
                         ..createdAt =
                             item.creationDate.add(new Duration(hours: 3));
-                    } else {
-                      var cp = new Map<String, dynamic>()
-                        ..["type"] = item.data.type;
+                    }
+                    if (item.data.type == "voice") {
+                      // PlayerWidget pw = this
+                      //     .messages[this.messages.indexOf(msg)]
+                      //     .customProperties["widget"];
+                      // pw = PlayerWidget(
+                      //     url: MyApp.URL + "/file/load/" + item.data.data);
 
-                      this.messages[this.messages.indexOf(msg)]
-                        ..id = item.uuid
-                        ..customProperties = cp
-                        ..text = ""
-                        ..image = item.data.data
-                        ..user = Users[item.from.uuid]
-                        ..createdAt =
-                            item.creationDate.add(new Duration(hours: 3));
+                      Include forDerl;
+                      for (var ii in this.sentMessagesURL) {
+                        if (ii.message == msg) {
+                          forDerl = ii;
+                          ii.sl.first =
+                              MyApp.URL + "/file/load/" + item.data.data;
+                          setState(() {
+                            this.messages[this.messages.indexOf(msg)] = msg
+                              ..id = item.uuid
+                              ..text = ""
+                              ..user = Users[item.from.uuid]
+                              ..image = item.data.data
+                              ..createdAt =
+                                  item.creationDate.add(new Duration(hours: 3))
+                              ..customProperties.remove("sent");
+                          });
+                        }
+                      }
+                      this.sentMessagesURL.remove(forDerl);
+
+                      // ..text = ""
+                      // ..user = Users[item.from.uuid]
+                      // ..id = item.uuid
+                      // ..customProperties = cp
+                      // ..image = item.data.data
+                      // ..createdAt =
+                      //     item.creationDate.add(new Duration(hours: 3));
                     }
                   });
                   continue next;
@@ -274,7 +313,9 @@ class _MessagesState extends State<Messages> {
 
   @override
   void dispose() {
-    this.timer.cancel();
+    if (this.timer != null) {
+      this.timer.cancel();
+    }
     super.dispose();
   }
 
@@ -365,14 +406,19 @@ class _MessagesState extends State<Messages> {
         }
 
         if (message.customProperties["type"] == "voice") {
-          // if (message.customProperties.containsKey("sent")) {
-          //   return Container(
-          //     child: PlayerWidget(url: "null"),
-          //   );
-          // }
-          print(url);
+          if (message.customProperties.containsKey("sent")) {
+            var sl = new List<String>();
+            sl.add("value");
+            this.sentMessagesURL.add(Include(message, sl));
+            return Container(
+              child: new PlayerWidget(url: sl),
+            );
+          }
+
+          List<String> a = new List<String>();
+          a.add(MyApp.URL + "/file/load/" + url);
           return Container(
-            child: PlayerWidget(url: MyApp.URL + "/file/load/" + url),
+            child: PlayerWidget(url: a),
           );
         }
 
@@ -408,6 +454,7 @@ class _MessagesState extends State<Messages> {
                 color: Colors.grey, borderRadius: new BorderRadius.circular(9));
           }
         }
+
         return BoxDecoration(
             color: isUser ? MyApp.Color_accent : MyApp.Color_block,
             borderRadius: new BorderRadius.circular(9));
@@ -420,7 +467,7 @@ class _MessagesState extends State<Messages> {
           hintText: "Начните вводить Ваше сообщение",
           hintStyle: TextStyle(color: MyApp.Color_text60)),
       inputCursorColor: MyApp.Color_text,
-      dateFormat: DateFormat('dd MMM yyyy'),
+      dateFormat: DateFormat('dd MMM yyyy', 'ru'),
       timeFormat: DateFormat('HH:mm'),
       messages: messages,
       showUserAvatar: true,
@@ -488,6 +535,12 @@ class _MessagesState extends State<Messages> {
                 print("snaiper");
               }),
           onLongPressStart: (LongPressStartDetails lpsd) async {
+            var tt = this._chatViewKey.currentState.textController;
+
+            if (this.timerVoice != null) {
+              return;
+            }
+
             Directory appDocDirectory =
                 await getApplicationDocumentsDirectory();
 
@@ -502,6 +555,13 @@ class _MessagesState extends State<Messages> {
             }
 
             bool result = await Record.hasPermission();
+            Timer.periodic(Duration(seconds: 1), (timerVoice) async {
+              this.timerVoice = timerVoice;
+              this.timerMaxSeconds++;
+              setState(() {
+                tt.text = this.timerText;
+              });
+            });
             if (result) {
               var uuid = Uuid().v1();
               // Start recording
@@ -516,7 +576,17 @@ class _MessagesState extends State<Messages> {
           },
           onLongPressEnd: (LongPressEndDetails lped) async {
             // Stop recording
+            if (this.timerVoice == null) {
+              return;
+            }
+            this.timerVoice.cancel();
+            this.timerMaxSeconds = 0;
+            this.timerVoice = null;
             await Record.stop();
+            var tt = this._chatViewKey.currentState.textController;
+            setState(() {
+                tt.text = this.timerText;
+              });
 
             bool isRecording = await Record.isRecording();
 
@@ -548,8 +618,8 @@ class _MessagesState extends State<Messages> {
             String token = await read_storage('token');
 
             var formData = FormData.fromMap({
-              'file': await MultipartFile.fromFile(this.voice,
-                  filename: this.voice.split("/").last)
+              'file':
+                  await MultipartFile.fromFile(a, filename: a.split("/").last)
             });
 
             var dio = Dio();
@@ -561,12 +631,17 @@ class _MessagesState extends State<Messages> {
 
             String path = response.data["ref"];
 
-            Directory appDocDirectory =
-                await getApplicationDocumentsDirectory();
-            final dir = Directory(appDocDirectory.path + "/tmp");
-            dir.deleteSync(recursive: true);
+            File tempLocalFile = File(a);
+            if (tempLocalFile.existsSync()) {
+              // delete file
+              await tempLocalFile.delete(recursive: true);
+            }
 
-            message.text = path;
+            // Directory appDocDirectory =
+            //     await getApplicationDocumentsDirectory();
+            // final dir = Directory(appDocDirectory.path + "/tmp");
+            // dir.deleteSync(recursive: true);
+
             message.image = path;
 
             var f1 = _sendMessage(message);
@@ -632,7 +707,7 @@ class _MessagesState extends State<Messages> {
         body: jsonEncode(<String, String>{
           "chat": this.chat.uuid,
           "type": type,
-          "data": message.text
+          "data": type == "text" ? message.text : message.image
         }),
         headers: <String, String>{
           'Content-Type': 'application/json; charset=UTF-8',
@@ -687,6 +762,7 @@ class _MessagesState extends State<Messages> {
     //     text: ""));
   }
 
+  double oldPosition;
   Future<void> _scrollLoadMessages() async {
     String token = await read_storage('token');
 
@@ -734,27 +810,26 @@ class _MessagesState extends State<Messages> {
     }
 
     for (var item in m) {
-      await Future.delayed(Duration(milliseconds: 60));
+      //await Future.delayed(Duration(milliseconds: 60));
       if (item.customProperties["type"] != "text") {
         item.image = item.text;
         item.text = '';
       }
-      var a =
-          _chatViewKey.currentState.scrollController.position.maxScrollExtent;
-      setState(() {
-        print("befor: $a");
-        this.messages = [item, ...this.messages];
-      });
-      _chatViewKey.currentState.scrollController.jumpTo(
-          _chatViewKey.currentState.scrollController.position.maxScrollExtent -
-              a);
-
-      var t =
-          _chatViewKey.currentState.scrollController.position.maxScrollExtent -
-              a;
-      print("after: $t");
     }
 
+    print(this.oldPosition);
+
+    this.messages = [...m, ...this.messages];
+
+    await Future.delayed(Duration(microseconds: 100));
+
+    _chatViewKey.currentState.scrollController.position.jumpTo(
+        _chatViewKey.currentState.scrollController.position.maxScrollExtent -
+            this.oldPosition);
+    this.oldPosition =
+        _chatViewKey.currentState.scrollController.position.maxScrollExtent;
+
+    setState(() {});
     this.from += m.length;
     this.loadedOldMessages = true;
   }

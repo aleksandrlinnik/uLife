@@ -245,112 +245,112 @@ class _Product_PageState extends State<Product_Page> {
                                 .toInt();
                         this.info_product.content.proteins = double.parse(
                             (this.etalon_product.content.proteins * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.content.fats = double.parse(
                             (this.etalon_product.content.fats * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.content.mono = double.parse(
                             (this.etalon_product.content.mono * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.content.poly = double.parse(
                             (this.etalon_product.content.poly * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.content.saturated = double.parse(
                             (this.etalon_product.content.saturated * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.content.saccharide = double.parse(
                             (this.etalon_product.content.saccharide * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.content.carbohydrates = double.parse(
                             (this.etalon_product.content.carbohydrates *
                                     standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.content.alimentaryFiber =
                             double.parse(
                                 (this.etalon_product.content.alimentaryFiber *
                                         standart)
-                                    .toStringAsFixed(3));
+                                    .toStringAsFixed(2));
 
                         this.info_product.minerals.iron = double.parse(
                             (this.etalon_product.minerals.iron * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.minerals.potassium = double.parse(
                             (this.etalon_product.minerals.potassium * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.minerals.calcium = double.parse(
                             (this.etalon_product.minerals.calcium * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.minerals.magnesium = double.parse(
                             (this.etalon_product.minerals.magnesium * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.minerals.zinc = double.parse(
                             (this.etalon_product.minerals.zinc * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
 
                         this.info_product.other.cellulose = double.parse(
                             (this.etalon_product.other.cellulose * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.other.cholesterol = double.parse(
                             (this.etalon_product.other.cholesterol * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.other.alcohol = double.parse(
                             (this.etalon_product.other.alcohol * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.other.water = double.parse(
                             (this.etalon_product.other.water * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.other.salt = double.parse(
                             (this.etalon_product.other.salt * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.other.sodium = double.parse(
                             (this.etalon_product.other.sodium * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
 
                         this.info_product.vitamins.a = double.parse(
                             (this.etalon_product.vitamins.a * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.vitamins.b = double.parse(
                             (this.etalon_product.vitamins.b * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.vitamins.b1 = double.parse(
                             (this.etalon_product.vitamins.b1 * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.vitamins.b11 = double.parse(
                             (this.etalon_product.vitamins.b11 * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.vitamins.b12 = double.parse(
                             (this.etalon_product.vitamins.b12 * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.vitamins.b2 = double.parse(
                             (this.etalon_product.vitamins.b2 * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.vitamins.b3 = double.parse(
                             (this.etalon_product.vitamins.b3 * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.vitamins.b4 = double.parse(
                             (this.etalon_product.vitamins.b4 * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.vitamins.b5 = double.parse(
                             (this.etalon_product.vitamins.b5 * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.vitamins.b6 = double.parse(
                             (this.etalon_product.vitamins.b6 * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.vitamins.b7 = double.parse(
                             (this.etalon_product.vitamins.b7 * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.vitamins.c = double.parse(
                             (this.etalon_product.vitamins.c * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.vitamins.d = double.parse(
                             (this.etalon_product.vitamins.d * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.vitamins.e = double.parse(
                             (this.etalon_product.vitamins.e * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                         this.info_product.vitamins.k = double.parse(
                             (this.etalon_product.vitamins.k * standart)
-                                .toStringAsFixed(3));
+                                .toStringAsFixed(2));
                       });
                     },
                     controller: _weight,

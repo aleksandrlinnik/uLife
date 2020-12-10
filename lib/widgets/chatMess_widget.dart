@@ -199,7 +199,7 @@ class _MessagesState extends State<Messages> {
                 'user_token': token
               });
 
-          if (chat.body == "null") {
+          if (chat.body == "null" || chat.statusCode != 200) {
             return;
           }
 
@@ -358,19 +358,22 @@ class _MessagesState extends State<Messages> {
                           ? Icon(
                               Icons.done,
                               size: 10.0,
+                              color: MyApp.Color_text,
                             )
                           : message.customProperties.containsKey("sent")
-                              ? Container(
-                                  width: 0,
-                                  height: 0,
+                              ? Icon(
+                                  Icons.schedule,
+                                  size: 10.0,
+                                  color: MyApp.Color_text,
                                 )
                               : Icon(
                                   Icons.done,
                                   size: 10.0,
+                                  color: MyApp.Color_text,
                                 ),
                     ])));
       },
-      messagePadding: EdgeInsets.all(5),
+      messagePadding: EdgeInsets.all(10),
       onLongPressMessage: (ChatMessage message) async {
         showDialog<void>(
           context: context,
@@ -421,7 +424,7 @@ class _MessagesState extends State<Messages> {
       messageImageBuilder: (String url, [message]) {
         if (message.customProperties["type"] == "image") {
           return Padding(
-            padding: EdgeInsets.only(top: 10.0, bottom: 10.0),
+            padding: EdgeInsets.all(0.0),
             child: FadeInImage.memoryNetwork(
               height: MediaQuery.of(context).size.height * 0.3,
               width: MediaQuery.of(context).size.width * 0.7,

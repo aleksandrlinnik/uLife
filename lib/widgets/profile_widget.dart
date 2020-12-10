@@ -351,6 +351,15 @@ class _Profile_WidgetState extends State<Profile_Widget> {
             style: TextStyle(color: MyApp.Color_text),
           ),
           contentPadding: EdgeInsets.zero,
+          actions: <Widget>[
+            FlatButton(
+              textColor: MyApp.Color_accent,
+              onPressed: () {
+                Navigator.of(context, rootNavigator: true).pop('dialog');
+              },
+              child: Text('Закрыть'),
+            ),
+          ],
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [

@@ -103,7 +103,7 @@ class _SearchState extends State<SearchList> {
   static bool search_true = false;
   static List<Product> product_list = List<Product>();
   int from = 0;
-  int to = 50;
+  int to = 100;
 
   final TextEditingController _search = new TextEditingController();
 
@@ -421,29 +421,32 @@ class _HistoryState extends State<HistoryList> {
                       child: Container(
                           width: double.infinity,
                           child: Row(children: <Widget>[
-                            Container(
-                              alignment: Alignment(0, -1),
+                            Expanded(
+                              flex: 3,
                               child: Text(
-                                product_list[index].value.title.length > 26
+                                product_list[index].value.title.length > 40
                                     ? product_list[index]
-                                        .value
-                                        .title
-                                        .substring(0, 26) + "..."
+                                            .value
+                                            .title
+                                            .substring(0, 26) +
+                                        "..."
                                     : product_list[index].value.title,
                                 style: TextStyle(
                                     fontSize: 14, color: MyApp.Color_text),
                                 textAlign: TextAlign.left,
                               ),
                             ),
-                            Container(
-                              alignment: Alignment(0, 1),
+                            Expanded(
+                              flex: 1,
                               child: Text(
                                 ' ${product_list[index].value.standard} ${product_list[index].value.equivalent}',
                                 style: TextStyle(
-                                    fontSize: 14, color: MyApp.Color_text),
+                                    fontSize: 14,
+                                    color: MyApp.Color_text,
+                                    fontStyle: FontStyle.italic),
                                 textAlign: TextAlign.right,
                               ),
-                            )
+                            ),
                           ])),
                       onPressed: () {
                         Navigator.push(

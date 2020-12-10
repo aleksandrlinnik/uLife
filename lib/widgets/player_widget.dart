@@ -54,24 +54,32 @@ class _PlayerWidgetState extends State<PlayerWidget> {
   _PlayerWidgetState(this.url, PlayerMode mode) {
     this.mode = mode;
 
-    this._stopButton = IconButton(
-      key: Key('pause_button'),
-      onPressed: () {
-        _pause();
-      },
-      iconSize: 32.0,
-      icon: Icon(Icons.pause),
-      color: MyApp.Color_text60,
+    this._stopButton = Container(
+      height: 20,
+      child: IconButton(
+        key: Key('pause_button'),
+        onPressed: () {
+          _pause();
+        },
+        iconSize: 20.0,
+        icon: Icon(Icons.pause),
+        color: MyApp.Color_text60,
+        padding: const EdgeInsets.all(0),
+      ),
     );
 
-    this._playButton = IconButton(
-      key: Key('play_button'),
-      onPressed: () {
-              _play();
-            },
-      iconSize: 32.0,
-      icon: Icon(Icons.play_arrow),
-      color: MyApp.Color_text60,
+    this._playButton = Container(
+      height: 20,
+      child: IconButton(
+        key: Key('play_button'),
+        onPressed: () {
+          _play();
+        },
+        iconSize: 20.0,
+        icon: Icon(Icons.play_arrow),
+        color: MyApp.Color_text60,
+        padding: const EdgeInsets.all(0),
+      ),
     );
     this._button = _playButton;
   }
@@ -126,16 +134,21 @@ class _PlayerWidgetState extends State<PlayerWidget> {
               icon: Icon(Icons.stop),
               color: MyApp.Color_text60,
             ),*/
-            IconButton(
-              onPressed: _earpieceOrSpeakersToggle,
-              iconSize: 32.0,
-              icon: _isPlayingThroughEarpiece
-                  ? Icon(Icons.volume_up)
-                  : Icon(Icons.hearing),
-              color: MyApp.Color_text60,
+            Container(
+              height: 20,
+              child: IconButton(
+                padding: const EdgeInsets.all(0),
+                onPressed: _earpieceOrSpeakersToggle,
+                iconSize: 20.0,
+                icon: _isPlayingThroughEarpiece
+                    ? Icon(Icons.volume_up)
+                    : Icon(Icons.hearing),
+                color: MyApp.Color_text60,
+              ),
             ),
             Container(
-              width: 128,
+              height: 10,
+              width: 168,
               child: Slider(
                 inactiveColor: MyApp.Color_text60,
                 activeColor: MyApp.Color_text,

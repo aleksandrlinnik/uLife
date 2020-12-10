@@ -641,7 +641,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
     if (MyApp.viewData == 1 || MyApp.viewData == null) {
       return Container(
         margin: EdgeInsets.all(10.0),
-        padding: EdgeInsets.all(20.0),
+        padding: EdgeInsets.all(10.0),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
           color: MyApp.Color_block,
@@ -3076,8 +3076,6 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                     textAlign: TextAlign.left,
                   ),
                   onLongPress: () {
-                    var t = fd.uuid;
-
                     showDialog<void>(
                       context: context,
                       barrierDismissible: false, // user must tap button!
@@ -3101,7 +3099,22 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             ),
                             FlatButton(
                               textColor: MyApp.Color_accent,
-                              onPressed: () {
+                              onPressed: () async {
+                                String token = await read_storage('token');
+                                var result = await new Dio().delete(
+                                    MyApp.URL + "/food_diary/delete",
+                                    data: <String, dynamic>{"uuid": fd.uuid},
+                                    options: Options(
+                                      headers: <String, dynamic>{
+                                        "user_token": token
+                                      },
+                                    ));
+
+                                if (result.statusCode == 200) {
+                                  setState(() {
+                                    this.getData();
+                                  });
+                                }
                                 Navigator.of(context, rootNavigator: true)
                                     .pop('dialog');
                               },

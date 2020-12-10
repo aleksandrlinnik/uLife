@@ -33,10 +33,41 @@ class _Product_PageState extends State<Product_Page> {
   Product info_product = Product(
       title: "Загрузка...",
       standard: 100,
-      content: new Content(),
-      other: new Other(),
-      minerals: Minerals(),
-      vitamins: Vitamins());
+      content: new Content(
+          alimentaryFiber: 0,
+          carbohydrates: 0,
+          fats: 0,
+          kcal: 0,
+          mono: 0,
+          poly: 0,
+          proteins: 0,
+          saccharide: 0,
+          saturated: 0),
+      other: new Other(
+          alcohol: 0,
+          cellulose: 0,
+          cholesterol: 0,
+          salt: 0,
+          sodium: 0,
+          water: 0),
+      minerals:
+          Minerals(calcium: 0, iron: 0, magnesium: 0, potassium: 0, zinc: 0),
+      vitamins: Vitamins(
+          a: 0,
+          b11: 0,
+          b: 0,
+          b12: 0,
+          b1: 0,
+          b2: 0,
+          b3: 0,
+          b4: 0,
+          b5: 0,
+          b6: 0,
+          b7: 0,
+          c: 0,
+          d: 0,
+          e: 0,
+          k: 0));
 
   Product etalon_product = Product(
       title: "Загрузка...",
@@ -221,6 +252,7 @@ class _Product_PageState extends State<Product_Page> {
                       color: MyApp.Color_text,
                     ),*/
                     dateLabelText: 'Дата',
+
                     timeLabelText: "Время",
                     onChanged: (val) {
                       date = DateTime.parse(val);

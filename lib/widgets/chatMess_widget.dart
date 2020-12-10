@@ -222,24 +222,16 @@ class _MessagesState extends State<Messages> {
                 if (msg.text == item.data.data || msg.image == item.data.data) {
                   rm.add(msg);
                   setState(() {
-                    var cp = new Map<String, dynamic>()
-                      ..["type"] = item.data.type;
                     if (item.data.type == "text") {
                       this.messages[this.messages.indexOf(msg)]
                         ..id = item.uuid
-                        ..customProperties = cp
+                        ..customProperties.remove("sent")
                         ..text = item.data.data
                         ..user = Users[item.from.uuid]
                         ..createdAt =
                             item.creationDate.add(new Duration(hours: 3));
                     }
                     if (item.data.type == "voice") {
-                      // PlayerWidget pw = this
-                      //     .messages[this.messages.indexOf(msg)]
-                      //     .customProperties["widget"];
-                      // pw = PlayerWidget(
-                      //     url: MyApp.URL + "/file/load/" + item.data.data);
-
                       Include forDerl;
                       for (var ii in this.sentMessagesURL) {
                         if (ii.message == msg) {
@@ -341,6 +333,44 @@ class _MessagesState extends State<Messages> {
   @override
   Widget build(BuildContext context) {
     return UlifeDashChat(
+      messageTimeBuilder: (String timeFormat, [message]) {
+        return Container(
+            height: MediaQuery.of(context).size.height * 0.02,
+            width: MediaQuery.of(context).size.width * 0.1,
+            child: Padding(
+                padding: EdgeInsets.only(top: 5.0),
+                child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        timeFormat,
+                        style: TextStyle(
+                          fontSize: 10.0,
+                          color: message.user.color != null
+                              ? message.user.color
+                              : message.user ==
+                                      this._chatViewKey.currentState.widget.user
+                                  ? Colors.white70
+                                  : Colors.black87,
+                        ),
+                      ),
+                      message.customProperties == null
+                          ? Icon(
+                              Icons.done,
+                              size: 10.0,
+                            )
+                          : message.customProperties.containsKey("sent")
+                              ? Container(
+                                  width: 0,
+                                  height: 0,
+                                )
+                              : Icon(
+                                  Icons.done,
+                                  size: 10.0,
+                                ),
+                    ])));
+      },
+      messagePadding: EdgeInsets.all(5),
       onLongPressMessage: (ChatMessage message) async {
         showDialog<void>(
           context: context,
@@ -585,8 +615,8 @@ class _MessagesState extends State<Messages> {
             await Record.stop();
             var tt = this._chatViewKey.currentState.textController;
             setState(() {
-                tt.text = this.timerText;
-              });
+              tt.text = this.timerText;
+            });
 
             bool isRecording = await Record.isRecording();
 

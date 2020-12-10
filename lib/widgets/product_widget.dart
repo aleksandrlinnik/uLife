@@ -417,7 +417,9 @@ class _Product_PageState extends State<Product_Page> {
                         DropdownMenuItem(
                           value: "9",
                           child: Text(
-                            "грамм",
+                            this.info_product.equivalent == null
+                                ? "Загрузка..."
+                                : this.info_product.equivalent, //"грамм",
                           ),
                         ),
                       ],

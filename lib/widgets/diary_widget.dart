@@ -3069,10 +3069,57 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                       bottom:
                           BorderSide(color: MyApp.Color_text60, width: 1.0)),
                 ),
-                child: Text(
-                  fd.value.title,
-                  style: TextStyle(color: MyApp.Color_text),
-                  textAlign: TextAlign.left,
+                child: GestureDetector(
+                  child: Text(
+                    fd.value.title,
+                    style: TextStyle(color: MyApp.Color_text),
+                    textAlign: TextAlign.left,
+                  ),
+                  onLongPress: () {
+                    var t = fd.uuid;
+
+                    showDialog<void>(
+                      context: context,
+                      barrierDismissible: false, // user must tap button!
+                      builder: (BuildContext context) {
+                        return AlertDialog(
+                          backgroundColor: MyApp.Color_background,
+                          title: Text(
+                            fd.value.title,
+                            style: TextStyle(
+                                color: MyApp.Color_text,
+                                fontWeight: FontWeight.bold),
+                          ),
+                          actions: <Widget>[
+                            FlatButton(
+                              textColor: MyApp.Color_accent,
+                              onPressed: () {
+                                Navigator.of(context, rootNavigator: true)
+                                    .pop('dialog');
+                              },
+                              child: Text('Изменить'),
+                            ),
+                            FlatButton(
+                              textColor: MyApp.Color_accent,
+                              onPressed: () {
+                                Navigator.of(context, rootNavigator: true)
+                                    .pop('dialog');
+                              },
+                              child: Text('Удалить'),
+                            ),
+                            FlatButton(
+                              textColor: MyApp.Color_accent,
+                              onPressed: () {
+                                Navigator.of(context, rootNavigator: true)
+                                    .pop('dialog');
+                              },
+                              child: Text('Закрыть'),
+                            ),
+                          ],
+                        );
+                      },
+                    );
+                  },
                 )),
             Container(
               padding: const EdgeInsets.fromLTRB(0, 10, 0, 0),

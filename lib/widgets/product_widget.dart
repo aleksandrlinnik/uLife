@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:u_life/models/food_diary.dart';
@@ -17,10 +18,14 @@ import '../token.dart';
 class Product_Page extends StatefulWidget {
   final String id;
   final String type;
-  Product_Page(this.id, this.type, {Key key}) : super(key: key);
+  final Product product;
+  final DateTime dateTime;
+  Product_Page(this.product, this.dateTime, this.id, this.type, {Key key})
+      : super(key: key);
 
   @override
-  _Product_PageState createState() => _Product_PageState(this.id, this.type);
+  _Product_PageState createState() =>
+      _Product_PageState(this.product, this.dateTime, this.id, this.type);
 }
 
 class _Product_PageState extends State<Product_Page> {
@@ -29,6 +34,7 @@ class _Product_PageState extends State<Product_Page> {
   var _value = '9';
   DateTime date;
   String type;
+  bool isFavorite = false;
 
   Product info_product = Product(
       title: "Загрузка...",
@@ -77,10 +83,23 @@ class _Product_PageState extends State<Product_Page> {
       minerals: Minerals(),
       vitamins: Vitamins());
 
-  _Product_PageState(String id, String type) {
-    final f = getproduct_info(id);
+  _Product_PageState(
+      Product product, DateTime dateTime, String id, String type) {
     this.type = type;
-    this.date = new DateTime.now();
+    if (dateTime != null) {
+      this.date = dateTime;
+    } else {
+      this.date = new DateTime.now();
+    }
+
+    if (product != null) {
+      this.info_product = Product.fromJson(product.toJson());
+      this.etalon_product = Product.fromJson(product.toJson());
+      this._weight.text = this.info_product.standard.toString();
+      return;
+    }
+
+    final f = getproduct_info(id);
     f.then((_) {
       setState(() {});
     });
@@ -144,8 +163,7 @@ class _Product_PageState extends State<Product_Page> {
     );
   }
 
-  Future<void> getproduct_info(var id) async {
-    var c = new Completer();
+  Future<void> getproduct_info(String id) async {
     String token = await read_storage('token');
     var g = await http.get(
         MyApp.URL +
@@ -157,9 +175,25 @@ class _Product_PageState extends State<Product_Page> {
           'Content-Type': 'application/json; charset=UTF-8',
           'user_token': token
         });
-    print(g.body);
+
+    var isFavorite = await http.get(
+        MyApp.URL +
+            '/favorite_product' +
+            Uri(queryParameters: <String, String>{
+              'product_uuid': id,
+            }).toString(),
+        headers: <String, String>{
+          'Content-Type': 'application/json; charset=UTF-8',
+          'user_token': token
+        });
+
+    if (isFavorite.statusCode == 200) {
+      this.isFavorite = json.decode(isFavorite.body)["result"];
+    }
+
     this.info_product = productFromJson(g.body);
     this.etalon_product = productFromJson(g.body);
+    this._weight.text = this.info_product.standard.toString();
   }
 
   Widget verification(bool i) {
@@ -216,12 +250,68 @@ class _Product_PageState extends State<Product_Page> {
                       child: FlatButton(
                         padding: const EdgeInsets.all(0),
                         child: Icon(
-                          Icons.star_border,
+                          this.isFavorite == null
+                              ? Icons.star_border
+                              : this.isFavorite
+                                  ? Icons.star
+                                  : Icons.star_border,
                           color: MyApp.Color_text,
                         ),
-                        onPressed: () {
-                          _showErrorDialog('ОЙ...',
-                              'К сожалению эта функция еще недоступна. Мы делаем всё, что бы она появилась в близжайшее время.');
+                        onPressed: () async {
+                          if (this.isFavorite == null) {
+                            return;
+                          }
+                          Response<dynamic> result;
+                          String token = await read_storage('token');
+                          if (this.isFavorite) {
+                            try {
+                              result = await new Dio().delete(
+                                  MyApp.URL + '/favorite_product/delete',
+                                  data: <String, dynamic>{
+                                    "product_uuid": this.etalon_product.uuid
+                                  },
+                                  options: Options(headers: <String, dynamic>{
+                                    "user_token": token,
+                                  }));
+                            } catch (e) {
+                              print(e.toString());
+                              return;
+                            }
+                          } else {
+                              try {
+                                result = await new Dio().post(
+                                    MyApp.URL + '/favorite_product/insert',
+                                    data: <String, dynamic>{
+                                      "product_uuid": this.etalon_product.uuid
+                                    },
+                                    options: Options(headers: <String, dynamic>{
+                                      "user_token": token,
+                                    }));
+                              } catch (e) {
+                                print(e);
+                                return;
+                              }
+                          }
+
+                          try {
+                            var isFavorite = await new Dio().get(
+                                MyApp.URL +
+                                    '/favorite_product' +
+                                    Uri(queryParameters: <String, String>{
+                                      'product_uuid': this.etalon_product.uuid,
+                                    }).toString(),
+                                options: Options(headers: <String, dynamic>{
+                                  "user_token": token,
+                                }));
+                            if (isFavorite.statusCode == 200) {
+                              setState(() {
+                                this.isFavorite = isFavorite.data["result"];
+                              });
+                            }
+                          } catch (e) {
+                            print(e);
+                            return;
+                          }
                         },
                       ),
                     )
@@ -267,6 +357,9 @@ class _Product_PageState extends State<Product_Page> {
                   ),
                   TextField(
                     onChanged: (String value) async {
+                      if (value == "") {
+                        return;
+                      }
                       setState(() {
                         var standart = this.etalon_product.standard;
                         this.info_product.standard = double.parse(value);

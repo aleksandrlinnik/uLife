@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:u_life/models/food_diary.dart';
+import 'package:u_life/widgets/product_widget.dart';
 import 'package:u_life/widgets/search_widget.dart';
 
 import '../main.dart';
@@ -597,7 +598,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
   }
 
   _Diary_WidgetState() {
-    this.dateTime = DateTime.now();
+    this.dateTime = DateTime.now().add(Duration(hours: 3));
     this.formattedDateD = DateFormat('dd').format(this.dateTime);
     this.formattedDateM = DateFormat('MM').format(this.dateTime);
     formattedDateM = months[formattedDateM];
@@ -3092,8 +3093,14 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                             FlatButton(
                               textColor: MyApp.Color_accent,
                               onPressed: () {
-                                Navigator.of(context, rootNavigator: true)
-                                    .pop('dialog');
+                                Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) => Product_Page(
+                                            fd.value,
+                                            fd.creationDate,
+                                            fd.uuid,
+                                            fd.foodType.name)));
                               },
                               child: Text('Изменить'),
                             ),

@@ -4,7 +4,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:dash_chat/dash_chat.dart';
-import 'package:image_picker/image_picker.dart';
+import 'package:flutter_absolute_path/flutter_absolute_path.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:u_life/models/chat.dart';
 import 'package:u_life/models/user.dart';
@@ -22,6 +22,7 @@ import 'player_widget.dart';
 import '../models/ulife_dash_chat.dart';
 import 'package:record/record.dart';
 import 'package:transparent_image/transparent_image.dart';
+import 'package:multi_image_picker/multi_image_picker.dart';
 
 class Include {
   ChatMessage message;
@@ -105,6 +106,7 @@ class _MessagesState extends State<Messages> {
   var m = List<ChatMessage>();
   var sentMessages = List<ChatMessage>();
   var sentMessagesURL = List<Include>();
+  List<Asset> images = List<Asset>();
   var i = 0;
 
   int from = 0;
@@ -686,40 +688,56 @@ class _MessagesState extends State<Messages> {
               color: MyApp.Color_text,
             ),
             onPressed: () async {
-              PickedFile result = await new ImagePicker().getImage(
-                source: ImageSource.gallery,
-                imageQuality: 80,
-                maxHeight: 1080,
-                maxWidth: 1920,
-              );
+              List<Asset> resultList = List<Asset>();
 
-              if (result == null) {
-                return;
+              try {
+                resultList = await MultiImagePicker.pickImages(
+                  maxImages: 300,
+                  enableCamera: true,
+                  selectedAssets: images,
+                  cupertinoOptions: CupertinoOptions(takePhotoIcon: "chat"),
+                  materialOptions: MaterialOptions(
+                    actionBarColor: "#000000",
+                    actionBarTitle: "ULife",
+                    allViewTitle: "All Photos",
+                    useDetailsView: false,
+                    selectCircleStrokeColor: "#000000",
+                  ),
+                );
+              } on Exception catch (e) {
+                print(e.toString());
               }
 
+              if (resultList.length == 0) {
+                return;
+              }
               String token = await read_storage('token');
+              for (var item in resultList) {
+                var path =
+                    await FlutterAbsolutePath.getAbsolutePath(item.identifier);
+                print(path);
+                var formData = FormData.fromMap({
+                  'file': await MultipartFile.fromFile(path.toString(),
+                      filename: item.name)
+                });
 
-              var formData = FormData.fromMap({
-                'file': await MultipartFile.fromFile(result.path,
-                    filename: result.path.split("/").last)
-              });
+                var dio = Dio();
+                dio.options.headers["user_token"] = token;
 
-              var dio = Dio();
-              dio.options.headers["user_token"] = token;
+                var response = new Response(); //Response from Dio
+                response =
+                    await dio.put(MyApp.URL + "/file/upload", data: formData);
 
-              var response = new Response(); //Response from Dio
-              response =
-                  await dio.put(MyApp.URL + "/file/upload", data: formData);
+                String p = response.data["ref"];
 
-              String path = response.data["ref"];
+                ChatMessage message = new ChatMessage(
+                    user: this.user,
+                    text: p,
+                    customProperties: new Map<String, dynamic>());
+                message.customProperties["type"] = "image";
 
-              ChatMessage message = new ChatMessage(
-                  user: this.user,
-                  text: path,
-                  customProperties: new Map<String, dynamic>());
-              message.customProperties["type"] = "image";
-
-              var f1 = _sendMessage(message);
+                var f1 = _sendMessage(message);
+              }
             })
       ],
     );

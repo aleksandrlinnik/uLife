@@ -72,7 +72,7 @@ class Search extends StatelessWidget {
         ),
         body: TabBarView(
           children: [
-            Favourites(),
+            FavoriteList(this.type),
             SearchList(this.type),
             HistoryList(this.type)
           ],
@@ -171,7 +171,7 @@ class _SearchState extends State<SearchList> {
                         Navigator.push(
                             context,
                             MaterialPageRoute(
-                                builder: (context) => Product_Page(
+                                builder: (context) => Product_Page(null, null,
                                     product_list[index].uuid, this.type)));
                       },
                     ),
@@ -198,7 +198,7 @@ class _SearchState extends State<SearchList> {
                       Navigator.push(
                           context,
                           MaterialPageRoute(
-                              builder: (context) => Product_Page(
+                              builder: (context) => Product_Page(null, null,
                                   product_list[index].uuid, this.type)));
                     },
                   ),
@@ -296,35 +296,6 @@ class _SearchState extends State<SearchList> {
   }
 }
 
-Widget Favourites() {
-  return Container(
-    child: Column(
-      children: [
-        Container(
-          margin: const EdgeInsets.symmetric(vertical: 30.0),
-          padding: const EdgeInsets.symmetric(horizontal: 20.0),
-          child: Icon(
-            Icons.star_border,
-            color: MyApp.Color_accent,
-            size: 120,
-          ),
-        ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 20.0),
-          child: Text(
-            'Тут будут собраны все продукты, которые Вы отметили как Избранные.',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: MyApp.Color_text,
-              fontSize: 21,
-            ),
-          ),
-        )
-      ],
-    ),
-  );
-}
-
 class HistoryList extends StatefulWidget {
   String type;
   HistoryList(String type) {
@@ -403,7 +374,7 @@ class _HistoryState extends State<HistoryList> {
           borderRadius: BorderRadius.circular(10),
           color: MyApp.Color_block,
         ),
-        child: Expanded(
+        child: Container(
             child: ListView.builder(
                 controller: _controller,
                 shrinkWrap: true,
@@ -422,7 +393,7 @@ class _HistoryState extends State<HistoryList> {
                           width: double.infinity,
                           child: Row(children: <Widget>[
                             Expanded(
-                              flex: 3,
+                              flex: 0,
                               child: Text(
                                 product_list[index].value.title.length > 40
                                     ? product_list[index]
@@ -453,6 +424,147 @@ class _HistoryState extends State<HistoryList> {
                             context,
                             MaterialPageRoute(
                                 builder: (context) => Product_Page(
+                                    product_list[index].value,
+                                    null,
+                                    product_list[index].uuid,
+                                    this.type)));
+                      },
+                    ),
+                  );
+                })));
+  }
+
+  Future<void> _getDataForHistory() async {
+    String token = await read_storage('token');
+    Response<dynamic> result;
+    try {
+      result = await new Dio().get(
+          MyApp.URL +
+              "/food_diary/history" +
+              Uri(queryParameters: <String, String>{'type': this.type})
+                  .toString(),
+          options: Options(headers: <String, dynamic>{
+            "user_token": token,
+          }));
+    } catch (e) {
+      print(e.toString());
+      return;
+    }
+
+    setState(() {
+      this.product_list = List<FoodDiary>.from(result.data.map((x) =>
+          FoodDiary.fromJson(
+              x))); //= foodsDiaryFromJson(json.encoder.convert(result.data));
+    });
+  }
+}
+
+class FavoriteList extends StatefulWidget {
+  String type;
+  FavoriteList(String type) {
+    this.type = type;
+  }
+
+  @override
+  _FavoriteState createState() => _FavoriteState(type);
+}
+
+class _FavoriteState extends State<FavoriteList> {
+  String type;
+  ScrollController _controller;
+  List<Product> product_list = new List<Product>();
+
+  _FavoriteState(this.type) {
+    _getDataForHistory();
+  }
+
+  @override
+  void initState() {
+    this._controller = ScrollController();
+    _controller.addListener(_scrollListener);
+    super.initState();
+  }
+
+  _scrollListener() {
+    if (_controller.offset >= _controller.position.maxScrollExtent &&
+        !_controller.position.outOfRange) {
+      _getDataForHistory();
+      setState(() {});
+    }
+    if (_controller.offset <= _controller.position.minScrollExtent &&
+        !_controller.position.outOfRange) {
+      setState(() {
+        print("reach the top");
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (this.product_list == null) {
+      return Container(
+        child: Column(
+          children: [
+            Container(
+              margin: const EdgeInsets.symmetric(vertical: 30.0),
+              padding: const EdgeInsets.symmetric(horizontal: 20.0),
+              child: Icon(
+                Icons.star_border,
+                color: MyApp.Color_accent,
+                size: 120,
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 20.0),
+              child: Text(
+                'Тут будут собраны все продукты, которые Вы отметили как Избранные.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: MyApp.Color_text,
+                  fontSize: 21,
+                ),
+              ),
+            )
+          ],
+        ),
+      );
+    }
+    return Container(
+        margin: EdgeInsets.all(10.0),
+        padding: EdgeInsets.all(20.0),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10),
+          color: MyApp.Color_block,
+        ),
+        child: Container(
+            child: ListView.builder(
+                controller: _controller,
+                shrinkWrap: true,
+                itemCount: product_list?.length ?? 0,
+                //physics: NeverScrollableScrollPhysics(),
+                itemBuilder: (BuildContext context, int index) {
+                  return Container(
+                    padding: const EdgeInsets.symmetric(vertical: 2.0),
+                    decoration: BoxDecoration(
+                      border: Border(
+                          bottom: BorderSide(
+                              color: MyApp.Color_text60, width: 1.0)),
+                    ),
+                    child: FlatButton(
+                      child: Container(
+                        width: double.infinity,
+                        child: Text(
+                          '${product_list[index].title}',
+                          style:
+                              TextStyle(fontSize: 14, color: MyApp.Color_text),
+                          textAlign: TextAlign.left,
+                        ),
+                      ),
+                      onPressed: () {
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => Product_Page(null, null,
                                     product_list[index].uuid, this.type)));
                       },
                     ),
@@ -464,24 +576,24 @@ class _HistoryState extends State<HistoryList> {
     String token = await read_storage('token');
     Response<dynamic> result;
     try {
-      print("URL: " +
-          MyApp.URL +
-          "/food_diary/history" +
-          Uri(queryParameters: <String, String>{'type': this.type}).toString());
       result = await new Dio().get(
           MyApp.URL +
-              "/food_diary/history" +
-              Uri(queryParameters: <String, String>{'type': this.type})
-                  .toString(),
+              "/favorite_products" +
+              Uri(queryParameters: <String, String>{
+                'from': this.product_list.length.toString(),
+                'to': 25.toString()
+              }).toString(),
           options: Options(headers: <String, dynamic>{
             "user_token": token,
           }));
     } catch (e) {
       print(e.toString());
+      return;
     }
 
     setState(() {
-      this.product_list = foodsDiaryFromJson(json.encoder.convert(result.data));
+      this.product_list =
+          List<Product>.from(result.data.map((x) => Product.fromJson(x)));
     });
   }
 }

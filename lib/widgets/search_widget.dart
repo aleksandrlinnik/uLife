@@ -262,19 +262,19 @@ class _SearchState extends State<SearchList> {
 
   Future<void> getsearch_info(String value) async {
     String token = await read_storage('token');
-    from = 0;
-    to = 10;
     if (_search.text.isEmpty) {
       search = "";
     } else {
       search = _search.text;
     }
+    _SearchState.product_list.clear();
+
     var g = await http.get(
         MyApp.URL +
             '/products/search' +
             Uri(queryParameters: <String, String>{
               'q': value,
-              'from': from.toString(),
+              'from': _SearchState.product_list.length.toString(),
               'to': to.toString()
             }).toString(),
         headers: <String, String>{
@@ -282,13 +282,7 @@ class _SearchState extends State<SearchList> {
           'user_token': token
         });
 
-    if (g.body == "null") {
-      return;
-    }
-
     var f = productsFromJson(g.body);
-    from += f.length;
-    to += f.length;
 
     setState(() {
       _SearchState.product_list = f;
@@ -592,8 +586,14 @@ class _FavoriteState extends State<FavoriteList> {
     }
 
     setState(() {
-      this.product_list =
-          List<Product>.from(result.data.map((x) => Product.fromJson(x)));
+      if (this.product_list.length == 0) {
+        this.product_list =
+            List<Product>.from(result.data.map((x) => Product.fromJson(x)));
+      }
+      this.product_list = [
+        ...this.product_list,
+        ...List<Product>.from(result.data.map((x) => Product.fromJson(x)))
+      ];
     });
   }
 }

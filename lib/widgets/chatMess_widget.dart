@@ -189,23 +189,26 @@ class _MessagesState extends State<Messages> {
         if (this.loadedOldMessages == this.loadedNewMessages) {
           this.loadedNewMessages = false;
           String token = await read_storage('token');
-          var chat = await http.get(
-              MyApp.URL +
-                  '/messages/unchecked' +
-                  Uri(queryParameters: <String, String>{
-                    'sel': this.chat.uuid,
-                    'last_date': lastDate.toIso8601String(),
-                  }).toString(),
-              headers: <String, String>{
-                'Content-Type': 'application/json; charset=UTF-8',
-                'user_token': token
-              });
-
-          if (chat.body == "null" || chat.statusCode != 200) {
+          String data;
+          try {
+            var chat = await http.get(
+                MyApp.URL +
+                    '/messages/unchecked' +
+                    Uri(queryParameters: <String, String>{
+                      'sel': this.chat.uuid,
+                      'last_date': lastDate.toUtc().toIso8601String(),
+                    }).toString(),
+                headers: <String, String>{
+                  'Content-Type': 'application/json; charset=UTF-8',
+                  'user_token': token
+                });
+            data = chat.body;
+          } catch (e) {
+            print(e);
             return;
           }
 
-          var a = messageArrayFromJson(chat.body);
+          var a = messageArrayFromJson(data);
           if (a.length == 0) {
             this.loadedNewMessages = true;
             return;
@@ -221,7 +224,7 @@ class _MessagesState extends State<Messages> {
             if (item.from.uuid == this.user.uid &&
                 this.sentMessages.length != 0) {
               for (var msg in this.sentMessages) {
-                if (msg.text == item.data.data || msg.image == item.data.data) {
+                if (msg.id == item.uuid) {
                   rm.add(msg);
                   setState(() {
                     if (item.data.type == "text") {
@@ -229,6 +232,15 @@ class _MessagesState extends State<Messages> {
                         ..id = item.uuid
                         ..customProperties.remove("sent")
                         ..text = item.data.data
+                        ..user = Users[item.from.uuid]
+                        ..createdAt =
+                            item.creationDate.add(new Duration(hours: 3));
+                    }
+                    if (item.data.type == "image") {
+                      this.messages[this.messages.indexOf(msg)]
+                        ..id = item.uuid
+                        ..customProperties.remove("sent")
+                        ..image = item.data.data
                         ..user = Users[item.from.uuid]
                         ..createdAt =
                             item.creationDate.add(new Duration(hours: 3));
@@ -406,7 +418,22 @@ class _MessagesState extends State<Messages> {
                 ),
                 FlatButton(
                   textColor: MyApp.Color_accent,
-                  onPressed: () {
+                  onPressed: () async {
+                    String token = await read_storage('token');
+                    var response = await new Dio().delete(
+                        MyApp.URL + "/message/delete",
+                        data: <String, dynamic>{"message_uuid": message.id},
+                        options: Options(headers: <String, dynamic>{
+                          'Content-Type': 'application/json; charset=UTF-8',
+                          'user_token': token
+                        }));
+
+                    if (response.statusCode == 200) {
+                      setState(() {
+                        this.messages.remove(message);
+                      });
+                    }
+
                     Navigator.of(context, rootNavigator: true).pop('dialog');
                   },
                   child: Text('Удалить'),
@@ -425,6 +452,19 @@ class _MessagesState extends State<Messages> {
       },
       messageImageBuilder: (String url, [message]) {
         if (message.customProperties["type"] == "image") {
+          if (message.customProperties.containsKey("sent")) {
+            return Padding(
+              padding: EdgeInsets.all(0.0),
+              child: FadeInImage.memoryNetwork(
+                height: MediaQuery.of(context).size.height * 0.3,
+                width: MediaQuery.of(context).size.width * 0.7,
+                fit: BoxFit.contain,
+                placeholder: kTransparentImage,
+                image: message.image,
+              ),
+            );
+          }
+
           return Padding(
             padding: EdgeInsets.all(0.0),
             child: FadeInImage.memoryNetwork(
@@ -620,7 +660,7 @@ class _MessagesState extends State<Messages> {
             await Record.stop();
             var tt = this._chatViewKey.currentState.textController;
             setState(() {
-              tt.text = this.timerText;
+              tt.text = "";
             });
 
             bool isRecording = await Record.isRecording();
@@ -629,6 +669,7 @@ class _MessagesState extends State<Messages> {
             print(lped.globalPosition.dx);
 
             ChatMessage message = new ChatMessage(
+                id: "",
                 user: this.user,
                 text: "",
                 image: "",
@@ -715,7 +756,30 @@ class _MessagesState extends State<Messages> {
               for (var item in resultList) {
                 var path =
                     await FlutterAbsolutePath.getAbsolutePath(item.identifier);
-                print(path);
+
+                ChatMessage message = new ChatMessage(
+                    id: "",
+                    user: this.user,
+                    text: "",
+                    image: path,
+                    customProperties: new Map<String, dynamic>());
+                message.customProperties["type"] = "image";
+                message.customProperties["sent"] = true;
+                this.sentMessages.add(message);
+                setState(() {
+                  this.messages = [...this.messages, message];
+                });
+
+                Timer(Duration(milliseconds: 300), () {
+                  this._chatViewKey.currentState.scrollController
+                    ..animateTo(
+                      _chatViewKey.currentState.scrollController.position
+                          .maxScrollExtent,
+                      curve: Curves.easeOut,
+                      duration: const Duration(milliseconds: 300),
+                    );
+                });
+
                 var formData = FormData.fromMap({
                   'file': await MultipartFile.fromFile(path.toString(),
                       filename: item.name)
@@ -730,13 +794,9 @@ class _MessagesState extends State<Messages> {
 
                 String p = response.data["ref"];
 
-                ChatMessage message = new ChatMessage(
-                    user: this.user,
-                    text: p,
-                    customProperties: new Map<String, dynamic>());
-                message.customProperties["type"] = "image";
+                message.image = p;
 
-                var f1 = _sendMessage(message);
+                var f1 = await _sendMessage(message);
               }
             })
       ],
@@ -754,16 +814,21 @@ class _MessagesState extends State<Messages> {
       return;
     }
 
-    var mes = await http.post(MyApp.URL + '/message/send',
-        body: jsonEncode(<String, String>{
-          "chat": this.chat.uuid,
-          "type": type,
-          "data": type == "text" ? message.text : message.image
-        }),
-        headers: <String, String>{
-          'Content-Type': 'application/json; charset=UTF-8',
-          'user_token': token
-        });
+    var mes = await new Dio().post(
+      MyApp.URL + '/message/send',
+      data: jsonEncode(<String, dynamic>{
+        "chat": this.chat.uuid,
+        "type": type,
+        "data": type == "text" ? message.text : message.image
+      }),
+      options: Options(headers: <String, String>{
+        'Content-Type': 'application/json; charset=UTF-8',
+        'user_token': token
+      }),
+    );
+
+    message.id = mes.data["message_uuid"];
+    print(message.id);
     //TODO можно добавить сообщение при удачной отправке
   }
 

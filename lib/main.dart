@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:audioplayers/audioplayers.dart';
-import 'package:flutter/rendering.dart' show debugPaintSizeEnabled;
+//import 'package:flutter/rendering.dart' show debugPaintSizeEnabled;
 import 'package:flutter/material.dart';
 import 'package:u_life/pages/loading.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -16,9 +16,8 @@ class MyHttpOverrides extends HttpOverrides {
 }
 
 void main() {
-  debugPaintSizeEnabled = false;
+  //debugPaintSizeEnabled = false;
   AudioPlayer.logEnabled = false;
-  // return runApp(MyApp());
   HttpOverrides.global = new MyHttpOverrides();
   return runApp(new MyApp());
 }
@@ -29,12 +28,12 @@ class MyApp extends StatelessWidget {
   static String theme;
   static String size_list;
 
-  static var Color_accent;
-  static var Color_background;
-  static var Color_block;
-  static var Color_text;
-  static var Color_text60;
-  static var Color_text_button;
+  static Color Color_accent;
+  static Color Color_background;
+  static Color Color_block;
+  static Color Color_text;
+  static Color Color_text60;
+  static Color Color_text_button;
 
   static var viewData;
   static var viewFoodAllInfo;

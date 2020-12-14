@@ -134,6 +134,25 @@ class _MessagesState extends State<Messages> {
     }
   }
 
+  void ScrollAfterLoadMessages() {
+    if (this._chatViewKey.currentState.scrollController.offset + 50 >
+        this
+            ._chatViewKey
+            .currentState
+            .scrollController
+            .position
+            .maxScrollExtent) {
+      Timer(Duration(milliseconds: 300), () {
+        _chatViewKey.currentState.scrollController
+          ..animateTo(
+              _chatViewKey
+                  .currentState.scrollController.position.maxScrollExtent,
+              curve: Curves.easeOut,
+              duration: const Duration(milliseconds: 300));
+      });
+    }
+  }
+
   _MessagesState(String id) {
     var f1 = _getFirstData(id);
     List<ChatMessage> mess = new List<ChatMessage>();
@@ -228,6 +247,7 @@ class _MessagesState extends State<Messages> {
                   rm.add(msg);
                   setState(() {
                     if (item.data.type == "text") {
+                      ScrollAfterLoadMessages();
                       this.messages[this.messages.indexOf(msg)]
                         ..id = item.uuid
                         ..customProperties.remove("sent")
@@ -237,6 +257,7 @@ class _MessagesState extends State<Messages> {
                             item.creationDate.add(new Duration(hours: 3));
                     }
                     if (item.data.type == "image") {
+                      ScrollAfterLoadMessages();
                       this.messages[this.messages.indexOf(msg)]
                         ..id = item.uuid
                         ..customProperties.remove("sent")
@@ -249,6 +270,7 @@ class _MessagesState extends State<Messages> {
                       Include forDerl;
                       for (var ii in this.sentMessagesURL) {
                         if (ii.message == msg) {
+                          ScrollAfterLoadMessages();
                           forDerl = ii;
                           ii.sl.first =
                               MyApp.URL + "/file/load/" + item.data.data;
@@ -279,6 +301,7 @@ class _MessagesState extends State<Messages> {
                 }
               }
             }
+            ScrollAfterLoadMessages();
             m.add(new ChatMessage(
                 id: item.uuid,
                 text: item.data.data,
@@ -516,7 +539,7 @@ class _MessagesState extends State<Messages> {
             ..animateTo(
               _chatViewKey
                   .currentState.scrollController.position.maxScrollExtent,
-              curve: Curves.easeOut,
+              curve: Curves.fastLinearToSlowEaseIn,
               duration: const Duration(milliseconds: 300),
             );
         });
@@ -535,8 +558,8 @@ class _MessagesState extends State<Messages> {
             borderRadius: new BorderRadius.circular(9));
       },
 
-      sendOnEnter: true,
-      textInputAction: TextInputAction.send,
+      sendOnEnter: false,
+      textInputAction: TextInputAction.newline,
       user: user,
       inputDecoration: InputDecoration.collapsed(
           hintText: "Начните вводить Ваше сообщение",
@@ -828,7 +851,6 @@ class _MessagesState extends State<Messages> {
     );
 
     message.id = mes.data["message_uuid"];
-    print(message.id);
     //TODO можно добавить сообщение при удачной отправке
   }
 

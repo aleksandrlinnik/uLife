@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:math';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -8,9 +7,6 @@ import 'package:http/http.dart' as http;
 import 'package:u_life/models/food_diary.dart';
 import 'package:u_life/models/search_products.dart';
 import 'package:date_time_picker/date_time_picker.dart';
-import 'package:u_life/pages/home.dart';
-import 'package:u_life/widgets/diary_widget.dart';
-import 'package:u_life/widgets/search_widget.dart';
 
 import '../main.dart';
 import '../token.dart';

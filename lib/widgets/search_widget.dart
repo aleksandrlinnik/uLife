@@ -389,7 +389,7 @@ class _HistoryState extends State<HistoryList> {
                             Expanded(
                               flex: 0,
                               child: Text(
-                                product_list[index].value.title.length > 40
+                                product_list[index].value.title.length > 30
                                     ? product_list[index]
                                             .value
                                             .title
@@ -535,7 +535,6 @@ class _FavoriteState extends State<FavoriteList> {
                 controller: _controller,
                 shrinkWrap: true,
                 itemCount: product_list?.length ?? 0,
-                //physics: NeverScrollableScrollPhysics(),
                 itemBuilder: (BuildContext context, int index) {
                   return Container(
                     padding: const EdgeInsets.symmetric(vertical: 2.0),

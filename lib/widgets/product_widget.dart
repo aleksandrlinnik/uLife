@@ -274,19 +274,19 @@ class _Product_PageState extends State<Product_Page> {
                               return;
                             }
                           } else {
-                              try {
-                                result = await new Dio().post(
-                                    MyApp.URL + '/favorite_product/insert',
-                                    data: <String, dynamic>{
-                                      "product_uuid": this.etalon_product.uuid
-                                    },
-                                    options: Options(headers: <String, dynamic>{
-                                      "user_token": token,
-                                    }));
-                              } catch (e) {
-                                print(e);
-                                return;
-                              }
+                            try {
+                              result = await new Dio().post(
+                                  MyApp.URL + '/favorite_product/insert',
+                                  data: <String, dynamic>{
+                                    "product_uuid": this.etalon_product.uuid
+                                  },
+                                  options: Options(headers: <String, dynamic>{
+                                    "user_token": token,
+                                  }));
+                            } catch (e) {
+                              print(e);
+                              return;
+                            }
                           }
 
                           try {

@@ -19,8 +19,8 @@ class Chat {
         this.owner,
         this.messages,
         this.users,
-        this.creationDate,
-        this.updatedDate,
+        this.createdAt,
+        this.updatedAt,
     });
 
     String uuid;
@@ -28,8 +28,8 @@ class Chat {
     User owner;
     List<Message> messages;
     List<User> users;
-    DateTime creationDate;
-    DateTime updatedDate;
+    DateTime createdAt;
+    DateTime updatedAt;
 
     factory Chat.fromJson(Map<String, dynamic> json) => Chat(
         uuid: json["uuid"],
@@ -37,16 +37,16 @@ class Chat {
         owner: User.fromJson(json["owner"]),
         messages: List<Message>.from(json["messages"].map((x) => Message.fromJson(x))),
         users: List<User>.from(json["users"].map((x) => User.fromJson(x))),
-        creationDate: DateTime.parse(json["creation_date"]),
-        updatedDate: DateTime.parse(json["updated_date"]),
+        createdAt: DateTime.parse(json["created_at"]),
+        updatedAt: DateTime.parse(json["updated_at"]),
     );
 
     factory Chat.fromJsonForList(Map<String, dynamic> json) => Chat(
         uuid: json["uuid"],
         name: json["name"],
         owner: User.fromJsonWithOutUserInfo(json["owner"]),
-        creationDate: DateTime.parse(json["creation_date"]),
-        updatedDate: DateTime.parse(json["updated_date"]),
+        createdAt: DateTime.parse(json["created_at"]),
+        updatedAt: DateTime.parse(json["updated_at"]),
     );
 
     Map<String, dynamic> toJson() => {
@@ -55,7 +55,7 @@ class Chat {
         "owner": owner.toJson(),
         "messages": List<dynamic>.from(messages.map((x) => x.toJson())),
         "users": List<dynamic>.from(users.map((x) => x.toJson())),
-        "creation_date": creationDate.toIso8601String(),
-        "updated_date": updatedDate.toIso8601String(),
+        "created_at": createdAt.toIso8601String(),
+        "updated_at": updatedAt.toIso8601String(),
     };
 }

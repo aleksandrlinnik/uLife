@@ -26,8 +26,8 @@ class Product {
     this.isHelpful,
     this.standard,
     this.equivalent,
-    this.creationDate,
-    this.updatedDate,
+    this.createdAt,
+    this.updatedAt,
   });
 
   String uuid;
@@ -42,8 +42,8 @@ class Product {
   bool isHelpful;
   double standard;
   String equivalent;
-  DateTime creationDate;
-  DateTime updatedDate;
+  DateTime createdAt;
+  DateTime updatedAt;
 
   factory Product.fromJson(Map<String, dynamic> json) => Product(
         uuid: json["uuid"],
@@ -58,8 +58,8 @@ class Product {
         isHelpful: json["is_helpful"],
         standard: json["standard"].toDouble(),
         equivalent: json["equivalent"],
-        creationDate: DateTime.parse(json["creation_date"]),
-        updatedDate: DateTime.parse(json["updated_date"]),
+        createdAt: DateTime.parse(json["created_at"]),
+        updatedAt: DateTime.parse(json["updated_at"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -75,8 +75,8 @@ class Product {
         "is_helpful": isHelpful,
         "standard": standard,
         "equivalent": equivalent,
-        "creation_date": creationDate.toIso8601String(),
-        "updated_date": updatedDate.toIso8601String(),
+        "created_at": createdAt.toIso8601String(),
+        "updated_at": updatedAt.toIso8601String(),
       };
 }
 

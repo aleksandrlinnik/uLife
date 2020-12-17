@@ -14,8 +14,8 @@ class User {
     this.name,
     this.eMail,
     this.userInfo,
-    this.creationDate,
-    this.updatedDate,
+    this.createdAt,
+    this.updatedAt,
     this.accessGroups,
   });
 
@@ -23,8 +23,8 @@ class User {
   String name;
   String eMail;
   UserInfo userInfo;
-  DateTime creationDate;
-  DateTime updatedDate;
+  DateTime createdAt;
+  DateTime updatedAt;
   List<AccessGroup> accessGroups;
 
   factory User.fromJson(Map<String, dynamic> json) => User(
@@ -32,8 +32,8 @@ class User {
         name: json["name"],
         eMail: json["e_mail"],
         userInfo: UserInfo.fromJsonLittle(json["user_info"]),
-        creationDate: DateTime.parse(json["creation_date"]),
-        updatedDate: DateTime.parse(json["updated_date"]),
+        createdAt: DateTime.parse(json["created_at"]),
+        updatedAt: DateTime.parse(json["updated_at"]),
         accessGroups: List<AccessGroup>.from(
             json["access_groups"].map((x) => AccessGroup.fromJson(x))),
       );
@@ -43,16 +43,16 @@ class User {
       name: json["name"],
       eMail: json["e_mail"],
       userInfo: UserInfo.fromJsonLittle(json["user_info"]),
-      creationDate: DateTime.parse(json["creation_date"]),
-      updatedDate: DateTime.parse(json["updated_date"]));
+      createdAt: DateTime.parse(json["created_at"]),
+      updatedAt: DateTime.parse(json["updated_at"]));
 
   Map<String, dynamic> toJsonWithOutAccessGroup() => {
         "uuid": uuid,
         "name": name,
         "e_mail": eMail,
         "user_info": userInfo.toJsonLittle(),
-        "creation_date": creationDate.toIso8601String(),
-        "updated_date": updatedDate.toIso8601String(),
+        "created_at": createdAt.toIso8601String(),
+        "updated_at": updatedAt.toIso8601String(),
       };
 
   factory User.fromJsonWithOutUserInfo(Map<String, dynamic> json) =>
@@ -63,8 +63,8 @@ class User {
         "name": name,
         "e_mail": eMail,
         "user_info": userInfo.toJsonLittle(),
-        "creation_date": creationDate.toIso8601String(),
-        "updated_date": updatedDate.toIso8601String(),
+        "created_at": createdAt.toIso8601String(),
+        "updated_at": updatedAt.toIso8601String(),
         "access_groups":
             List<dynamic>.from(accessGroups.map((x) => x.toJson())),
       };
@@ -104,8 +104,8 @@ class UserInfo {
     this.phone,
     this.sex,
     this.avatarUrl,
-    this.creationDate,
-    this.updatedDate,
+    this.createdAt,
+    this.updatedAt,
   });
 
   String uuid;
@@ -120,8 +120,8 @@ class UserInfo {
   String phone;
   String sex;
   String avatarUrl;
-  DateTime creationDate;
-  DateTime updatedDate;
+  DateTime createdAt;
+  DateTime updatedAt;
 
   factory UserInfo.fromJsonLittle(Map<String, dynamic> json) => UserInfo(
         uuid: json["uuid"],
@@ -150,8 +150,8 @@ class UserInfo {
         phone: json["phone"],
         sex: json["sex"],
         avatarUrl: json["avatar_url"],
-        creationDate: DateTime.parse(json["creation_date"]),
-        updatedDate: DateTime.parse(json["updated_date"]),
+        createdAt: DateTime.parse(json["created_at"]),
+        updatedAt: DateTime.parse(json["updated_at"]),
       );
 
   Map<String, dynamic> toJson() => {

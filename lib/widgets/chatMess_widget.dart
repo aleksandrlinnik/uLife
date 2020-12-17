@@ -168,7 +168,7 @@ class _MessagesState extends State<Messages> {
               customProperties: new Map<String, dynamic>()
                 ..["type"] = item.data.type,
               user: Users[item.from.uuid],
-              createdAt: item.creationDate.add(new Duration(hours: 3)));
+              createdAt: item.createdAt.add(new Duration(hours: 3)));
         } else {
           m = new ChatMessage(
               id: item.uuid,
@@ -176,7 +176,7 @@ class _MessagesState extends State<Messages> {
               customProperties: new Map<String, dynamic>()
                 ..["type"] = item.data.type,
               user: Users[item.from.uuid],
-              createdAt: item.creationDate.add(new Duration(hours: 3)));
+              createdAt: item.createdAt.add(new Duration(hours: 3)));
         }
 
         mess = [...mess, m];
@@ -195,7 +195,7 @@ class _MessagesState extends State<Messages> {
       from += chat.messages.length;
       this.loadedOldMessages = true;
       this.lastDate = this.messages.length == 0
-          ? this.chat.creationDate
+          ? this.chat.createdAt
           : this.messages.last.createdAt.add(new Duration(hours: -3));
       await Future.delayed(Duration(milliseconds: 300));
       this.oldPosition =
@@ -254,7 +254,7 @@ class _MessagesState extends State<Messages> {
                         ..text = item.data.data
                         ..user = Users[item.from.uuid]
                         ..createdAt =
-                            item.creationDate.add(new Duration(hours: 3));
+                            item.createdAt.add(new Duration(hours: 3));
                     }
                     if (item.data.type == "image") {
                       ScrollAfterLoadMessages();
@@ -264,7 +264,7 @@ class _MessagesState extends State<Messages> {
                         ..image = item.data.data
                         ..user = Users[item.from.uuid]
                         ..createdAt =
-                            item.creationDate.add(new Duration(hours: 3));
+                            item.createdAt.add(new Duration(hours: 3));
                     }
                     if (item.data.type == "voice") {
                       Include forDerl;
@@ -281,7 +281,7 @@ class _MessagesState extends State<Messages> {
                               ..user = Users[item.from.uuid]
                               ..image = item.data.data
                               ..createdAt =
-                                  item.creationDate.add(new Duration(hours: 3))
+                                  item.createdAt.add(new Duration(hours: 3))
                               ..customProperties.remove("sent");
                           });
                         }
@@ -308,7 +308,7 @@ class _MessagesState extends State<Messages> {
                 customProperties: new Map<String, dynamic>()
                   ..["type"] = item.data.type,
                 user: Users[item.from.uuid],
-                createdAt: item.creationDate.add(new Duration(hours: 3))));
+                createdAt: item.createdAt.add(new Duration(hours: 3))));
           }
 
           //this.messages.removeWhere((element) => element.id == "");
@@ -944,7 +944,7 @@ class _MessagesState extends State<Messages> {
             ..["type"] = item.data.type,
           text: item.data.data,
           user: Users[item.from.uuid],
-          createdAt: item.creationDate.add(new Duration(hours: 3))));
+          createdAt: item.createdAt.add(new Duration(hours: 3))));
     }
 
     for (var item in m) {

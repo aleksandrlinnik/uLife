@@ -582,7 +582,7 @@ class _Product_PageState extends State<Product_Page> {
                             'user_token': token
                           },
                           body: foodDiaryToJson(FoodDiary(
-                              creationDate: this.date,
+                              createdAt: this.date,
                               foodType: new FoodType(name: this.type),
                               value: this
                                   .info_product))); //, creationDate: this.date);

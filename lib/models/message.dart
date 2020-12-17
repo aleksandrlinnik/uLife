@@ -14,24 +14,24 @@ class Message {
     this.from,
     this.data,
     this.checked,
-    this.creationDate,
-    this.updatedDate,
+    this.createdAt,
+    this.updatedAt,
   });
 
   String uuid;
   User from;
   MessageContent data;
   bool checked;
-  DateTime creationDate;
-  DateTime updatedDate;
+  DateTime createdAt;
+  DateTime updatedAt;
 
   factory Message.fromJson(Map<String, dynamic> json) => Message(
         uuid: json["uuid"],
         from: User.fromJson(json["from"]),
         data: MessageContent.fromJson(json["data"]),
         checked: json["checked"],
-        creationDate: DateTime.parse(json["creation_date"]),
-        updatedDate: DateTime.parse(json["updated_date"]),
+        createdAt: DateTime.parse(json["created_at"]),
+        updatedAt: DateTime.parse(json["updated_at"]),
       );
 
   Map<String, dynamic> toJson() => {
@@ -39,8 +39,8 @@ class Message {
         "from": from.toJson(),
         "data": data.toJson(),
         "checked": checked,
-        "creation_date": creationDate.toIso8601String(),
-        "updated_date": updatedDate.toIso8601String(),
+        "created_at": createdAt.toIso8601String(),
+        "updated_at": updatedAt.toIso8601String(),
       };
 }
 

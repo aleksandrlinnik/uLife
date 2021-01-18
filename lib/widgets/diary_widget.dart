@@ -3102,7 +3102,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                               onPressed: () async {
                                 String token = await read_storage('token');
                                 var result = await new Dio().delete(
-                                    MyApp.URL + "/food_diary/delete",
+                                    MyApp.URL + "users/food_diary/delete",
                                     data: <String, dynamic>{"uuid": fd.uuid},
                                     options: Options(
                                       headers: <String, dynamic>{

@@ -17,26 +17,31 @@ class FoodDiary {
     this.uuid,
     this.foodType,
     this.value,
+    this.date,
     this.createdAt,
+    this.updatedAt,
   });
 
   String uuid;
   FoodType foodType;
   Product value;
+  DateTime date;
   DateTime createdAt;
+  DateTime updatedAt;
 
   factory FoodDiary.fromJson(Map<String, dynamic> json) => FoodDiary(
-        uuid: json["uuid"],
-        foodType: FoodType.fromJson(json["food_type"]),
-        value: Product.fromJson(json["value"]),
-        createdAt: DateTime.parse(json["created_at"]),
-      );
+      uuid: json["uuid"],
+      foodType: FoodType.fromJson(json["food_type"]),
+      value: Product.fromJson(json["value"]),
+      date: DateTime.parse(json["date"]),
+      createdAt: DateTime.parse(json["created_at"]),
+      updatedAt: DateTime.parse(json["updated_at"]));
 
   Map<String, dynamic> toJson() => {
         "uuid": uuid,
         "food_type": foodType.toJson(),
         "value": value.toJson(),
-        "created_at": createdAt.toUtc().toIso8601String(),
+        "date": date.toUtc().toIso8601String(),
       };
 }
 

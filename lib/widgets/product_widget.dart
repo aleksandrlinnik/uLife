@@ -328,8 +328,8 @@ class _Product_PageState extends State<Product_Page> {
                 children: [
                   DateTimePicker(
                     style: TextStyle(color: MyApp.Color_text),
-                    type: DateTimePickerType.dateTimeSeparate,
-                    dateMask: 'd.M.yyyy г.',
+                    type: DateTimePickerType.time,
+                    //dateMask: 'd.M.yyyy г.',
                     initialValue: DateTime.now().toString(),
                     firstDate: DateTime(2020),
                     lastDate: DateTime(2050),

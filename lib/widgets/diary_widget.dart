@@ -1026,7 +1026,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                       context,
                                       MaterialPageRoute(
                                           builder: (context) =>
-                                              Search("breakfast")),
+                                              Search("breakfast", dateTime)),
                                       ModalRoute.withName("/Home"));
                                 }),
                           )
@@ -1197,7 +1197,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                       context,
                                       MaterialPageRoute(
                                           builder: (context) =>
-                                              Search("first_snacks")),
+                                              Search("first_snacks", dateTime)),
                                       ModalRoute.withName("/Home"));
                                 }),
                           )
@@ -1369,7 +1369,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                       context,
                                       MaterialPageRoute(
                                           builder: (context) =>
-                                              Search("lunch")),
+                                              Search("lunch", dateTime)),
                                       ModalRoute.withName("/Home"));
                                 }),
                           )
@@ -1530,8 +1530,8 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                   Navigator.pushAndRemoveUntil(
                                       context,
                                       MaterialPageRoute(
-                                          builder: (context) =>
-                                              Search("second_snacks")),
+                                          builder: (context) => Search(
+                                              "second_snacks", dateTime)),
                                       ModalRoute.withName("/Home"));
                                 }),
                           )
@@ -1704,7 +1704,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                       context,
                                       MaterialPageRoute(
                                           builder: (context) =>
-                                              Search("dinner")),
+                                              Search("dinner", dateTime)),
                                       ModalRoute.withName("/Home"));
                                 }),
                           )
@@ -1871,7 +1871,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                                       context,
                                       MaterialPageRoute(
                                           builder: (context) =>
-                                              Search("additives")),
+                                              Search("additives", dateTime)),
                                       ModalRoute.withName("/Home"));
                                 }),
                           )

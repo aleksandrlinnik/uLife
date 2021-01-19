@@ -410,7 +410,7 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                     onChanged: (value) {
                       _character = value;
                       MyApp.theme = '1';
-                      delete_storage('theme');
+                      write_storage('theme', '1');
                       setState(() {
                         MyApp.loading_info('update');
                       });
@@ -424,7 +424,7 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                       onTap: () {
                         _character = '1';
                         MyApp.theme = '1';
-                        delete_storage('theme');
+                        write_storage('theme', '1');
                         setState(() {
                           MyApp.loading_info('update');
                         });
@@ -435,7 +435,7 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                             ModalRoute.withName("/Home"));
                       },
                       child: Text(
-                        'Светлая тема',
+                        'Светло-зеленая тема',
                         style: TextStyle(color: MyApp.Color_text),
                       )),
                 ]),
@@ -447,7 +447,7 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                     onChanged: (value) {
                       _character = value;
                       MyApp.theme = '2';
-                      delete_storage('theme');
+                      write_storage('theme', '2');
                       setState(() {
                         MyApp.loading_info('update');
                       });
@@ -461,7 +461,7 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                       onTap: () {
                         _character = '2';
                         MyApp.theme = '2';
-                        delete_storage('theme');
+                        write_storage('theme', '2');
                         setState(() {
                           MyApp.loading_info('update');
                         });
@@ -472,7 +472,229 @@ class _Profile_WidgetState extends State<Profile_Widget> {
                             ModalRoute.withName("/Home"));
                       },
                       child: Text(
-                        'Темная тема',
+                        'Темно-зеленая тема',
+                        style: TextStyle(color: MyApp.Color_text),
+                      )),
+                ]),
+                Row(children: [
+                  Radio(
+                    activeColor: MyApp.Color_accent,
+                    value: '3',
+                    groupValue: _character,
+                    onChanged: (value) {
+                      _character = value;
+                      MyApp.theme = '3';
+                      write_storage('theme', '3');
+                      setState(() {
+                        MyApp.loading_info('update');
+                      });
+                      Navigator.pushAndRemoveUntil(
+                          context,
+                          MaterialPageRoute(builder: (context) => HomePage(4)),
+                          ModalRoute.withName("/Home"));
+                    },
+                  ),
+                  GestureDetector(
+                      onTap: () {
+                        _character = '3';
+                        MyApp.theme = '3';
+                        write_storage('theme', '3');
+                        setState(() {
+                          MyApp.loading_info('update');
+                        });
+                        Navigator.pushAndRemoveUntil(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => HomePage(4)),
+                            ModalRoute.withName("/Home"));
+                      },
+                      child: Text(
+                        'Светло-красная тема',
+                        style: TextStyle(color: MyApp.Color_text),
+                      )),
+                ]),
+                Row(children: [
+                  Radio(
+                    activeColor: MyApp.Color_accent,
+                    value: '4',
+                    groupValue: _character,
+                    onChanged: (value) {
+                      _character = value;
+                      MyApp.theme = '4';
+                      write_storage('theme', '4');
+                      setState(() {
+                        MyApp.loading_info('update');
+                      });
+                      Navigator.pushAndRemoveUntil(
+                          context,
+                          MaterialPageRoute(builder: (context) => HomePage(4)),
+                          ModalRoute.withName("/Home"));
+                    },
+                  ),
+                  GestureDetector(
+                      onTap: () {
+                        _character = '4';
+                        MyApp.theme = '4';
+                        write_storage('theme', '4');
+                        setState(() {
+                          MyApp.loading_info('update');
+                        });
+                        Navigator.pushAndRemoveUntil(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => HomePage(4)),
+                            ModalRoute.withName("/Home"));
+                      },
+                      child: Text(
+                        'Темно-красная тема',
+                        style: TextStyle(color: MyApp.Color_text),
+                      )),
+                ]),
+                Row(children: [
+                  Radio(
+                    activeColor: MyApp.Color_accent,
+                    value: '5',
+                    groupValue: _character,
+                    onChanged: (value) {
+                      _character = value;
+                      MyApp.theme = '5';
+                      write_storage('theme', '5');
+                      setState(() {
+                        MyApp.loading_info('update');
+                      });
+                      Navigator.pushAndRemoveUntil(
+                          context,
+                          MaterialPageRoute(builder: (context) => HomePage(4)),
+                          ModalRoute.withName("/Home"));
+                    },
+                  ),
+                  GestureDetector(
+                      onTap: () {
+                        _character = '5';
+                        MyApp.theme = '5';
+                        write_storage('theme', '5');
+                        setState(() {
+                          MyApp.loading_info('update');
+                        });
+                        Navigator.pushAndRemoveUntil(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => HomePage(4)),
+                            ModalRoute.withName("/Home"));
+                      },
+                      child: Text(
+                        'Светло-синяя тема',
+                        style: TextStyle(color: MyApp.Color_text),
+                      )),
+                ]),
+                Row(children: [
+                  Radio(
+                    activeColor: MyApp.Color_accent,
+                    value: '6',
+                    groupValue: _character,
+                    onChanged: (value) {
+                      _character = value;
+                      MyApp.theme = '6';
+                      write_storage('theme', '6');
+                      setState(() {
+                        MyApp.loading_info('update');
+                      });
+                      Navigator.pushAndRemoveUntil(
+                          context,
+                          MaterialPageRoute(builder: (context) => HomePage(4)),
+                          ModalRoute.withName("/Home"));
+                    },
+                  ),
+                  GestureDetector(
+                      onTap: () {
+                        _character = '6';
+                        MyApp.theme = '6';
+                        write_storage('theme', '6');
+                        setState(() {
+                          MyApp.loading_info('update');
+                        });
+                        Navigator.pushAndRemoveUntil(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => HomePage(4)),
+                            ModalRoute.withName("/Home"));
+                      },
+                      child: Text(
+                        'Темно-синяя тема',
+                        style: TextStyle(color: MyApp.Color_text),
+                      )),
+                ]),
+                Row(children: [
+                  Radio(
+                    activeColor: MyApp.Color_accent,
+                    value: '7',
+                    groupValue: _character,
+                    onChanged: (value) {
+                      _character = value;
+                      MyApp.theme = '7';
+                      write_storage('theme', '7');
+                      setState(() {
+                        MyApp.loading_info('update');
+                      });
+                      Navigator.pushAndRemoveUntil(
+                          context,
+                          MaterialPageRoute(builder: (context) => HomePage(4)),
+                          ModalRoute.withName("/Home"));
+                    },
+                  ),
+                  GestureDetector(
+                      onTap: () {
+                        _character = '7';
+                        MyApp.theme = '7';
+                        write_storage('theme', '7');
+                        setState(() {
+                          MyApp.loading_info('update');
+                        });
+                        Navigator.pushAndRemoveUntil(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => HomePage(4)),
+                            ModalRoute.withName("/Home"));
+                      },
+                      child: Text(
+                        'Светло-серая тема',
+                        style: TextStyle(color: MyApp.Color_text),
+                      )),
+                ]),
+                Row(children: [
+                  Radio(
+                    activeColor: MyApp.Color_accent,
+                    value: '8',
+                    groupValue: _character,
+                    onChanged: (value) {
+                      _character = value;
+                      MyApp.theme = '8';
+                      write_storage('theme', '8');
+                      setState(() {
+                        MyApp.loading_info('update');
+                      });
+                      Navigator.pushAndRemoveUntil(
+                          context,
+                          MaterialPageRoute(builder: (context) => HomePage(4)),
+                          ModalRoute.withName("/Home"));
+                    },
+                  ),
+                  GestureDetector(
+                      onTap: () {
+                        _character = '8';
+                        MyApp.theme = '8';
+                        write_storage('theme', '8');
+                        setState(() {
+                          MyApp.loading_info('update');
+                        });
+                        Navigator.pushAndRemoveUntil(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => HomePage(4)),
+                            ModalRoute.withName("/Home"));
+                      },
+                      child: Text(
+                        'Темно-серая тема',
                         style: TextStyle(color: MyApp.Color_text),
                       )),
                 ]),

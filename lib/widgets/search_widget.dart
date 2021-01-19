@@ -34,17 +34,33 @@ class Search extends StatelessWidget {
             style: TextStyle(color: MyApp.Color_text),
           ),
           actions: [
-            FlatButton(
-              child: Icon(
-                Icons.check,
-                color: MyApp.Color_text,
-              ),
-              onPressed: () {
-                Navigator.pushAndRemoveUntil(
-                    context,
-                    MaterialPageRoute(builder: (context) => HomePage(0)),
-                    ModalRoute.withName("/Home"));
-              },
+            Row(
+              children: [
+                Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(100),
+                    color: MyApp.Color_accent,
+                  ),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+                  child: Text(
+                    '1',
+                    style: TextStyle(color: MyApp.Color_text_button),
+                  ),
+                ),
+                FlatButton(
+                  child: Icon(
+                    Icons.check,
+                    color: MyApp.Color_text,
+                  ),
+                  onPressed: () {
+                    Navigator.pushAndRemoveUntil(
+                        context,
+                        MaterialPageRoute(builder: (context) => HomePage(0)),
+                        ModalRoute.withName("/Home"));
+                  },
+                ),
+              ],
             ),
           ],
           //bottomOpacity: 0.0,
@@ -136,6 +152,7 @@ class _SearchState extends State<SearchList> {
         ),
       );
     } else {
+      bool activ = false;
       return Container(
         margin: EdgeInsets.all(10.0),
         padding: EdgeInsets.all(20.0),
@@ -158,15 +175,7 @@ class _SearchState extends State<SearchList> {
                               color: MyApp.Color_text60, width: 1.0)),
                     ),
                     child: FlatButton(
-                      child: Container(
-                        width: double.infinity,
-                        child: Text(
-                          '${product_list[index].title}',
-                          style:
-                              TextStyle(fontSize: 14, color: MyApp.Color_text),
-                          textAlign: TextAlign.left,
-                        ),
-                      ),
+                      padding: const EdgeInsets.all(0),
                       onPressed: () {
                         Navigator.push(
                             context,
@@ -174,6 +183,28 @@ class _SearchState extends State<SearchList> {
                                 builder: (context) => Product_Page(null, null,
                                     product_list[index].uuid, this.type)));
                       },
+                      child: Row(
+                        children: [
+                          Checkbox(
+                            onChanged: (bool value) {
+                              print('Значение $value');
+                            },
+                            activeColor: MyApp.Color_accent,
+                            value: activ,
+                          ),
+                          Container(
+                            width: MediaQuery.of(context).size.width * 0.7,
+                            child: Text(
+                              '${product_list[index].title}',
+                              style: TextStyle(
+                                  fontSize: 14, color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                              maxLines: 2,
+                              //overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   );
                 }
@@ -186,14 +217,7 @@ class _SearchState extends State<SearchList> {
                             BorderSide(color: MyApp.Color_text60, width: 1.0)),
                   ),
                   child: FlatButton(
-                    child: Container(
-                      width: double.infinity,
-                      child: Text(
-                        '${product_list[index].title}',
-                        style: TextStyle(fontSize: 14, color: MyApp.Color_text),
-                        textAlign: TextAlign.left,
-                      ),
-                    ),
+                    padding: const EdgeInsets.all(0),
                     onPressed: () {
                       Navigator.push(
                           context,
@@ -201,6 +225,31 @@ class _SearchState extends State<SearchList> {
                               builder: (context) => Product_Page(null, null,
                                   product_list[index].uuid, this.type)));
                     },
+                    child: Row(
+                      children: [
+                        Checkbox(
+                          onChanged: (bool value) {
+                            setState(() {
+                              activ = value;
+                            });
+                            print('Значение $value');
+                          },
+                          activeColor: MyApp.Color_accent,
+                          value: activ,
+                        ),
+                        Container(
+                          width: MediaQuery.of(context).size.width * 0.7,
+                          child: Text(
+                            '${product_list[index].title}',
+                            style: TextStyle(
+                                fontSize: 14, color: MyApp.Color_text),
+                            textAlign: TextAlign.left,
+                            maxLines: 2,
+                            //overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 );
               }
@@ -544,15 +593,7 @@ class _FavoriteState extends State<FavoriteList> {
                               color: MyApp.Color_text60, width: 1.0)),
                     ),
                     child: FlatButton(
-                      child: Container(
-                        width: double.infinity,
-                        child: Text(
-                          '${product_list[index].title}',
-                          style:
-                              TextStyle(fontSize: 14, color: MyApp.Color_text),
-                          textAlign: TextAlign.left,
-                        ),
-                      ),
+                      padding: const EdgeInsets.all(0),
                       onPressed: () {
                         Navigator.push(
                             context,
@@ -560,6 +601,26 @@ class _FavoriteState extends State<FavoriteList> {
                                 builder: (context) => Product_Page(null, null,
                                     product_list[index].uuid, this.type)));
                       },
+                      child: Row(
+                        children: [
+                          Checkbox(
+                            onChanged: (bool value) {},
+                            value: true,
+                            activeColor: MyApp.Color_accent,
+                          ),
+                          Container(
+                            width: MediaQuery.of(context).size.width * 0.7,
+                            child: Text(
+                              '${product_list[index].title}',
+                              style: TextStyle(
+                                  fontSize: 14, color: MyApp.Color_text),
+                              textAlign: TextAlign.left,
+                              maxLines: 2,
+                              //overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   );
                 })));

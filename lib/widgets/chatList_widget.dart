@@ -117,11 +117,11 @@ class _ChatList_PageState extends State<ChatList_Page> {
                               padding: const EdgeInsets.fromLTRB(0, 0, 10, 0),
                               child: ClipRRect(
                                 borderRadius: BorderRadius.circular(1000.0),
-                                child: Image.network(
-                                    'https://zenithmedicolegal.co.uk/wp-content/uploads/2017/11/team_2-350x450.jpg',
-                                    fit: BoxFit.cover,
-                                    width: 55,
-                                    height: 55),
+                                // child: Image.network(
+                                //     'https://zenithmedicolegal.co.uk/wp-content/uploads/2017/11/team_2-350x450.jpg',
+                                //     fit: BoxFit.cover,
+                                //     width: 55,
+                                //     height: 55),
                               ),
                             ),
                             Column(

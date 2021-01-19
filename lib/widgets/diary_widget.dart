@@ -220,11 +220,20 @@ class _Diary_WidgetState extends State<Diary_Widget> {
 
   Future<void> getData() async {
     String token = await read_storage('token');
-    var response = await new Dio().get(MyApp.URL + '/food_diary/by_date',
+    var response = await new Dio().get(MyApp.URL + '/users/food_diary/by_date',
         queryParameters: <String, dynamic>{
           "date": this.dateTime.toUtc().toIso8601String()
         },
-        options: Options(headers: <String, dynamic>{"user_token": token}));
+        options: Options(
+          headers: <String, dynamic>{"user_token": token},
+          validateStatus: (status) {
+            if (status > 399) {
+              print("капут");
+              return false;
+            }
+            return true;
+          },
+        ));
 
     this.foodDiary.clear();
     this.breakfastCount = 0;

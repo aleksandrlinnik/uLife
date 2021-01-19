@@ -576,7 +576,7 @@ class _Product_PageState extends State<Product_Page> {
                     } else {
                       String token = await read_storage('token');
                       var food_diary_create = await http.post(
-                          MyApp.URL + 'users/food_diary/create',
+                          MyApp.URL + '/users/food_diary/create',
                           headers: <String, String>{
                             'Content-Type': 'application/json; charset=UTF-8',
                             'user_token': token

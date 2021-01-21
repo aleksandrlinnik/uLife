@@ -10,15 +10,33 @@ import 'package:u_life/models/search_products.dart';
 import 'package:u_life/widgets/product_widget.dart';
 import '../main.dart';
 
-class Search extends StatelessWidget {
+class Search extends StatefulWidget {
   String type;
   List<FoodDiary> selectedFood;
   DateTime date;
-
   Search(String type, DateTime date) {
     this.date = date;
     this.selectedFood = new List<FoodDiary>();
     this.type = type;
+  }
+
+  @override
+  _Search createState() => _Search(type, date, selectedFood);
+}
+
+class _Search extends State<Search> {
+  String type;
+  List<FoodDiary> selectedFood;
+  DateTime date;
+
+  _Search(String type, DateTime date, List<FoodDiary> selectedFood) {
+    this.date = date;
+    this.selectedFood = selectedFood;
+    this.type = type;
+  }
+
+  void update() {
+    setState(() {});
   }
 
   @override
@@ -93,7 +111,7 @@ class Search extends StatelessWidget {
         body: TabBarView(
           children: [
             FavoriteList(this.type),
-            SearchList(this.type, this.selectedFood, this.date),
+            SearchList(this.type, this.selectedFood, this.date, this.update),
             HistoryList(this.type)
           ],
         ),
@@ -109,22 +127,29 @@ class SearchList extends StatefulWidget {
   String type;
   List<FoodDiary> selectedFood;
   DateTime date;
-  SearchList(String type, List<FoodDiary> selectedFood, DateTime date) {
+  Function updateSerchFunc;
+  SearchList(String type, List<FoodDiary> selectedFood, DateTime date,
+      Function updateSerchFunc) {
     this.date = date;
+    this.updateSerchFunc = updateSerchFunc;
     this.selectedFood = selectedFood;
     this.type = type;
   }
 
   @override
-  _SearchState createState() => _SearchState(type, selectedFood, date);
+  _SearchState createState() =>
+      _SearchState(type, selectedFood, date, updateSerchFunc);
 }
 
 class _SearchState extends State<SearchList> {
   String type;
   List<FoodDiary> selectedFood;
   DateTime date;
-  _SearchState(String type, List<FoodDiary> selectedFood, DateTime date) {
+  Function updateSerchFunc;
+  _SearchState(String type, List<FoodDiary> selectedFood, DateTime date,
+      Function updateSerchFunc) {
     this.date = date;
+    this.updateSerchFunc = updateSerchFunc;
     this.selectedFood = selectedFood;
     this.type = type;
   }
@@ -199,7 +224,7 @@ class _SearchState extends State<SearchList> {
                         children: [
                           Checkbox(
                             onChanged: (bool value) {
-                              print('Значение $value');
+                              print('Значение 1$value');
                               if (value) {
                                 setState(() {
                                   this.selectedFood.add(FoodDiary(
@@ -265,21 +290,21 @@ class _SearchState extends State<SearchList> {
                       Navigator.push(
                           context,
                           MaterialPageRoute(
-                              builder: (context) => Product_Page(null, this.date,
-                                  product_list[index].uuid, this.type)));
+                              builder: (context) => Product_Page(
+                                  null,
+                                  this.date,
+                                  product_list[index].uuid,
+                                  this.type)));
                     },
                     child: Row(
                       children: [
                         Checkbox(
                           onChanged: (bool value) {
-                            print('Значение $value');
                             if (value) {
-                              setState(() {
-                                this.selectedFood.add(FoodDiary(
-                                    date: this.date,
-                                    foodType: new FoodType(name: this.type),
-                                    value: product_list[index]));
-                              });
+                              this.selectedFood.add(FoodDiary(
+                                  date: this.date,
+                                  foodType: new FoodType(name: this.type),
+                                  value: product_list[index]));
                             } else {
                               FoodDiary fd;
                               for (var val in this.selectedFood) {
@@ -289,13 +314,11 @@ class _SearchState extends State<SearchList> {
                                   break;
                                 }
                               }
-
                               if (fd != null) {
-                                setState(() {
-                                  this.selectedFood.remove(fd);
-                                });
+                                this.selectedFood.remove(fd);
                               }
                             }
+                            this.updateSerchFunc();
                           },
                           activeColor: MyApp.Color_accent,
                           value: () {

@@ -329,10 +329,8 @@ class _Product_PageState extends State<Product_Page> {
                   DateTimePicker(
                     style: TextStyle(color: MyApp.Color_text),
                     type: DateTimePickerType.time,
-                    //dateMask: 'd.M.yyyy г.',
-                    initialValue: DateTime.now().toString(),
-                    firstDate: DateTime(2020),
-                    lastDate: DateTime(2050),
+                    initialValue:
+                        "${DateTime.now().hour}:${DateTime.now().minute}",
                     /*icon: Icon(
                       Icons.event,
                       color: MyApp.Color_text,
@@ -341,7 +339,13 @@ class _Product_PageState extends State<Product_Page> {
 
                     timeLabelText: "Время",
                     onChanged: (val) {
-                      date = DateTime.parse(val);
+                      final format = DateFormat('HH:mm');
+                      final clock = format.parse(val);
+
+                      this.date = DateTime(this.date.year, this.date.month,
+                              this.date.day, clock.hour, clock.minute)
+                          .subtract(DateTime.now().timeZoneOffset);
+                      // date = DateTime.parse(val);
                     },
                     validator: (val) {
                       //date = val;

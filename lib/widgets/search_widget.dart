@@ -135,6 +135,9 @@ class _SearchState extends State<SearchList> {
 
   final TextEditingController _search = new TextEditingController();
 
+  bool quick_add;
+  var massa = 100;
+
   Widget foo() {
     if (product_list.length == 0 || search == '') {
       return Container(
@@ -164,7 +167,6 @@ class _SearchState extends State<SearchList> {
         ),
       );
     } else {
-      //bool activ = false;
       return Container(
         margin: EdgeInsets.all(10.0),
         padding: EdgeInsets.all(20.0),
@@ -183,71 +185,81 @@ class _SearchState extends State<SearchList> {
                     padding: const EdgeInsets.symmetric(vertical: 2.0),
                     decoration: BoxDecoration(
                       border: Border(
-                          bottom: BorderSide(
-                              color: MyApp.Color_text60, width: 1.0)),
+                          bottom:
+                              BorderSide(color: MyApp.Color_text, width: 1.0)),
                     ),
-                    child: FlatButton(
-                      padding: const EdgeInsets.all(0),
-                      onPressed: () {
-                        Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => Product_Page(null, null,
-                                    product_list[index].uuid, this.type)));
-                      },
-                      child: Row(
-                        children: [
-                          Checkbox(
-                            onChanged: (bool value) {
-                              print('Значение $value');
-                              if (value) {
-                                setState(() {
-                                  this.selectedFood.add(FoodDiary(
-                                      date: this.date,
-                                      foodType: new FoodType(name: this.type),
-                                      value: product_list[index]));
-                                });
-                              } else {
-                                FoodDiary fd;
-                                for (var val in this.selectedFood) {
-                                  if (val.value.uuid ==
-                                      product_list[index].uuid) {
-                                    fd = val;
-                                    break;
-                                  }
-                                }
+                    child: Column(
+                      children: [
+                        FlatButton(
+                          padding: const EdgeInsets.all(0),
+                          onPressed: () {
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => Product_Page(
+                                        null,
+                                        null,
+                                        product_list[index].uuid,
+                                        this.type)));
+                          },
+                          child: Row(
+                            children: [
+                              Checkbox(
+                                onChanged: (bool value) {
+                                  print('Значение $value 1');
+                                  quick_add = value;
+                                  if (value) {
+                                    setState(() {
+                                      this.selectedFood.add(FoodDiary(
+                                          date: this.date,
+                                          foodType:
+                                              new FoodType(name: this.type),
+                                          value: product_list[index]));
+                                    });
+                                  } else {
+                                    FoodDiary fd;
+                                    for (var val in this.selectedFood) {
+                                      if (val.value.uuid ==
+                                          product_list[index].uuid) {
+                                        fd = val;
+                                        break;
+                                      }
+                                    }
 
-                                if (fd != null) {
-                                  setState(() {
-                                    this.selectedFood.remove(fd);
-                                  });
-                                }
-                              }
-                            },
-                            activeColor: MyApp.Color_accent,
-                            value: () {
-                              for (var val in this.selectedFood) {
-                                if (val.value.uuid ==
-                                    product_list[index].uuid) {
-                                  return true;
-                                }
-                              }
-                              return false;
-                            }(),
+                                    if (fd != null) {
+                                      setState(() {
+                                        this.selectedFood.remove(fd);
+                                      });
+                                    }
+                                  }
+                                },
+                                activeColor: MyApp.Color_accent,
+                                value: () {
+                                  for (var val in this.selectedFood) {
+                                    if (val.value.uuid ==
+                                        product_list[index].uuid) {
+                                      return true;
+                                    }
+                                  }
+                                  return false;
+                                }(),
+                              ),
+                              Container(
+                                width: MediaQuery.of(context).size.width * 0.7,
+                                child: Text(
+                                  '${product_list[index].title}',
+                                  style: TextStyle(
+                                      fontSize: 14, color: MyApp.Color_text),
+                                  textAlign: TextAlign.left,
+                                  maxLines: 2,
+                                  //overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
                           ),
-                          Container(
-                            width: MediaQuery.of(context).size.width * 0.7,
-                            child: Text(
-                              '${product_list[index].title}',
-                              style: TextStyle(
-                                  fontSize: 14, color: MyApp.Color_text),
-                              textAlign: TextAlign.left,
-                              maxLines: 2,
-                              //overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                        ],
-                      ),
+                        ),
+                        qadd(quick_add),
+                      ],
                     ),
                   );
                 }
@@ -257,74 +269,158 @@ class _SearchState extends State<SearchList> {
                   decoration: BoxDecoration(
                     border: Border(
                         bottom:
-                            BorderSide(color: MyApp.Color_text60, width: 1.0)),
+                            BorderSide(color: MyApp.Color_text, width: 1.0)),
                   ),
-                  child: FlatButton(
-                    padding: const EdgeInsets.all(0),
-                    onPressed: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => Product_Page(null, this.date,
-                                  product_list[index].uuid, this.type)));
-                    },
-                    child: Row(
-                      children: [
-                        Checkbox(
-                          onChanged: (bool value) {
-                            print('Значение $value');
-                            if (value) {
-                              setState(() {
-                                this.selectedFood.add(FoodDiary(
-                                    date: this.date,
-                                    foodType: new FoodType(name: this.type),
-                                    value: product_list[index]));
-                              });
-                            } else {
-                              FoodDiary fd;
-                              for (var val in this.selectedFood) {
-                                if (val.value.uuid ==
-                                    product_list[index].uuid) {
-                                  fd = val;
-                                  break;
-                                }
-                              }
+                  child: Column(
+                    children: [
+                      FlatButton(
+                        padding: const EdgeInsets.all(0),
+                        onPressed: () {
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => Product_Page(
+                                      null,
+                                      this.date,
+                                      product_list[index].uuid,
+                                      this.type)));
+                        },
+                        child: Row(
+                          children: [
+                            Checkbox(
+                              onChanged: (bool value) {
+                                print('Значение $value 2');
+                                quick_add = value;
 
-                              if (fd != null) {
-                                setState(() {
-                                  this.selectedFood.remove(fd);
-                                });
-                              }
-                            }
-                          },
-                          activeColor: MyApp.Color_accent,
-                          value: () {
-                            for (var val in this.selectedFood) {
-                              if (val.value.uuid == product_list[index].uuid) {
-                                return true;
-                              }
-                            }
-                            return false;
-                          }(),
+                                if (value) {
+                                  setState(() {
+                                    this.selectedFood.add(FoodDiary(
+                                        date: this.date,
+                                        foodType: new FoodType(name: this.type),
+                                        value: product_list[index]));
+                                  });
+                                } else {
+                                  FoodDiary fd;
+                                  for (var val in this.selectedFood) {
+                                    if (val.value.uuid ==
+                                        product_list[index].uuid) {
+                                      fd = val;
+                                      break;
+                                    }
+                                  }
+
+                                  if (fd != null) {
+                                    setState(() {
+                                      this.selectedFood.remove(fd);
+                                    });
+                                  }
+                                }
+                              },
+                              activeColor: MyApp.Color_accent,
+                              value: () {
+                                for (var val in this.selectedFood) {
+                                  if (val.value.uuid ==
+                                      product_list[index].uuid) {
+                                    return true;
+                                  }
+                                }
+                                return false;
+                              }(),
+                            ),
+                            Container(
+                              width: MediaQuery.of(context).size.width * 0.7,
+                              child: Text(
+                                '${product_list[index].title}',
+                                style: TextStyle(
+                                    fontSize: 14, color: MyApp.Color_text),
+                                textAlign: TextAlign.left,
+                                maxLines: 2,
+                                //overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
                         ),
-                        Container(
-                          width: MediaQuery.of(context).size.width * 0.7,
-                          child: Text(
-                            '${product_list[index].title}',
-                            style: TextStyle(
-                                fontSize: 14, color: MyApp.Color_text),
-                            textAlign: TextAlign.left,
-                            maxLines: 2,
-                            //overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
-                    ),
+                      ),
+                      qadd(quick_add),
+                    ],
                   ),
                 );
               }
             }),
       );
+    }
+  }
+
+  qadd(bool value) {
+    if (value == true) {
+      return Container(
+        padding: const EdgeInsets.symmetric(vertical: 10.0),
+        decoration: BoxDecoration(
+          border:
+              Border(top: BorderSide(color: MyApp.Color_text60, width: 1.0)),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              flex: 1,
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(100),
+                  color: MyApp.Color_accent,
+                ),
+                child: FlatButton(
+                  padding: const EdgeInsets.all(0),
+                  child: Icon(
+                    Icons.remove,
+                    color: MyApp.Color_text_button,
+                  ),
+                  onPressed: () {
+                    setState(() {
+                      if (massa <= 0) {
+                      } else {
+                        massa -= 50;
+                      }
+                    });
+                  },
+                ),
+              ),
+            ),
+            Expanded(
+              flex: 5,
+              child: Text(
+                '$massa гр.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: MyApp.Color_text,
+                ),
+              ),
+            ),
+            Expanded(
+              flex: 1,
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(100),
+                  color: MyApp.Color_accent,
+                ),
+                child: FlatButton(
+                  padding: const EdgeInsets.all(0),
+                  child: Icon(
+                    Icons.add,
+                    color: MyApp.Color_text_button,
+                  ),
+                  onPressed: () {
+                    setState(() {
+                      massa += 50;
+                    });
+                  },
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    } else {
+      return Container();
     }
   }
 

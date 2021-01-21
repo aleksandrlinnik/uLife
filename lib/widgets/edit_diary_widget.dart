@@ -134,6 +134,7 @@ class _EditDiaryState extends State<EditDiary> {
             children: [
               Checkbox(
                 value: viewData,
+                activeColor: MyApp.Color_accent,
                 onChanged: (bool _viewData) {
                   if (_viewData == true) {
                     delete_storage('viewData');
@@ -159,6 +160,7 @@ class _EditDiaryState extends State<EditDiary> {
             children: [
               Checkbox(
                 value: viewFoodAllInfo,
+                activeColor: MyApp.Color_accent,
                 onChanged: (bool _viewFoodAllInfo) {
                   if (_viewFoodAllInfo == true) {
                     delete_storage('viewFoodAllInfo');
@@ -184,6 +186,7 @@ class _EditDiaryState extends State<EditDiary> {
             children: [
               Checkbox(
                 value: viewFood,
+                activeColor: MyApp.Color_accent,
                 onChanged: (bool _viewFood) {
                   if (_viewFood == true) {
                     delete_storage('viewFood');
@@ -209,6 +212,7 @@ class _EditDiaryState extends State<EditDiary> {
             children: [
               Checkbox(
                 value: viewWater,
+                activeColor: MyApp.Color_accent,
                 onChanged: (bool _viewWater) {
                   if (_viewWater == true) {
                     delete_storage('viewWater');
@@ -234,6 +238,7 @@ class _EditDiaryState extends State<EditDiary> {
             children: [
               Checkbox(
                 value: viewSleep,
+                activeColor: MyApp.Color_accent,
                 onChanged: (bool _viewSleep) {
                   if (_viewSleep == true) {
                     delete_storage('viewSleep');
@@ -259,6 +264,7 @@ class _EditDiaryState extends State<EditDiary> {
             children: [
               Checkbox(
                 value: viewWeight,
+                activeColor: MyApp.Color_accent,
                 onChanged: (bool _viewWeight) {
                   if (_viewWeight == true) {
                     delete_storage('viewWeight');
@@ -284,6 +290,7 @@ class _EditDiaryState extends State<EditDiary> {
             children: [
               Checkbox(
                 value: viewResults,
+                activeColor: MyApp.Color_accent,
                 onChanged: (bool _viewResults) {
                   if (_viewResults == true) {
                     delete_storage('viewResults');
@@ -340,6 +347,7 @@ class _EditDiaryState extends State<EditDiary> {
             children: [
               Switch(
                   value: size_list,
+                  activeColor: MyApp.Color_accent,
                   onChanged: (bool _size_list) {
                     if (_size_list == true) {
                       delete_storage('size_list');

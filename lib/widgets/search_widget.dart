@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:ffi';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -51,28 +52,11 @@ class _Search extends State<Search> {
             color: MyApp.Color_text,
           ),
           backgroundColor: MyApp.Color_background,
-          title: Text(
-            'Добавить продукт',
-            style: TextStyle(color: MyApp.Color_text),
-          ),
-          actions: [
-            Row(
-              children: [
-                Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(100),
-                    color: MyApp.Color_accent,
-                  ),
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-                  child: Text(
-                    this.selectedFood.length.toString(),
-                    style: TextStyle(color: MyApp.Color_text_button),
-                  ),
-                ),
-                FlatButton(
+          title: Row(
+            children: [
+              TextButton(
                   child: Icon(
-                    Icons.check,
+                    Icons.keyboard_backspace,
                     color: MyApp.Color_text,
                   ),
                   onPressed: () {
@@ -80,10 +64,74 @@ class _Search extends State<Search> {
                         context,
                         MaterialPageRoute(builder: (context) => HomePage(0)),
                         ModalRoute.withName("/Home"));
-                  },
-                ),
-              ],
-            ),
+                  }),
+              Text(
+                'Добавить продукт',
+                style: TextStyle(color: MyApp.Color_text),
+              ),
+            ],
+          ),
+          actions: [
+            this.selectedFood.length > 0
+                ? Row(
+                    children: [
+                      Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(100),
+                          color: MyApp.Color_accent,
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 5, horizontal: 10),
+                        child: Text(
+                          this.selectedFood.length.toString(),
+                          style: TextStyle(color: MyApp.Color_text_button),
+                        ),
+                      ),
+                      FlatButton(
+                        child: Icon(
+                          Icons.check,
+                          color: MyApp.Color_text,
+                        ),
+                        onPressed: () async {
+                          if (this.selectedFood.length > 0) {
+                            var arr = new List<DiaryPosrRequestValue>();
+
+                            for (var val in this.selectedFood) {
+                              arr.add(new DiaryPosrRequestValue(
+                                  productUuid: val.value.uuid,
+                                  type: this.type,
+                                  value: val.value.standard,
+                                  date: this.date));
+                            }
+                            String token = await read_storage('token');
+                            print(diaryPosrRequestValueToJson(arr));
+                            var result = await new Dio().post(
+                                MyApp.URL + "/users/food_diary/create",
+                                options: Options(
+                                    headers: <String, String>{
+                                      'Content-Type':
+                                          'application/json; charset=UTF-8',
+                                      'user_token': token
+                                    },
+                                    validateStatus: (status) {
+                                      if (status > 399) {
+                                        print("капут");
+                                        return false;
+                                      }
+                                      return true;
+                                    }),
+                                data: diaryPosrRequestValueToJson(arr));
+                          }
+                          Navigator.pushAndRemoveUntil(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => HomePage(0)),
+                              ModalRoute.withName("/Home"));
+                        },
+                      ),
+                    ],
+                  )
+                : Container(),
           ],
           //bottomOpacity: 0.0,
           elevation: 0.0,
@@ -110,9 +158,9 @@ class _Search extends State<Search> {
         ),
         body: TabBarView(
           children: [
-            FavoriteList(this.type),
+            FavoriteList(this.type, this.selectedFood, this.date, this.update),
             SearchList(this.type, this.selectedFood, this.date, this.update),
-            HistoryList(this.type)
+            HistoryList(this.type, this.selectedFood, this.date, this.update)
           ],
         ),
         backgroundColor: MyApp.Color_background,
@@ -154,7 +202,7 @@ class _SearchState extends State<SearchList> {
     this.type = type;
   }
   static bool search_true = false;
-  static List<Product> product_list = List<Product>();
+  List<Product> product_list = List<Product>();
   int from = 0;
   int to = 100;
 
@@ -217,8 +265,13 @@ class _SearchState extends State<SearchList> {
                         Navigator.push(
                             context,
                             MaterialPageRoute(
-                                builder: (context) => Product_Page(null, null,
-                                    product_list[index].uuid, this.type)));
+                                builder: (context) => Product_Page(
+                                    null,
+                                    null,
+                                    product_list[index].uuid,
+                                    this.type,
+                                    this.selectedFood,
+                                    this.updateSerchFunc)));
                       },
                       child: Row(
                         children: [
@@ -294,7 +347,9 @@ class _SearchState extends State<SearchList> {
                                   null,
                                   this.date,
                                   product_list[index].uuid,
-                                  this.type)));
+                                  this.type,
+                                  this.selectedFood,
+                                  this.updateSerchFunc)));
                     },
                     child: Row(
                       children: [
@@ -367,7 +422,9 @@ class _SearchState extends State<SearchList> {
             children: [
               TextField(
                 controller: _search,
-                onChanged: getsearch_info,
+                onChanged: (String str) async {
+                  await getsearch_info(str);
+                },
                 decoration: InputDecoration(
                     labelText: 'Введите название продукта',
                     labelStyle: TextStyle(color: MyApp.Color_text),
@@ -409,14 +466,14 @@ class _SearchState extends State<SearchList> {
     } else {
       search = _search.text;
     }
-    _SearchState.product_list.clear();
+    product_list.clear();
 
     var g = await http.get(
         MyApp.URL +
             '/products/search' +
             Uri(queryParameters: <String, String>{
               'q': value,
-              'from': _SearchState.product_list.length.toString(),
+              'from': product_list.length.toString(),
               'to': to.toString()
             }).toString(),
         headers: <String, String>{
@@ -427,27 +484,42 @@ class _SearchState extends State<SearchList> {
     var f = productsFromJson(g.body);
 
     setState(() {
-      _SearchState.product_list = f;
+      product_list = f;
     });
   }
 }
 
 class HistoryList extends StatefulWidget {
   String type;
-  HistoryList(String type) {
+  List<FoodDiary> selectedFood;
+  DateTime date;
+  Function updateSerchFunc;
+  HistoryList(String type, List<FoodDiary> selectedFood, DateTime date,
+      Function updateSerchFunc) {
+    this.selectedFood = selectedFood;
+    this.date = date;
     this.type = type;
+    this.updateSerchFunc = updateSerchFunc;
   }
 
   @override
-  _HistoryState createState() => _HistoryState(type);
+  _HistoryState createState() =>
+      _HistoryState(type, selectedFood, date, updateSerchFunc);
 }
 
 class _HistoryState extends State<HistoryList> {
   String type;
   ScrollController _controller;
   List<FoodDiary> product_list;
-
-  _HistoryState(this.type) {
+  List<FoodDiary> selectedFood;
+  DateTime date;
+  Function updateSerchFunc;
+  _HistoryState(String type, List<FoodDiary> selectedFood, DateTime date,
+      Function updateSerchFunc) {
+    this.selectedFood = selectedFood;
+    this.date = date;
+    this.type = type;
+    this.updateSerchFunc = updateSerchFunc;
     _getDataForHistory();
   }
 
@@ -561,9 +633,11 @@ class _HistoryState extends State<HistoryList> {
                             MaterialPageRoute(
                                 builder: (context) => Product_Page(
                                     product_list[index].value,
-                                    null,
+                                    this.date,
                                     product_list[index].uuid,
-                                    this.type)));
+                                    this.type,
+                                    this.selectedFood,
+                                    this.updateSerchFunc)));
                       },
                     ),
                   );
@@ -597,20 +671,35 @@ class _HistoryState extends State<HistoryList> {
 
 class FavoriteList extends StatefulWidget {
   String type;
-  FavoriteList(String type) {
+  List<FoodDiary> selectedFood;
+  DateTime date;
+  Function updateSerchFunc;
+  FavoriteList(String type, List<FoodDiary> selectedFood, DateTime date,
+      Function updateSerchFunc) {
+    this.selectedFood = selectedFood;
+    this.date = date;
     this.type = type;
+    this.updateSerchFunc = updateSerchFunc;
   }
 
   @override
-  _FavoriteState createState() => _FavoriteState(type);
+  _FavoriteState createState() =>
+      _FavoriteState(type, selectedFood, date, updateSerchFunc);
 }
 
 class _FavoriteState extends State<FavoriteList> {
   String type;
   ScrollController _controller;
   List<Product> product_list = new List<Product>();
-
-  _FavoriteState(this.type) {
+  List<FoodDiary> selectedFood;
+  DateTime date;
+  Function updateSerchFunc;
+  _FavoriteState(String type, List<FoodDiary> selectedFood, DateTime date,
+      Function updateSerchFunc) {
+    this.selectedFood = selectedFood;
+    this.date = date;
+    this.type = type;
+    this.updateSerchFunc = updateSerchFunc;
     _getDataForHistory();
   }
 
@@ -691,8 +780,13 @@ class _FavoriteState extends State<FavoriteList> {
                         Navigator.push(
                             context,
                             MaterialPageRoute(
-                                builder: (context) => Product_Page(null, null,
-                                    product_list[index].uuid, this.type)));
+                                builder: (context) => Product_Page(
+                                    null,
+                                    this.date,
+                                    product_list[index].uuid,
+                                    this.type,
+                                    this.selectedFood,
+                                    this.updateSerchFunc)));
                       },
                       child: Row(
                         children: [

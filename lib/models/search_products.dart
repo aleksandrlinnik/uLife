@@ -93,7 +93,7 @@ class Content {
     this.alimentaryFiber,
   });
 
-  int kcal;
+  double kcal;
   double proteins;
   double fats;
   double mono;
@@ -104,7 +104,7 @@ class Content {
   double alimentaryFiber;
 
   factory Content.fromJson(Map<String, dynamic> json) => Content(
-        kcal: json["kcal"],
+        kcal: json["kcal"].toDouble(),
         proteins: json["proteins"].toDouble(),
         fats: json["fats"].toDouble(),
         mono: json["mono"].toDouble(),
@@ -326,4 +326,36 @@ class Vitamins {
         "E": e,
         "K": k,
       };
+}
+
+List<DiaryPosrRequestValue> diaryPosrRequestValueFromJson(String str) => List<DiaryPosrRequestValue>.from(json.decode(str).map((x) => DiaryPosrRequestValue.fromJson(x)));
+
+String diaryPosrRequestValueToJson(List<DiaryPosrRequestValue> data) => json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
+
+class DiaryPosrRequestValue {
+    DiaryPosrRequestValue({
+        this.productUuid,
+        this.type,
+        this.value,
+        this.date,
+    });
+
+    String productUuid;
+    String type;
+    double value;
+    DateTime date;
+
+    factory DiaryPosrRequestValue.fromJson(Map<String, dynamic> json) => DiaryPosrRequestValue(
+        productUuid: json["product_uuid"],
+        type: json["type"],
+        value: json["value"],
+        date: DateTime.parse(json["date"]),
+    );
+
+    Map<String, dynamic> toJson() => {
+        "product_uuid": productUuid,
+        "type": type,
+        "value": value,
+        "date": date.toUtc().toIso8601String(),
+    };
 }

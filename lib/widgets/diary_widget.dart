@@ -9,6 +9,7 @@ import 'package:u_life/widgets/search_widget.dart';
 import '../main.dart';
 import '../token.dart';
 import 'edit_diary_widget.dart';
+import 'product_widget_edit.dart';
 
 Map<String, String> months = {
   '01': 'января',
@@ -3142,7 +3143,12 @@ class _Diary_WidgetState extends State<Diary_Widget> {
               ],
             ),
             onTap: () {
-              showDialog<void>(
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => Product_Page_Edit(fd)),
+              );
+
+              /*showDialog<void>(
                 context: context,
                 barrierDismissible: false, // user must tap button!
                 builder: (BuildContext context) {
@@ -3194,7 +3200,7 @@ class _Diary_WidgetState extends State<Diary_Widget> {
                     ],
                   );
                 },
-              );
+              );*/
             }),
       );
     } else {

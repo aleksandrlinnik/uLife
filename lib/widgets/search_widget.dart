@@ -104,7 +104,6 @@ class _Search extends State<Search> {
                                   date: this.date));
                             }
                             String token = await read_storage('token');
-                            print(diaryPosrRequestValueToJson(arr));
                             var result = await new Dio().post(
                                 MyApp.URL + "/users/food_diary/create",
                                 options: Options(

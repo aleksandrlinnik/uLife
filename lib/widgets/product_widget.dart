@@ -16,12 +16,21 @@ class Product_Page extends StatefulWidget {
   final String type;
   final Product product;
   final DateTime dateTime;
-  Product_Page(this.product, this.dateTime, this.id, this.type, {Key key})
+  final List<FoodDiary> selectedFood;
+  final Function updateSerchFunc;
+  Product_Page(this.product, this.dateTime, this.id, this.type,
+      this.selectedFood, this.updateSerchFunc,
+      {Key key})
       : super(key: key);
 
   @override
-  _Product_PageState createState() =>
-      _Product_PageState(this.product, this.dateTime, this.id, this.type);
+  _Product_PageState createState() => _Product_PageState(
+      this.product,
+      this.dateTime,
+      this.id,
+      this.type,
+      this.selectedFood,
+      this.updateSerchFunc);
 }
 
 class _Product_PageState extends State<Product_Page> {
@@ -31,7 +40,8 @@ class _Product_PageState extends State<Product_Page> {
   DateTime date;
   String type;
   bool isFavorite = false;
-
+  List<FoodDiary> selectedFood;
+  Function updateSerchFunc;
   Product info_product = Product(
       title: "Загрузка...",
       standard: 100,
@@ -79,9 +89,11 @@ class _Product_PageState extends State<Product_Page> {
       minerals: Minerals(),
       vitamins: Vitamins());
 
-  _Product_PageState(
-      Product product, DateTime dateTime, String id, String type) {
+  _Product_PageState(Product product, DateTime dateTime, String id, String type,
+      List<FoodDiary> selectedFood, Function updateSerchFunc) {
     this.type = type;
+    this.selectedFood = selectedFood;
+    this.updateSerchFunc = updateSerchFunc;
     if (dateTime != null) {
       this.date = dateTime;
     } else {
@@ -329,10 +341,8 @@ class _Product_PageState extends State<Product_Page> {
                   DateTimePicker(
                     style: TextStyle(color: MyApp.Color_text),
                     type: DateTimePickerType.time,
-                    //dateMask: 'd.M.yyyy г.',
-                    initialValue: DateTime.now().toString(),
-                    firstDate: DateTime(2020),
-                    lastDate: DateTime(2050),
+                    initialValue:
+                        "${DateTime.now().hour}:${DateTime.now().minute}",
                     /*icon: Icon(
                       Icons.event,
                       color: MyApp.Color_text,
@@ -341,7 +351,13 @@ class _Product_PageState extends State<Product_Page> {
 
                     timeLabelText: "Время",
                     onChanged: (val) {
-                      date = DateTime.parse(val);
+                      final format = DateFormat('HH:mm');
+                      final clock = format.parse(val);
+
+                      this.date = DateTime(this.date.year, this.date.month,
+                              this.date.day, clock.hour, clock.minute)
+                          .subtract(DateTime.now().timeZoneOffset);
+                      // date = DateTime.parse(val);
                     },
                     validator: (val) {
                       //date = val;
@@ -361,9 +377,9 @@ class _Product_PageState extends State<Product_Page> {
                         this.info_product.standard = double.parse(value);
                         standart = double.parse(value) / standart;
                         print(standart);
-                        this.info_product.content.kcal =
+                        this.info_product.content.kcal = double.parse(
                             (this.etalon_product.content.kcal * standart)
-                                .toInt();
+                                .toStringAsFixed(2));
                         this.info_product.content.proteins = double.parse(
                             (this.etalon_product.content.proteins * standart)
                                 .toStringAsFixed(2));
@@ -574,7 +590,14 @@ class _Product_PageState extends State<Product_Page> {
                       _showErrorDialog('Обратите внимание',
                           'Нельяз добавить продукт вес которого меньше или равен нулю единиц измерения.');
                     } else {
-                      String token = await read_storage('token');
+                      selectedFood.add(FoodDiary(
+                          date: this.date,
+                          foodType: new FoodType(name: this.type),
+                          value: this.info_product));
+                      Navigator.pop(context);
+                      this.updateSerchFunc();
+
+                      /*String token = await read_storage('token');
                       var food_diary_create = await http.post(
                           MyApp.URL + '/users/food_diary/create',
                           headers: <String, String>{
@@ -608,7 +631,7 @@ class _Product_PageState extends State<Product_Page> {
                         }
                       } catch (e) {
                         print('Error server' + e.toString());
-                      }
+                      }*/
                     }
                   })),
           Container(

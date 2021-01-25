@@ -9,6 +9,7 @@ import 'package:u_life/widgets/search_widget.dart';
 import '../main.dart';
 import '../token.dart';
 import 'edit_diary_widget.dart';
+import 'product_widget_edit.dart';
 
 Map<String, String> months = {
   '01': 'января',
@@ -3068,130 +3069,139 @@ class _Diary_WidgetState extends State<Diary_Widget> {
           border:
               Border(bottom: BorderSide(color: MyApp.Color_text, width: 1.0)),
         ),
-        child: Column(
-          children: [
-            Container(
-                width: double.infinity,
-                padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
-                decoration: BoxDecoration(
-                  border: Border(
-                      bottom:
-                          BorderSide(color: MyApp.Color_text60, width: 1.0)),
-                ),
-                child: GestureDetector(
+        child: GestureDetector(
+            child: Column(
+              children: [
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
+                  decoration: BoxDecoration(
+                    border: Border(
+                        bottom:
+                            BorderSide(color: MyApp.Color_text60, width: 1.0)),
+                  ),
                   child: Text(
                     fd.value.title,
                     style: TextStyle(color: MyApp.Color_text),
                     textAlign: TextAlign.left,
                   ),
-                  onLongPress: () {
-                    showDialog<void>(
-                      context: context,
-                      barrierDismissible: false, // user must tap button!
-                      builder: (BuildContext context) {
-                        return AlertDialog(
-                          backgroundColor: MyApp.Color_background,
-                          title: Text(
-                            fd.value.title,
-                            style: TextStyle(
-                                color: MyApp.Color_text,
-                                fontWeight: FontWeight.bold),
-                          ),
-                          actions: <Widget>[
-                            FlatButton(
-                              textColor: MyApp.Color_accent,
-                              onPressed: () {
-                                Navigator.of(context, rootNavigator: true)
-                                    .pop('dialog');
-                              },
-                              child: Text('Изменить'),
-                            ),
-                            FlatButton(
-                              textColor: MyApp.Color_accent,
-                              onPressed: () async {
-                                String token = await read_storage('token');
-                                var result = await new Dio().delete(
-                                    MyApp.URL + "users/food_diary/delete",
-                                    data: <String, dynamic>{"uuid": fd.uuid},
-                                    options: Options(
-                                      headers: <String, dynamic>{
-                                        "user_token": token
-                                      },
-                                    ));
+                ),
+                Container(
+                  padding: const EdgeInsets.fromLTRB(0, 10, 0, 0),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        flex: 1,
+                        child: Text(
+                          fd.value.standard.toStringAsFixed(2) +
+                              " " +
+                              fd.value.equivalent,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              fontSize: 12, color: MyApp.Color_text60),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 1,
+                        child: Text(
+                          fd.value.content.proteins.toStringAsFixed(2),
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              fontSize: 12, color: MyApp.Color_text60),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 1,
+                        child: Text(
+                          fd.value.content.fats.toStringAsFixed(2),
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              fontSize: 12, color: MyApp.Color_text60),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 1,
+                        child: Text(
+                          fd.value.content.carbohydrates.toStringAsFixed(2),
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              fontSize: 12, color: MyApp.Color_text60),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 1,
+                        child: Text(
+                          fd.value.content.kcal.toStringAsFixed(2),
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              fontSize: 12, color: MyApp.Color_text60),
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              ],
+            ),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => Product_Page_Edit(fd)),
+              );
 
-                                if (result.statusCode == 200) {
-                                  setState(() {
-                                    getData();
-                                  });
-                                }
-                                Navigator.of(context, rootNavigator: true)
-                                    .pop('dialog');
-                              },
-                              child: Text('Удалить'),
-                            ),
-                            FlatButton(
-                              textColor: MyApp.Color_accent,
-                              onPressed: () {
-                                Navigator.of(context, rootNavigator: true)
-                                    .pop('dialog');
-                              },
-                              child: Text('Закрыть'),
-                            ),
-                          ],
-                        );
-                      },
-                    );
-                  },
-                )),
-            Container(
-              padding: const EdgeInsets.fromLTRB(0, 10, 0, 0),
-              child: Row(
-                children: [
-                  Expanded(
-                    flex: 1,
-                    child: Text(
-                      fd.value.standard.toString() + " " + fd.value.equivalent,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 12, color: MyApp.Color_text60),
+              /*showDialog<void>(
+                context: context,
+                barrierDismissible: false, // user must tap button!
+                builder: (BuildContext context) {
+                  return AlertDialog(
+                    backgroundColor: MyApp.Color_background,
+                    title: Text(
+                      fd.value.title,
+                      style: TextStyle(
+                          color: MyApp.Color_text, fontWeight: FontWeight.bold),
                     ),
-                  ),
-                  Expanded(
-                    flex: 1,
-                    child: Text(
-                      fd.value.content.proteins.toString(),
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 12, color: MyApp.Color_text60),
-                    ),
-                  ),
-                  Expanded(
-                    flex: 1,
-                    child: Text(
-                      fd.value.content.fats.toString(),
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 12, color: MyApp.Color_text60),
-                    ),
-                  ),
-                  Expanded(
-                    flex: 1,
-                    child: Text(
-                      fd.value.content.carbohydrates.toString(),
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 12, color: MyApp.Color_text60),
-                    ),
-                  ),
-                  Expanded(
-                    flex: 1,
-                    child: Text(
-                      fd.value.content.kcal.toString(),
-                      textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 12, color: MyApp.Color_text60),
-                    ),
-                  ),
-                ],
-              ),
-            )
-          ],
-        ),
+                    actions: <Widget>[
+                      FlatButton(
+                        textColor: MyApp.Color_accent,
+                        onPressed: () {
+                          Navigator.of(context, rootNavigator: true)
+                              .pop('dialog');
+                        },
+                        child: Text('Изменить'),
+                      ),
+                      FlatButton(
+                        textColor: MyApp.Color_accent,
+                        onPressed: () async {
+                          String token = await read_storage('token');
+                          var result = await new Dio().delete(
+                              MyApp.URL + "/users/food_diary/delete",
+                              data: <String, dynamic>{"uuid": fd.uuid},
+                              options: Options(
+                                headers: <String, dynamic>{"user_token": token},
+                              ));
+
+                          if (result.statusCode == 200) {
+                            setState(() {
+                              getData();
+                            });
+                          }
+                          Navigator.of(context, rootNavigator: true)
+                              .pop('dialog');
+                        },
+                        child: Text('Удалить'),
+                      ),
+                      FlatButton(
+                        textColor: MyApp.Color_accent,
+                        onPressed: () {
+                          Navigator.of(context, rootNavigator: true)
+                              .pop('dialog');
+                        },
+                        child: Text('Закрыть'),
+                      ),
+                    ],
+                  );
+                },
+              );*/
+            }),
       );
     } else {
       return Container();

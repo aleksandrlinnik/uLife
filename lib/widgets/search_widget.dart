@@ -54,7 +54,11 @@ class Search extends StatelessWidget {
                 ),
                 FlatButton(
                   child: Icon(
+<<<<<<< Updated upstream
                     Icons.check,
+=======
+                    Icons.arrow_back,
+>>>>>>> Stashed changes
                     color: MyApp.Color_text,
                   ),
                   onPressed: () {
@@ -167,6 +171,10 @@ class _SearchState extends State<SearchList> {
         ),
       );
     } else {
+<<<<<<< Updated upstream
+=======
+      bool activ = true;
+>>>>>>> Stashed changes
       return Container(
         margin: EdgeInsets.all(10.0),
         padding: EdgeInsets.all(20.0),
@@ -200,14 +208,24 @@ class _SearchState extends State<SearchList> {
                                         null,
                                         null,
                                         product_list[index].uuid,
+<<<<<<< Updated upstream
                                         this.type)));
+=======
+                                        this.type,
+                                        this.selectedFood,
+                                        this.updateSerchFunc)));
+>>>>>>> Stashed changes
                           },
                           child: Row(
                             children: [
                               Checkbox(
                                 onChanged: (bool value) {
+<<<<<<< Updated upstream
                                   print('Значение $value 1');
                                   quick_add = value;
+=======
+                                  print('Значение 1$value');
+>>>>>>> Stashed changes
                                   if (value) {
                                     setState(() {
                                       this.selectedFood.add(FoodDiary(
@@ -258,7 +276,11 @@ class _SearchState extends State<SearchList> {
                             ],
                           ),
                         ),
+<<<<<<< Updated upstream
                         qadd(quick_add),
+=======
+                        q_prev(activ),
+>>>>>>> Stashed changes
                       ],
                     ),
                   );
@@ -283,12 +305,19 @@ class _SearchState extends State<SearchList> {
                                       null,
                                       this.date,
                                       product_list[index].uuid,
+<<<<<<< Updated upstream
                                       this.type)));
+=======
+                                      this.type,
+                                      this.selectedFood,
+                                      this.updateSerchFunc)));
+>>>>>>> Stashed changes
                         },
                         child: Row(
                           children: [
                             Checkbox(
                               onChanged: (bool value) {
+<<<<<<< Updated upstream
                                 print('Значение $value 2');
                                 quick_add = value;
 
@@ -299,6 +328,13 @@ class _SearchState extends State<SearchList> {
                                         foodType: new FoodType(name: this.type),
                                         value: product_list[index]));
                                   });
+=======
+                                if (value) {
+                                  this.selectedFood.add(FoodDiary(
+                                      date: this.date,
+                                      foodType: new FoodType(name: this.type),
+                                      value: product_list[index]));
+>>>>>>> Stashed changes
                                 } else {
                                   FoodDiary fd;
                                   for (var val in this.selectedFood) {
@@ -308,6 +344,7 @@ class _SearchState extends State<SearchList> {
                                       break;
                                     }
                                   }
+<<<<<<< Updated upstream
 
                                   if (fd != null) {
                                     setState(() {
@@ -315,6 +352,13 @@ class _SearchState extends State<SearchList> {
                                     });
                                   }
                                 }
+=======
+                                  if (fd != null) {
+                                    this.selectedFood.remove(fd);
+                                  }
+                                }
+                                this.updateSerchFunc();
+>>>>>>> Stashed changes
                               },
                               activeColor: MyApp.Color_accent,
                               value: () {
@@ -341,7 +385,11 @@ class _SearchState extends State<SearchList> {
                           ],
                         ),
                       ),
+<<<<<<< Updated upstream
                       qadd(quick_add),
+=======
+                      q_prev(activ),
+>>>>>>> Stashed changes
                     ],
                   ),
                 );
@@ -351,14 +399,22 @@ class _SearchState extends State<SearchList> {
     }
   }
 
+<<<<<<< Updated upstream
   qadd(bool value) {
     if (value == true) {
       return Container(
         padding: const EdgeInsets.symmetric(vertical: 10.0),
+=======
+  q_prev(bool value) {
+    if (value == true) {
+      return Container(
+        padding: const EdgeInsets.symmetric(vertical: 2.0),
+>>>>>>> Stashed changes
         decoration: BoxDecoration(
           border:
               Border(top: BorderSide(color: MyApp.Color_text60, width: 1.0)),
         ),
+<<<<<<< Updated upstream
         child: Row(
           children: [
             Expanded(
@@ -415,6 +471,69 @@ class _SearchState extends State<SearchList> {
                   },
                 ),
               ),
+=======
+        child: Column(
+          children: [
+            Row(
+              children: [
+                Expanded(
+                    flex: 1,
+                    child: Text(
+                      'ККалл:',
+                      style: TextStyle(
+                          color: MyApp.Color_text, fontWeight: FontWeight.bold),
+                    )),
+                Expanded(
+                    flex: 1,
+                    child: Text(
+                      '400',
+                      style: TextStyle(color: MyApp.Color_text),
+                    )),
+                Expanded(
+                    flex: 1,
+                    child: Text(
+                      'Жиры:',
+                      style: TextStyle(
+                          color: MyApp.Color_text, fontWeight: FontWeight.bold),
+                    )),
+                Expanded(
+                    flex: 1,
+                    child: Text(
+                      '150 гр.',
+                      style: TextStyle(color: MyApp.Color_text),
+                    )),
+              ],
+            ),
+            Row(
+              children: [
+                Expanded(
+                    flex: 1,
+                    child: Text(
+                      'Белки:',
+                      style: TextStyle(
+                          color: MyApp.Color_text, fontWeight: FontWeight.bold),
+                    )),
+                Expanded(
+                    flex: 1,
+                    child: Text(
+                      '100 гр.',
+                      style: TextStyle(color: MyApp.Color_text),
+                    )),
+                Expanded(
+                    flex: 1,
+                    child: Text(
+                      'Углеводы:',
+                      style: TextStyle(
+                          color: MyApp.Color_text, fontWeight: FontWeight.bold),
+                    )),
+                Expanded(
+                    flex: 1,
+                    child: Text(
+                      '150 гр.',
+                      style: TextStyle(color: MyApp.Color_text),
+                    )),
+              ],
+>>>>>>> Stashed changes
             ),
           ],
         ),

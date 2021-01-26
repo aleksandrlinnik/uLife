@@ -11,6 +11,7 @@ import 'package:u_life/models/user.dart';
 import 'package:u_life/models/message.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:u_life/widgets/image_frame.dart';
 import 'dart:ui' as ui;
 import 'package:uuid/uuid.dart';
 import '../main.dart';
@@ -488,19 +489,30 @@ class _MessagesState extends State<Messages> {
             );
           }
 
-          return Padding(
-            padding: EdgeInsets.all(0.0),
-            child: FadeInImage.memoryNetwork(
-              height: MediaQuery.of(context).size.height * 0.3,
-              width: MediaQuery.of(context).size.width * 0.7,
-              fit: BoxFit.contain,
-              placeholder: kTransparentImage,
-              image: message.image.split("/").first != "http" ||
-                      message.image.split("/").first != "https"
-                  ? MyApp.URL + "/file/load/" + message.image
-                  : message.image,
-            ),
-          );
+          return GestureDetector(
+              child: Padding(
+                padding: EdgeInsets.all(0.0),
+                child: FadeInImage.memoryNetwork(
+                  height: MediaQuery.of(context).size.height * 0.3,
+                  width: MediaQuery.of(context).size.width * 0.7,
+                  fit: BoxFit.contain,
+                  placeholder: kTransparentImage,
+                  image: message.image.split("/").first != "http" ||
+                          message.image.split("/").first != "https"
+                      ? MyApp.URL + "/file/load/" + message.image
+                      : message.image,
+                ),
+              ),
+              onTap: () async {
+                Navigator.push(
+                    context,
+                    MyCustomRoute(
+                        builder: (context) => ImageFrame(
+                            message.image.split("/").first != "http" ||
+                                    message.image.split("/").first != "https"
+                                ? MyApp.URL + "/file/load/" + message.image
+                                : message.image)));
+              });
         }
 
         if (message.customProperties["type"] == "voice") {
